@@ -99,6 +99,7 @@ main{transition:top .6s var(--ease)}
 .plan-bar::before{content:"";position:absolute;inset:0;background:var(--pink);clip-path:circle(0% at var(--mx,0) 50%);transition:clip-path .8s var(--ease)}
 .plan-bar:hover::before{clip-path:circle(150% at var(--mx,0) 50%)}
 .plan-bar span{position:relative}
+.ctas .plan-bar{grid-column:auto}
 .plan-bar.alt{background:var(--paper);color:var(--ink);border-left:var(--line);border-top:var(--line);border-bottom:var(--line)}
 .plan-bar.alt::before{background:var(--green)}
 .plan-bar.alt:hover{color:var(--yel)}
@@ -729,7 +730,7 @@ home(){return `
     <div class="hcard" style="--c:var(--blue)" data-r><div>${glyph("sun")}</div><p>03<br>we build 3 days around you<small>you lock the sets you can't miss</small></p></div>
     <div class="splat-wrap"><div class="splat" id="splat">${glyph("sun")}</div></div>
   </div>
-  <div style="grid-column:1;display:grid;grid-template-columns:2fr 1fr"><button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET · ₪890</span><span class="arr">→</span></button><button class="plan-bar alt" data-go="intro" data-cursor="plan"><span>I HAVE ONE · PLAN</span><span class="arr">→</span></button></div>
+  <div class="ctas" style="grid-column:1;display:grid;grid-template-columns:2fr 1fr"><button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET · ₪890</span><span class="arr">→</span></button><button class="plan-bar alt" data-go="intro" data-cursor="plan"><span>I HAVE ONE · PLAN</span><span class="arr">→</span></button></div>
   <div class="stats">
     <div class="stat"><span class="big" data-count="3">0</span><span class="lbl">DAYS · 14—16.05</span></div>
     <div class="stat"><span class="big" data-count="5">0</span><span class="lbl">STAGES</span></div>
