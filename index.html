@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
-body{font-family:"Geist Mono",ui-monospace,monospace;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{font-family:"TheBasics","The Basics","Geist Mono",ui-monospace,monospace;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .big{font-family:"Geist",sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.88}
@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .glyph{display:block;width:100%;height:auto;overflow:visible}
 
 /* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto 0;height:var(--hd);display:grid;grid-template-columns:239px 1fr auto 359px;border-bottom:var(--line);background:var(--paper);z-index:50}
+header{position:fixed;inset:0 0 auto 0;height:var(--hd);display:grid;grid-template-columns:239px 1fr auto 25%;border-bottom:var(--line);background:var(--paper);z-index:50}
 .logo{display:flex;align-items:center;padding:0 24px;font-family:"Geist";font-weight:900;font-size:26px;letter-spacing:-.04em;text-transform:uppercase}
 .logo span{display:inline-block;transition:transform .5s var(--out)}
 .logo:hover span{transform:translateY(-4px) rotate(-6deg)}
@@ -93,7 +93,7 @@ main{transition:top .6s var(--ease)}
 .cta .hint{opacity:.6;font-weight:400}
 
 /* ---------- HOME ---------- */
-#home .grid{grid-template-columns:3fr 1fr;grid-template-rows:1fr auto auto 48px}
+#home .grid{grid-template-columns:3fr 1fr;grid-template-rows:1fr auto auto}
 .hero-h{font-size:clamp(70px,10.4vw,166px);padding:28px 20px 0}
 .ast{color:var(--pink);display:inline-block;animation:spin 9s linear infinite;transform-origin:50% 55%}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -149,7 +149,7 @@ main{transition:top .6s var(--ease)}
 .tiles{grid-column:2;grid-row:1/3;border-left:var(--line);display:grid;grid-template-rows:repeat(3,1fr)}
 .tile{display:grid;grid-template-columns:1fr 1fr;background:var(--c);color:var(--yel);border-bottom:var(--line);position:relative}
 .tile:last-child{border-bottom:0}
-.tile .n{font-family:"Geist Mono";font-weight:400;font-size:clamp(80px,8vw,124px);line-height:1;padding:16px 20px;transition:transform .6s var(--out)}
+.tile .n{font-family:"TheBasics","The Basics","Geist Mono";font-weight:400;font-size:clamp(80px,8vw,124px);line-height:1;padding:16px 20px;transition:transform .6s var(--out)}
 .tile .gl{position:absolute;left:24px;bottom:16px;width:54px;transition:transform .8s var(--out)}
 .tile .d{border-left:var(--line);padding:22px 24px;font-size:14px}
 .tile .d b{display:block;font-weight:500;text-transform:uppercase;margin-bottom:6px}
@@ -480,7 +480,7 @@ main{transition:top .6s var(--ease)}
 .layer:hover{background:var(--ink);color:var(--yel)}
 .clock{padding:18px 24px;border-bottom:var(--line)}
 .clock .big{font-size:56px;display:flex;align-items:baseline;gap:12px}
-.clock .big small{font-family:"Geist Mono";font-weight:400;font-size:14px;letter-spacing:0}
+.clock .big small{font-family:"TheBasics","The Basics","Geist Mono";font-weight:400;font-size:14px;letter-spacing:0}
 .clock input[type=range]{width:100%;margin-top:14px;-webkit-appearance:none;appearance:none;height:3px;background:var(--ink);outline:none}
 .clock input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--pink);border:2px solid var(--ink);border-radius:0;transform:rotate(45deg)}
 .clock input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--pink);border:2px solid var(--ink);border-radius:0}
@@ -497,7 +497,7 @@ main{transition:top .6s var(--ease)}
 .mapsvg .stage .disc{transition:transform .5s var(--out);transform-box:fill-box;transform-origin:center}
 .mapsvg .stage:hover .disc{transform:scale(1.12)}
 .mapsvg .stage .ring{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 5;transform-box:fill-box;transform-origin:center;animation:spin 20s linear infinite}
-.mapsvg text{font-family:"Geist Mono",monospace;font-size:12px;font-weight:500;text-transform:uppercase;pointer-events:none}
+.mapsvg text{font-family:"TheBasics","The Basics","Geist Mono",monospace;font-size:12px;font-weight:500;text-transform:uppercase;pointer-events:none}
 .mapsvg .shade ellipse{transition:cx .6s var(--out),cy .6s var(--out),rx .6s var(--out),ry .6s var(--out)}
 .mapsvg .route,.mapsvg .route-draw{pointer-events:none}
 .mapsvg .route{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-dasharray:10 9;animation:dash 1s linear infinite}
@@ -740,7 +740,6 @@ home(){return `
     <div class="stat"><span class="big" data-count="5">0</span><span class="lbl">STAGES</span></div>
     <div class="stat"><span class="big" data-count="60">0</span><span class="lbl">ARTISTS</span></div>
   </div>
-  <div class="marquee"><div>${("FOUR ELEMENTS<b>*</b>MOON CHOIR<b>*</b>SALT &amp; SUN<b>*</b>NIGHT BLOOM<b>*</b>DUNE RITUAL<b>*</b>SALT ORCHESTRA<b>*</b>MIRAGE UNIT<b>*</b>LOW TIDE<b>*</b>").repeat(4)}</div></div>
 </div>`;},
 
 intro(){return `
@@ -957,8 +956,8 @@ tickets(){return `<div class="grid">
     <p class="lbl q-kicker" data-r>14—16.05 · NEGEV · 3 DAYS · 5 STAGES</p>
     <h1 class="big h1">${lines("choose your\ntickets.")}</h1>
     <div class="passes">
-      <div class="pass ${T.pass==="full"?"sel":""}" data-pass="full" data-cursor="pick"><div><span class="pn">3-day pass</span><span class="sm" style="margin-top:6px">all three days · sunrise to late night</span><span class="badge">BEST VALUE</span></div>
-        <div><span class="price">${ILS(890)}</span><span class="xs">₪297 A DAY</span></div>
+      <div class="pass ${T.pass==="full"?"sel":""}" data-pass="full" data-cursor="pick"><div><span class="pn">3-day pass</span><span class="sm" style="margin-top:6px">all three days · sunrise to late night</span></div>
+        <div><span class="price">${ILS(890)}</span></div>
         <div><div class="qty"><button data-q="-1">−</button><span id="qty">${T.qty}</span><button data-q="1">+</button></div></div></div>
       <div class="pass ${T.pass==="day"?"sel":""}" data-pass="day" data-cursor="pick"><div><span class="pn">day pass</span><span class="sm" style="margin-top:6px">pick one day</span></div>
         <div><span class="price">${ILS(390)}</span><span class="xs">ONE DAY</span></div>
@@ -1048,7 +1047,6 @@ pay(sc){document.onkeydown=null;sc.classList.add("tx");
 },
 done(sc){document.onkeydown=null;
   const c=$("#confetti",sc);const cols=["var(--pink)","var(--green)","var(--blue)","var(--yel)"];const gs=["sun","hands","palm"];
-  for(let i=0;i<28;i++){const d=document.createElement("div");d.innerHTML=glyph(gs[i%3]);const g=d.firstChild;g.style.left=Math.random()*100+"%";g.style.color=cols[i%4];g.style.width=(26+Math.random()*40)+"px";g.style.animationDuration=(2.4+Math.random()*2)+"s";g.style.animationDelay=(.3+Math.random()*1.2)+"s";c.appendChild(g);}
   $("#wal",sc).onclick=()=>{$("#wal",sc).textContent="✓ ADDED TO WALLET";toast("demo — added to wallet");};
 }
 });
@@ -1083,8 +1081,6 @@ SCREENS.map=function(){return `<div class="grid">
   <div class="mapwrap" id="mapwrap">
     <svg class="mapsvg" id="msvg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg>
     <div class="sun-ind" id="sunind">${glyph("sun")}</div>
-    <div class="compass">N</div>
-    <div class="mscale"><i></i>100 M</div>
     <div class="mtip" id="mtip"></div>
   </div>
   <div class="bar" style="grid-template-columns:1fr 1fr 2fr"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span id="mmid">HOVER A STAGE</span><button class="cta" data-go="plan"><span>OPEN MY PLAN</span><span class="arr">→</span></button></div>
@@ -1216,7 +1212,7 @@ SCREENS.lineup=function(){const gs=[...new Set(SETS.map(s=>s[5]))];return `
   <div class="lu-ctrl">
     <div class="lu-tabs">${["ALL","DAY 1","DAY 2","DAY 3"].map((t,i)=>`<button class="day ${LU.day===i?"on":""}" data-lud="${i}"><span>${t}</span></button>`).join("")}</div>
     <div class="lu-view"><button data-v="poster" class="${LU.view==="poster"?"on":""}"><span>POSTER</span></button><button data-v="tt" class="${LU.view==="tt"?"on":""}"><span>TIMETABLE</span></button></div>
-    <div><p class="lbl xs" style="padding:18px 24px 0">FILTER BY GENRE · <span style="color:var(--green)">GREEN = MATCHES YOUR TASTE</span></p><div class="gchips">${gs.map(g=>`<button class="gchip" data-g="${g}">${g}<small>${matchOf(g)}%</small></button>`).join("")}</div></div>
+    <div><p class="lbl xs" style="padding:18px 24px 0">FILTER BY GENRE · <span style="color:var(--green)">GREEN = MATCHES YOUR TASTE</span></p><div class="gchips">${gs.map(g=>`<button class="gchip" data-g="${g}">${g}</button>`).join("")}</div></div>
   </div>
 </div>
 <div id="lubody"></div>
