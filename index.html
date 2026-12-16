@@ -132,7 +132,8 @@ main{transition:top .6s var(--ease)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- INTRO ---------- */
-#intro .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 180px 60px}
+#intro .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 180px}
+.start .big-arr{width:96px;height:64px}
 .h1{font-size:clamp(64px,8.2vw,124px);padding:0 20px}
 .start{background:var(--ink);color:var(--yel);display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;position:relative;overflow:hidden}
 .start .big-arr{width:90px;height:60px;transition:transform .6s var(--out)}
@@ -747,8 +748,10 @@ intro(){return `
     <h1 class="big h1">${lines("let's tune\nthe festival\nto you.")}</h1>
     <p class="sm" style="padding:22px 24px;max-width:470px" data-r style="--d:4">three minutes. you tell us how your body works and what you want to hear — we do the rest. you can change everything later.</p>
   </div>
-  <div class="cell bt" style="grid-row:2">
-    <div class="waiting"><span class="lbl">YOUR BODY · WAITING<span class="blink">_</span></span>
+  <div class="cell bt" style="grid-row:2;display:grid;grid-template-columns:1fr 1fr">
+    <button class="start" data-go="q" data-cursor="go"><span class="lbl" style="display:flex;justify-content:space-between">START <span>3 MINUTES</span></span>
+      <svg class="big-arr" viewBox="0 0 90 60" fill="currentColor"><path d="M0 22h52V0l38 30-38 30V38H0z"/></svg></button>
+    <div class="waiting bl"><span class="lbl">YOUR BODY · WAITING<span class="blink">_</span></span>
       <table><tr><td>SLEEP</td><td id="w-SLEEP">—</td><td>HEAT</td><td id="w-HEAT">—</td></tr><tr><td>PEOPLE</td><td id="w-PEOPLE">—</td><td>TASTE</td><td id="w-TASTE">—</td></tr></table></div>
   </div>
   <div class="tiles">
@@ -756,7 +759,6 @@ intro(){return `
     <div class="tile" style="--c:var(--green)"><div class="n">02</div><div class="gl">${glyph("hands")}</div><div class="d"><b>YOUR MUSIC</b>tap the genres and artists you love. we match them to 60 artists.</div></div>
     <div class="tile" style="--c:var(--blue)"><div class="n">03</div><div class="gl">${glyph("sun")}</div><div class="d"><b>YOUR PLAN</b>we build 3 days around your energy. you just lock what you can't miss.</div></div>
   </div>
-  <div class="bar" style="grid-template-columns:1fr 1fr 2fr"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm">NO ACCOUNT NEEDED</span><button class="cta" data-go="q"><span>START CALIBRATION</span><span class="arr">→</span></button></div>
 </div>`;},
 
 q(){return `
