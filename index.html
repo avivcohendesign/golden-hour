@@ -365,7 +365,7 @@ nav.top a.nav-in{display:none}body.in nav.top a.nav-in{display:inline-block}
 .lrow.done .st::after{content:" ✓";font-family:Inter,system-ui}
 
 /* ---------- PLAN ---------- */
-#plan .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 180px 60px}
+#plan .grid,#myplan .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 180px 60px}
 .p-deco{position:absolute;width:320px;left:44%;top:34%;color:var(--yel);z-index:0;animation:float 9s ease-in-out infinite}
 .lockN .big{font-size:118px;display:block;transition:transform .5s var(--out)}
 .lockN.bump .big{transform:scale(1.12) rotate(-4deg)}
@@ -378,10 +378,10 @@ nav.top a.nav-in{display:none}body.in nav.top a.nav-in{display:inline-block}
 .dnav .dnav-t{grid-area:t;align-items:flex-start;padding:0 23px}
 .dnav #dPrev{grid-area:a;justify-self:end;margin-right:64px}.dnav #dNext{grid-area:a;justify-self:end}
 .dnav .dnav-a{width:64px;border:0!important;text-align:center;display:flex;align-items:center;justify-content:center}
-.editing .dnav{grid-template-columns:1fr 2fr 1fr;grid-template-areas:"p t n"}
-.editing .dnav .dnav-t{align-items:center}
-.editing .dnav #dPrev{grid-area:p;justify-self:stretch;margin:0;width:auto;border-right:var(--line)!important}
-.editing .dnav #dNext{grid-area:n;justify-self:stretch;width:auto;border-left:var(--line)!important}
+.full .dnav,.editing .dnav{grid-template-columns:1fr 2fr 1fr;grid-template-areas:"p t n"}
+.full .dnav .dnav-t,.editing .dnav .dnav-t{align-items:center}
+.full .dnav #dPrev,.editing .dnav #dPrev{grid-area:p;justify-self:stretch;margin:0;width:auto;border-right:var(--line)!important}
+.full .dnav #dNext,.editing .dnav #dNext{grid-area:n;justify-self:stretch;width:auto;border-left:var(--line)!important}
 .dnav-t{display:flex;flex-direction:column;justify-content:center;align-items:center;text-transform:uppercase}
 .dnav-t b{font-weight:500;font-size:15px}.dnav-t small{font-size:12px;margin-top:2px}
 .dnav-a{font-size:20px;transition:background .25s,color .25s}
@@ -414,14 +414,15 @@ nav.top a.nav-in{display:none}body.in nav.top a.nav-in{display:inline-block}
 .prow .acts{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;gap:6px;opacity:0;transition:opacity .3s}
 .prow:hover .acts,.editing .prow .acts{opacity:1}
 .prow .grip{display:none}
-.editing .cell{display:none}
-.editing .board{grid-column:1/-1;border-left:0}
+.full .cell,.editing .cell{display:none}
+.full .board,.editing .board{grid-column:1/-1;border-left:0}
+.full .prow{grid-template-columns:1fr 2fr 1fr}
 .editing .prow{grid-template-columns:1fr 2fr 1fr;cursor:grab}
-.editing .prow::after{content:"";position:absolute;top:0;bottom:0;left:75%;width:1px;background:var(--ink)}
+.full .prow::after,.editing .prow::after{content:"";position:absolute;top:0;bottom:0;left:75%;width:1px;background:var(--ink)}
 .editing .prow>div:first-of-type{padding-left:64px}
 .editing .prow .grip{display:flex;position:absolute;left:0;top:0;bottom:0;width:44px;align-items:center;justify-content:center;font-size:22px;opacity:.6}
 .editing .prow:hover .grip{opacity:1}
-.editing .prow .acts{right:auto;left:calc(75% + 24px)}
+.full .prow .acts,.editing .prow .acts{right:auto;left:calc(75% + 24px)}
 .prow.dragging{opacity:.35}
 .prow.over{box-shadow:inset 0 4px 0 var(--blue)}
 
@@ -846,9 +847,8 @@ nav.top a.nav-in{display:none}body.in nav.top a.nav-in{display:inline-block}
   <a class="logo" href="#" data-go="home" aria-label="golden hour home"></a>
   <nav class="top">
     <a href="#" data-go="lineup"><i>LINEUP</i><i>LINEUP</i></a>
-    <a href="#" data-go="map"><i>MAP</i><i>MAP</i></a>
     <a href="#" data-go="about"><i>ABOUT</i><i>ABOUT</i></a>
-    <a href="#" data-go="plan" class="nav-in"><i>MY PLAN</i><i>MY PLAN</i></a>
+    <a href="#" data-go="myplan" class="nav-in"><i>MY PLAN</i><i>MY PLAN</i></a>
   </nav>
   <div class="hd-right"><button class="ticket" id="profBtn"><span id="profLbl">PROFILE</span><span class="av out" id="profAv"></span></button><button class="hd-out" id="outBtn">LOG OUT</button></div>
 </header>
@@ -1006,6 +1006,7 @@ build(){return `
   <div class="bar"><button class="back" data-go="music"><span><span class="arr">←</span> BACK TO MUSIC</span></button><span id="checks">0 OF 6 CHECKS</span><button class="cta" id="bnext" data-go="plan" disabled><span>SEE MY PLAN</span><span class="arr">→</span></button></div>
 </div>`;},
 
+myplan(){return SCREENS.plan();},
 plan(){return `
 <div class="grid">
   <div class="cell" style="grid-row:1/3">
@@ -1123,6 +1124,7 @@ build(sc){ document.onkeydown=null;
     else{$("#checks",sc).textContent="6 OF 6 CHECKS";$$("#ebars i",sc).forEach(b=>b.style.transform=`scaleX(${getComputedStyle(b).getPropertyValue("--v")})`);const b=$("#bnext",sc);b.disabled=false;b.animate([{transform:"scale(1)"},{transform:"scale(1.02)"},{transform:"scale(1)"}],{duration:600,iterations:2});}
   };setTimeout(tick,900);
 },
+myplan(sc){sc.classList.add("full");INIT.plan(sc);},
 plan(sc){ document.onkeydown=null;if(S.editOnOpen){S.editOnOpen=false;setTimeout(()=>{const b=$("#pEdit",sc);if(b)b.click();},300);}
   $("#dPrev",sc).onclick=()=>{if(S.day>1){S.day--;renderPlan(sc);}};$("#dNext",sc).onclick=()=>{if(S.day<3){S.day++;renderPlan(sc);}};
   renderPlan(sc);
