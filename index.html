@@ -1053,6 +1053,7 @@ phone(){return `
 
 /* ================= router ================= */
 let current=null, qi=0;
+const PAGE_WIPE=false; /* page-transition wipe: off for now, set to true to bring it back */
 function go(name, instant=false){
   if(name==="myplan"&&!S.logged){S.afterLogin="myplan";name="signin";}
   if(name===current) return;
@@ -1065,7 +1066,7 @@ function go(name, instant=false){
     bindCursor(sc);
   };
   cur.classList.remove("big");
-  if(instant){run();return;}
+  if(instant||!PAGE_WIPE){run();return;}
   const w=$("#wipe");w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
   setTimeout(run,470);
 }
