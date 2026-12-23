@@ -498,16 +498,35 @@ main{transition:top .6s var(--ease)}
 .addon .gl{width:46px;margin-top:auto;transition:transform .6s var(--out)}
 .addon:hover .gl{transform:rotate(-14deg) scale(1.15)}
 .tx-note{padding:16px 24px;font-size:13px}
-.lg-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--paper)}
-.lg-box{width:360px;border:var(--line);padding:40px 36px 28px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
-.lg-logo{font-family:"Geist";font-weight:900;font-size:34px;letter-spacing:-.04em;text-align:center;margin-bottom:22px}
-.lg-in{border:var(--line);background:transparent;padding:12px 14px;font:inherit;font-size:14px;outline:none;color:var(--ink);transition:border-color .2s}
-.lg-in:focus{border-color:var(--pink)}
-.lg-btn{margin-top:8px;text-align:center;justify-content:center;background:var(--ink);color:var(--yel);padding:13px;font-weight:500;text-transform:uppercase;transition:background .25s}
+.lg-split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
+.lg-art{position:relative;overflow:hidden;border-right:var(--line);color:var(--yel)}
+.lg-slide{position:absolute;inset:0;background:var(--c);opacity:0;transition:opacity .8s var(--out);display:flex;flex-direction:column;justify-content:flex-end;padding:0 32px 96px}
+.lg-slide.on{opacity:1}
+.lg-gl{position:absolute;top:50%;left:50%;width:46%;transform:translate(-50%,-62%) scale(.9) rotate(-8deg);transition:transform 1.2s var(--out)}
+.lg-slide.on .lg-gl{transform:translate(-50%,-62%) scale(1) rotate(0)}
+.lg-tag{font-family:"Geist";font-weight:900;font-size:clamp(40px,4.4vw,68px);letter-spacing:-.045em;line-height:.95}
+.lg-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 32px}
+.lg-mark{font-family:"Geist";font-weight:900;font-size:22px;letter-spacing:-.04em}
+.lg-back{color:var(--yel);border:1px solid currentColor;padding:9px 14px;font-size:12px;text-transform:uppercase;transition:background .25s,color .25s}
+.lg-back:hover{background:var(--yel);color:var(--ink)}
+.lg-dots{position:absolute;left:32px;bottom:40px;display:flex;gap:8px}
+.lg-dots i{width:28px;height:3px;background:var(--yel);opacity:.4;cursor:pointer;transition:width .4s var(--out),opacity .3s}
+.lg-dots i.on{width:56px;opacity:1}
+.lg-form{display:flex;flex-direction:column;justify-content:center;padding:0 clamp(40px,8vw,140px);gap:12px}
+.lg-h{font-family:"Geist";font-weight:900;font-size:clamp(64px,7vw,110px);letter-spacing:-.05em;line-height:.9}
+.lg-sub{font-size:13px;margin:6px 0 28px}.lg-sub a{color:var(--blue);text-decoration:underline}
+.lg-in{width:100%;border:var(--line);background:transparent;padding:15px 16px;font:inherit;font-size:14px;outline:none;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.lg-in:focus{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.lg-pw{position:relative}.lg-pw .lg-in{padding-right:52px}
+.lg-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);opacity:.5;transition:opacity .2s}.lg-eye:hover,.lg-eye.on{opacity:1}
+.lg-forgot{align-self:flex-end;font-size:12px;color:inherit;text-decoration:underline}
+.lg-btn{margin-top:10px;background:var(--ink);color:var(--yel);padding:16px;font-weight:500;text-transform:uppercase;text-align:center;transition:background .25s}
 .lg-btn:hover{background:var(--blue)}
-.lg-forgot{text-align:center;font-size:12px;margin-top:8px;color:inherit}
-.lg-alt{padding:20px;text-align:center;font-size:13px;display:block}
-.lg-alt a{color:var(--blue);text-decoration:underline}
+.lg-or{display:flex;align-items:center;gap:14px;font-size:12px;margin:14px 0 2px;opacity:.7}
+.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
+.lg-soc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lg-sb{border:var(--line);padding:14px;text-align:center;justify-content:center;text-transform:uppercase;font-size:13px;transition:background .25s,color .25s}
+.lg-sb:hover{background:var(--ink);color:var(--yel)}
 .si-side{background:var(--blue);color:var(--yel);justify-content:space-between}
 .si-gl{width:62%;margin:34px auto 0;animation:breathe 6s ease-in-out infinite}
 .si-tx{padding:22px 24px}.si-tx p{margin-top:10px;font-size:13px;line-height:1.5}
@@ -1092,15 +1111,22 @@ tickets(){return `<div class="grid">
   <div class="order">${orderHTML()}</div>
   <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm">NO HIDDEN FEES</span><span class="sm">REFUND UNTIL 01.05</span><button class="cta" data-go="details"><span>CONTINUE</span><span class="arr">→</span></button></div>
 </div>`;},
-signin(){return `<div class="lg-wrap">
-  <div class="lg-box">
-    <div class="lg-logo">GOLDEN HOUR</div>
-    <input class="lg-in" id="si-em" placeholder="email" autocomplete="off">
-    <input class="lg-in" id="si-pw" type="password" placeholder="password (demo)" autocomplete="off">
-    <button class="lg-btn" id="siGo">LOG IN</button>
-    <a href="#" class="lg-forgot" onclick="toast('demo');return false">forgot password?</a>
+signin(){const SL=[["pink","palm","plan around\nyour body."],["green","hands","hear what\nyou love."],["blue","sun","stay in the\nshade."]];return `<div class="lg-split">
+  <div class="lg-art">
+    ${SL.map(([c,g,t],k)=>`<div class="lg-slide${k?"":" on"}" style="--c:var(--${c})"><div class="lg-gl">${glyph(g)}</div><p class="lg-tag">${t.replace("\n","<br>")}</p></div>`).join("")}
+    <div class="lg-top"><span class="lg-mark"></span><button class="lg-back" data-go="home">BACK TO WEBSITE <span class="arr">→</span></button></div>
+    <div class="lg-dots">${SL.map((_,k)=>`<i class="${k?"":"on"}" data-k="${k}"></i>`).join("")}</div>
   </div>
-  <div class="lg-box lg-alt">don't have an account? <a href="#" data-go="tickets">buy a ticket</a></div>
+  <div class="lg-form">
+    <h1 class="lg-h">log in.</h1>
+    <p class="lg-sub">don't have an account? <a href="#" data-go="tickets">buy a ticket</a></p>
+    <input class="lg-in" id="si-em" placeholder="email" autocomplete="off">
+    <div class="lg-pw"><input class="lg-in" id="si-pw" type="password" placeholder="password (demo)" autocomplete="off"><button class="lg-eye" id="siEye" aria-label="show password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <a href="#" class="lg-forgot" onclick="toast('demo');return false">forgot password?</a>
+    <button class="lg-btn" id="siGo">LOG IN</button>
+    <div class="lg-or"><span>or continue with</span></div>
+    <div class="lg-soc"><button class="lg-sb" data-s="Google">GOOGLE</button><button class="lg-sb" data-s="Apple">APPLE</button></div>
+  </div>
 </div>`;},
 account(){const nm=T.name||"Aviv C.";return `<div class="grid">
   <div class="tx-main">
@@ -1181,7 +1207,12 @@ tickets(sc){document.onkeydown=null;sc.classList.add("tx");
 },
 signin(sc){document.onkeydown=null;$("#profBtn").classList.add("here");
   const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;b.textContent="LOGGING IN…";setTimeout(()=>{login();toast("signed in / demo");go("home");},600);};
-  $("#siGo",sc).onclick=goIn;$$(".lg-in",sc).forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")goIn();});setTimeout(()=>{const e=$("#si-em",sc);if(e)e.focus();},500);
+  $("#siGo",sc).onclick=goIn;$$(".lg-in",sc).forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")goIn();});
+  $$(".lg-sb",sc).forEach(b=>b.onclick=()=>{toast(b.dataset.s+" / demo");goIn();});
+  $("#siEye",sc).onclick=()=>{const p=$("#si-pw",sc);p.type=p.type==="password"?"text":"password";$("#siEye",sc).classList.toggle("on");};
+  const sl=$$(".lg-slide",sc),dt=$$(".lg-dots i",sc);let k=0;const show=n=>{k=n;sl.forEach((e,i)=>e.classList.toggle("on",i===k));dt.forEach((e,i)=>e.classList.toggle("on",i===k));};
+  dt.forEach(d=>d.onclick=()=>show(+d.dataset.k));const iv=setInterval(()=>{if(!document.body.contains(sc)){clearInterval(iv);return;}show((k+1)%sl.length);},3500);
+  setTimeout(()=>{const e=$("#si-em",sc);if(e)e.focus();},500);
 },
 account(sc){document.onkeydown=null;sc.classList.add("tx");$("#profBtn").classList.add("here");
   $("#accOut",sc).onclick=()=>{logout();toast("signed out");go("home");};
