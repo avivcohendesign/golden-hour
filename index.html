@@ -1270,7 +1270,7 @@ function countTo(el,to){const from=parseInt(el.textContent)||0;const t0=performa
 function renderQ(sc,first){
   const q=QUESTIONS[qi];const wrap=$("#qwrap",sc);
   const paint=()=>{
-    wrap.innerHTML=`<p class="lbl q-kicker">${q.kicker}</p><h1 class="big h1">${lines(q.h)}</h1><p class="sm q-sub">${q.sub}</p>`;
+    wrap.innerHTML=`<div style="height:28px"></div><h1 class="big h1">${lines(q.h)}</h1><p class="sm q-sub">${q.sub}</p>`;
     $("#qdeco",sc).innerHTML=glyph(q.deco);
     wrap.classList.remove("out");
     requestAnimationFrame(()=>wrap.querySelectorAll(".line-mask>span").forEach(s=>{s.style.transform="translateY(105%)";requestAnimationFrame(()=>s.style.transform="");}));
