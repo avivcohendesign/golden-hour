@@ -162,7 +162,7 @@ main{transition:top .6s var(--ease)}
 
 /* ---------- HOME / SIGNED IN ---------- */
 #home.me .grid{grid-template-columns:minmax(0,1fr) minmax(0,3fr);grid-template-rows:1fr}
-nav.top a.nav-in{display:none}body.in nav.top a.nav-in{display:inline-block}
+
 .me-hi{display:flex;flex-direction:column;justify-content:space-between}
 .me-hi .h1{font-size:clamp(64px,7.6vw,118px)}
 .me-hi .hero-h{white-space:nowrap}
@@ -1054,6 +1054,7 @@ phone(){return `
 /* ================= router ================= */
 let current=null, qi=0;
 function go(name, instant=false){
+  if(name==="myplan"&&!S.logged){S.afterLogin="myplan";name="signin";}
   if(name===current) return;
   const run=()=>{
     const main=$("#main");main.innerHTML=`<section class="screen active ${TIX.has(name)&&name!=="done"?"tx":""}" id="${name}">${SCREENS[name]()}</section>`;
@@ -1259,7 +1260,7 @@ tickets(sc){document.onkeydown=null;sc.classList.add("tx");
   $$(".addon",sc).forEach(b=>b.onclick=()=>{const k=b.dataset.a;T.add.has(k)?T.add.delete(k):T.add.add(k);b.classList.toggle("on");b.querySelector(".bx").textContent=T.add.has(k)?"✓":"";refreshOrder(sc);});
 },
 signin(sc){document.onkeydown=null;$("#profBtn").classList.add("here");
-  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;b.textContent="SIGNING IN…";setTimeout(()=>{login();toast("signed in / demo");go("home");},600);};
+  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;b.textContent="SIGNING IN…";setTimeout(()=>{login();toast("signed in / demo");const nx=S.afterLogin||"home";S.afterLogin=null;go(nx);},600);};
   $("#siGo",sc).onclick=goIn;$$(".lg-in",sc).forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")goIn();});
   $$(".lg-sb",sc).forEach(b=>b.onclick=()=>{toast(b.dataset.s+" / demo");goIn();});
   $("#siEye",sc).onclick=()=>{const p=$("#si-pw",sc);p.type=p.type==="password"?"text":"password";$("#siEye",sc).classList.toggle("on");};
