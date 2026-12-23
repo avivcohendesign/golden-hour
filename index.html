@@ -1185,12 +1185,12 @@ signin(){const SL=[["pink","palm","plan around\nyour body."],["green","hands","h
     <div class="lg-top"><span class="lg-mark"></span><button class="lg-back" data-go="home">BACK TO WEBSITE <span class="arr">→</span></button></div>
   </div>
   <div class="lg-form">
-    <h1 class="lg-h">log in.</h1>
+    <h1 class="lg-h">sign in.</h1>
     <p class="lg-sub">don't have an account? <a href="#" data-go="tickets">buy a ticket</a></p>
     <input class="lg-in" id="si-em" placeholder="email" autocomplete="off">
     <div class="lg-pw"><input class="lg-in" id="si-pw" type="password" placeholder="password (demo)" autocomplete="off"><button class="lg-eye" id="siEye" aria-label="show password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <a href="#" class="lg-forgot" onclick="toast('demo');return false">forgot password?</a>
-    <button class="lg-btn" id="siGo">LOG IN</button>
+    <button class="lg-btn" id="siGo">SIGN IN</button>
     <div class="lg-or"><span>or continue with</span></div>
     <div class="lg-soc"><button class="lg-sb" data-s="Google">GOOGLE</button><button class="lg-sb" data-s="Apple">APPLE</button></div>
   </div>
@@ -1259,7 +1259,7 @@ tickets(sc){document.onkeydown=null;sc.classList.add("tx");
   $$(".addon",sc).forEach(b=>b.onclick=()=>{const k=b.dataset.a;T.add.has(k)?T.add.delete(k):T.add.add(k);b.classList.toggle("on");b.querySelector(".bx").textContent=T.add.has(k)?"✓":"";refreshOrder(sc);});
 },
 signin(sc){document.onkeydown=null;$("#profBtn").classList.add("here");
-  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;b.textContent="LOGGING IN…";setTimeout(()=>{login();toast("signed in / demo");go("home");},600);};
+  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;b.textContent="SIGNING IN…";setTimeout(()=>{login();toast("signed in / demo");go("home");},600);};
   $("#siGo",sc).onclick=goIn;$$(".lg-in",sc).forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")goIn();});
   $$(".lg-sb",sc).forEach(b=>b.onclick=()=>{toast(b.dataset.s+" / demo");goIn();});
   $("#siEye",sc).onclick=()=>{const p=$("#si-pw",sc);p.type=p.type==="password"?"text":"password";$("#siEye",sc).classList.toggle("on");};
