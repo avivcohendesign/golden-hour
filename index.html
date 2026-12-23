@@ -642,7 +642,7 @@ main{transition:top .6s var(--ease)}
 .tt .slot.fav{background:var(--pink);color:var(--yel)}
 .tt .slot.dim{opacity:.15}
 .tt .slot .fh{position:absolute;right:8px;top:6px;font-family:Inter,system-ui}
-.lu-foot{position:sticky;bottom:0;height:60px;display:grid;grid-template-columns:1fr 1fr 2fr;border-top:var(--line);background:var(--paper);z-index:5}
+.lu-foot{position:sticky;bottom:0;height:60px;display:grid;grid-template-columns:1fr 3fr;border-top:var(--line);background:var(--paper);z-index:5}
 .lu-foot>*{display:flex;align-items:center;padding:0 24px;text-transform:uppercase}
 .lu-foot>*+*{border-left:var(--line)}
 
@@ -1239,7 +1239,7 @@ SCREENS.lineup=function(){const gs=[...new Set(SETS.map(s=>s[5]))];return `
   </div>
 </div>
 <div id="lubody"></div>
-<div class="lu-foot"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span id="lucount"></span><button class="cta" data-go="${S.logged?"intro":"tickets"}"><span>${S.logged?"PLAN AROUND THESE":"BUY A TICKET · ₪890"}</span><span class="arr">→</span></button></div>
+<div class="lu-foot"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="cta" data-go="${S.logged?"intro":"tickets"}"><span>${S.logged?"PLAN AROUND THESE":"BUY A TICKET · ₪890"}</span><span class="arr">→</span></button></div>
 <div class="lucard" id="lucard"></div>`;};
 function luRender(sc){
   const body=$("#lubody",sc);const sets=SETS.filter(s=>!LU.day||s[0]===LU.day);
@@ -1253,7 +1253,7 @@ function luRender(sc){
     body.innerHTML=`<div class="tt"><div class="hrs"><div class="colh">TIME</div>${hrs.map(h=>`<div class="h">${String(h%24).padStart(2,"0")}:00</div>`).join("")}</div>
       ${STAGE_COLS.map(st=>`<div class="col"><div class="colh">${st}</div><div style="position:relative;height:${hrs.length*64}px">${sets.filter(s=>s[1]===st).map((s,i)=>`<div class="slot ${cls(s)}" data-n="${s[4]}" style="top:${(toH(s[2])-H0)*64+2}px;height:${s[3]*64-4}px;animation-delay:${i*40}ms"><span>${s[2]}${LU.day?"":" · D"+s[0]}</span><b>${s[4]}</b><span>${s[5]}</span>${LU.fav.has(s[4])?'<span class="fh">♥</span>':""}</div>`).join("")}</div></div>`).join("")}</div>`;
   }
-  const m=sets.filter(s=>matchOf(s[5])>=80).length;$("#lucount",sc).innerHTML=`${sets.length} SETS · ${m} MATCH YOU · ${LU.fav.size} <span class="heart">♥</span>`;
+  const m=sets.filter(s=>matchOf(s[5])>=80).length;const lc=$("#lucount",sc);if(lc)lc.innerHTML=`${sets.length} SETS · ${m} MATCH YOU · ${LU.fav.size} <span class="heart">♥</span>`;
   // card
   const card=$("#lucard",sc);
   $$("[data-n]",body).forEach(el=>{const name=el.dataset.n;const all=SETS.filter(s=>s[4]===name);const s=all.find(x=>!LU.day||x[0]===LU.day)||all[0];
