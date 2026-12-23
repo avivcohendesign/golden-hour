@@ -160,7 +160,8 @@ main{transition:top .6s var(--ease)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- HOME / SIGNED IN ---------- */
-#home.me .grid{grid-template-columns:minmax(0,1fr) minmax(0,3fr);grid-template-rows:1fr 60px}
+#home.me .grid{grid-template-columns:minmax(0,1fr) minmax(0,3fr);grid-template-rows:1fr}
+nav.top a.nav-in{display:none}body.in nav.top a.nav-in{display:inline-block}
 .me-hi{display:flex;flex-direction:column;justify-content:space-between}
 .me-hi .h1{font-size:clamp(64px,7.6vw,118px)}
 .me-hi .hero-h{white-space:nowrap}
@@ -847,6 +848,7 @@ main{transition:top .6s var(--ease)}
     <a href="#" data-go="lineup"><i>LINEUP</i><i>LINEUP</i></a>
     <a href="#" data-go="map"><i>MAP</i><i>MAP</i></a>
     <a href="#" data-go="about"><i>ABOUT</i><i>ABOUT</i></a>
+    <a href="#" data-go="plan" class="nav-in"><i>MY PLAN</i><i>MY PLAN</i></a>
   </nav>
   <div class="hd-right"><button class="ticket" id="profBtn"><span id="profLbl">PROFILE</span><span class="av out" id="profAv"></span></button><button class="hd-out" id="outBtn">LOG OUT</button></div>
 </header>
@@ -1499,7 +1501,6 @@ function homeMe(){
       <dl><div><dt>NAME</dt><dd>${(T.name||"Aviv C.").toUpperCase()}</dd></div><div><dt>DAYS</dt><dd>${T.pass==="full"?"14—16.05":"DAY "+T.day}</dd></div><div><dt>GATE</dt><dd>A / 10:00</dd></div><div><dt>CAMP</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div></dl></div></div>
     <div class="wal-row me-wal"><button class="chip" onclick="toast('added to wallet / demo')">+ ADD TO WALLET</button><span class="xs">ALSO SENT TO YOUR EMAIL</span></div>
   </div>
-  <div class="bar"><button class="cta" data-go="plan" style="grid-column:1/-1"><span>MY PLAN</span><span class="arr">→</span></button></div>
 </div>`;}
 
 function countTo(el,to){const from=parseInt(el.textContent)||0;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(to-from)*p)+"%";if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
