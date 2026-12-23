@@ -167,13 +167,14 @@ main{transition:top .6s var(--ease)}
 .me-hi .h1 em{font-style:normal;color:var(--pink)}
 .cd2{display:flex;align-items:flex-start;padding:10px 20px 0;font-family:"Geist";font-weight:900;letter-spacing:-.05em}
 .cd2-g{display:flex;flex-direction:column;overflow:hidden}
-.cd2-n{display:block;font-size:clamp(48px,6vw,96px);line-height:.9;font-variant-numeric:tabular-nums;transform:scale(.78,1.75);transform-origin:left top;margin:0 0 calc(.75*.9em) 0}
+.cd2-n{display:block;font-size:clamp(48px,6vw,96px);line-height:.9;font-variant-numeric:tabular-nums}
 .cd2-n.tick{animation:cdTick2 .45s var(--out)}
-@keyframes cdTick2{from{transform:scale(.78,1.75) translateY(-40%);opacity:0}}
+@keyframes cdTick2{from{transform:translateY(-40%);opacity:0}}
 .cd2-g.sec .cd2-n{color:var(--pink)}
-.cd2-sep{font-size:clamp(48px,6vw,96px);line-height:.85;margin:0 .06em;color:var(--ink);transform:scaleY(1.75);transform-origin:center top;display:inline-block}
+.cd2-sep{font-size:clamp(48px,6vw,96px);line-height:.85;margin:0 .06em;color:var(--ink)}
 .cd2-l{font-family:"Geist Mono";position:relative;font-size:11px;font-weight:500;letter-spacing:.04em;margin:6px 0 0 4px}
 .cd2-cap{padding:14px 24px 0;font-size:13px}
+.me-qr{padding:32px 24px 0;align-items:end}
 @keyframes cdTick{from{transform:translateY(-60%);opacity:0}}
 .cd{margin:0;border-top:var(--line)}
 .cd-top{display:flex;justify-content:space-between;padding:14px 24px;font-size:11px;font-weight:500;text-transform:uppercase;border-bottom:var(--line)}
@@ -941,24 +942,17 @@ build(){return `
 
 plan(){return `
 <div class="grid">
-  <div class="cell" style="grid-row:1">
+  <div class="cell" style="grid-row:1/3">
     <div class="p-deco">${glyph("hands")}</div>
     <p class="lbl q-kicker" data-r id="pkick">YOUR PLAN / DAY 2 OF 3 / 7 BLOCKS</p>
     <h1 class="big h1" style="position:relative;z-index:2">${lines("your\nplan's\nready.")}</h1>
     <p class="sm" style="padding:22px 24px;max-width:430px;position:relative;z-index:2" data-r style="--d:4">green is music you chose. pink is your body — rest, food, shade. hover a block: ${H} to lock, ⇄ to swap.</p>
   </div>
-  <div class="cell bt" style="grid-row:2;display:grid;grid-template-columns:1fr 1fr">
-    <div class="pct lockN" id="lockN"><span class="big" id="lockCount">0</span><span class="lbl">LOCKED / ALL 3 DAYS ${H}</span></div>
-    <ul class="legend bl"><span class="lbl">HOW TO READ IT</span>
-      <li><i style="--c:var(--green)"></i>A SET YOU CHOSE / ${H} LOCKED</li>
-      <li><i style="--c:var(--pink)"></i>YOUR BODY / REST / FOOD</li>
-      <li><i style="--c:#fff"></i>SUGGESTED / YOU CAN SWAP</li></ul>
-  </div>
   <div class="board">
     <div class="days">${[1,2,3].map(d=>`<button class="day" data-day="${d}"><span>${DAYS[d].tab[0]}</span><small>${DAYS[d].tab[1]}</small></button>`).join("")}</div>
     <div class="rows" id="prows"></div>
   </div>
-  <div class="bar"><button class="back" data-go="music"><span><span class="arr">←</span> BACK</span></button><span id="pmid">DAY 2 OF 3 / HOVER TO EDIT</span><button class="cta" data-go="phone"><span>SEND TO MY PHONE</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="cta" id="pFinish" style="grid-column:1/-1"><span>FINISH</span><span class="arr">→</span></button></div>
 </div>`;},
 
 phone(){return `
@@ -1022,7 +1016,6 @@ home(sc){
     const tick=()=>{if(!document.body.contains(sc)){clearInterval(sc._cd);return;}const now=new Date();let t=new Date(now.getFullYear(),4,14,10);if(t<now)t=new Date(now.getFullYear()+1,4,14,10);
       let ms=t-now;const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60};
       for(const k in v){const el=$("#cd-"+k,sc);if(!el)continue;const val=k==="d"?String(v[k]):pad(v[k]);if(prev[k]!==val){el.textContent=val;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick");prev[k]=val;}}
-      $$(".cd2-n",sc).forEach(el=>{el.style.marginRight="0px";el.style.marginRight=(-el.offsetWidth*.22)+"px";});
       const b=$("#cd-bar",sc);if(b)b.style.width=Math.min(100,Math.max(2,(now-start)/(t-start)*100))+"%";};
     tick();sc._cd=setInterval(tick,1000);}$$(".me-day",sc).forEach(el=>el.addEventListener("click",()=>{S.day=+el.dataset.d;}));
   const hl=$("#homeLogin",sc);if(hl)hl.onclick=()=>{login();toast("signed in / demo");current=null;go("home",true);};
@@ -1432,7 +1425,8 @@ function homeMe(){
     <div>
     <h1 class="big hero-h">${lines("Hi "+name.charAt(0).toUpperCase()+name.slice(1)+".")}</h1>
     <div class="cd2" data-r style="--d:2">${[["d","DAYS"],["h","HOURS"],["m","MIN"],["s","SEC"]].map(([k,l],i)=>`${i?'<span class="cd2-sep">:</span>':""}<span class="cd2-g${k==="s"?" sec":""}"><span class="cd2-n" id="cd-${k}">00</span><span class="cd2-l">${l}</span></span>`).join("")}</div>
-    <p class="cd2-cap" data-r style="--d:3">until the gates open / 14.05 / 10:00</p></div>
+    <p class="cd2-cap" data-r style="--d:3">until the gates open / 14.05 / 10:00</p>
+    <div class="qr me-qr" data-r style="--d:4"><div class="qr-box">${qrCells(29,7)}</div><div><span class="lbl sm">GET THE APP</span><p class="sm" style="margin-top:10px">scan with your phone — your plan opens straight in the app.</p></div></div></div>
 
   </div>
   <div class="me-plan">
@@ -1466,7 +1460,7 @@ function updG(sc){const on=GENRES.filter(([g])=>S.genres[g]>0);const a=on.reduce
 function rowData(d,i){const r=[...DAYS[d].rows[i]];const key=d+"-"+i;if(S.swaps[key]){r[1]=S.swaps[key][0];r[2]=S.swaps[key][1];r[4]="swapped by you";}const type=r[3]==="body"?"body":S.locks.has(key)?"lock":"set";return {r,type,key};}
 function renderPlan(sc,flipKey){
   const d=S.day;$$(".day",sc).forEach(x=>x.classList.toggle("on",+x.dataset.day===d));
-  $("#pkick",sc).textContent=`YOUR PLAN / DAY ${d} OF 3 / 7 BLOCKS`;$("#pmid",sc).textContent=`DAY ${d} OF 3 / HOVER TO EDIT`;
+  $("#pkick",sc).textContent=`YOUR PLAN / DAY ${d} OF 3 / 7 BLOCKS`;
   const rows=$("#prows",sc);rows.style.gridTemplateRows="repeat(7,1fr)";
   rows.innerHTML=DAYS[d].rows.map((_,i)=>{const {r,type,key}=rowData(d,i);
     return `<div class="prow ${type} ${flipKey===key?"flip":""}" style="--i:${flipKey?0:i};${flipKey?"animation:none":""}" data-key="${key}">
@@ -1476,10 +1470,11 @@ function renderPlan(sc,flipKey){
       ${type!=="body"?`<div class="acts"><button class="chip" data-act="lock">${H} ${type==="lock"?"UNLOCK":"LOCK"}</button>${type==="set"?`<button class="chip" data-act="swap">⇄ SWAP</button>`:""}</div>`:""}
     </div>`;}).join("");
   $$(".chip",rows).forEach(c=>c.onclick=e=>{e.stopPropagation();const key=c.closest(".prow").dataset.key;
-    if(c.dataset.act==="lock"){if(S.locks.has(key)){S.locks.delete(key);toast("unlocked — we may move it");}else{S.locks.add(key);toast("locked — this won't move");}const n=$("#lockN",sc);n.classList.add("bump");setTimeout(()=>n.classList.remove("bump"),350);}
+    if(c.dataset.act==="lock"){if(S.locks.has(key)){S.locks.delete(key);toast("unlocked — we may move it");}else{S.locks.add(key);toast("locked — this won't move");}const n=$("#lockN",sc)||document.createElement("i");n.classList.add("bump");setTimeout(()=>n.classList.remove("bump"),350);}
     else{const used=S.swaps[key]?ALTS.indexOf(S.swaps[key][0]):-1;const nm=ALTS[(used+1+Math.floor(Math.random()*3))%ALTS.length];S.swaps[key]=[nm,STAGES[Math.floor(Math.random()*STAGES.length)]];toast("swapped to "+nm);}
     renderPlan(sc,key);bindCursor(sc);});
-  $("#lockCount",sc).textContent=S.locks.size;
+  {const lc=$("#lockCount",sc);if(lc)lc.textContent=S.locks.size;}
+  $("#pFinish",sc).onclick=()=>{if(!S.logged)login();toast("your plan is saved");current=null;go("home");};
   bindCursor(sc);
 }
 
