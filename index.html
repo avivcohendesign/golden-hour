@@ -350,6 +350,13 @@ main{transition:top .6s var(--ease)}
 .legend i{width:20px;height:20px;border:var(--line);background:var(--c)}
 .board{grid-column:2;grid-row:1/3;border-left:var(--line);display:grid;grid-template-rows:60px 1fr}
 .days{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:var(--line)}
+.dnav{display:grid;grid-template-columns:72px 1fr 72px;border-bottom:var(--line)}
+.dnav-t{display:flex;flex-direction:column;justify-content:center;align-items:center;text-transform:uppercase}
+.dnav-t b{font-weight:500;font-size:15px}.dnav-t small{font-size:12px;margin-top:2px}
+.dnav-a{font-size:20px;transition:background .25s,color .25s}
+.dnav-a:first-child{border-right:var(--line)}.dnav-a:last-child{border-left:var(--line)}
+.dnav-a:hover:not(:disabled){background:var(--ink);color:var(--yel)}
+.dnav-a:disabled{opacity:.2;cursor:default}
 .day{padding:10px 24px;text-transform:uppercase;font-weight:500;position:relative;overflow:hidden}
 .day+.day{border-left:var(--line)}
 .day small{display:block;font-weight:400;font-size:13px}
@@ -358,7 +365,7 @@ main{transition:top .6s var(--ease)}
 .day>*{position:relative}.day.on{color:var(--yel)}
 .day:not(.on):hover::before{transform:translateY(-92%)}
 .rows{display:grid;position:relative}
-.prow{display:grid;grid-template-columns:140px 1fr 220px;border-bottom:var(--line);position:relative;background:var(--paper);transition:background .4s,color .4s,transform .4s var(--out);animation:rowIn .6s var(--out) both;animation-delay:calc(var(--i)*55ms)}
+.prow{display:grid;grid-template-columns:140px 1fr;border-bottom:var(--line);position:relative;background:var(--paper);transition:background .4s,color .4s,transform .4s var(--out);animation:rowIn .6s var(--out) both;animation-delay:calc(var(--i)*55ms)}
 @keyframes rowIn{from{opacity:0;transform:translateX(40px)}}
 .prow:last-child{border-bottom:0}
 .prow>div{padding:12px 23px;display:flex;flex-direction:column;justify-content:center;min-width:0}
@@ -373,15 +380,15 @@ main{transition:top .6s var(--ease)}
 .prow .why{font-size:12px;transition:transform .4s var(--out)}
 .prow:hover .nm{transform:translateX(8px)}
 .prow:hover .why{transform:translateX(6px)}
-.prow .acts{position:absolute;right:236px;top:50%;transform:translateY(-50%);display:flex;gap:6px;opacity:0;transition:opacity .3s}
+.prow .acts{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;gap:6px;opacity:0;transition:opacity .3s}
 .prow:hover .acts,.editing .prow .acts{opacity:1}
 .prow .grip{display:none}
 .editing .cell{display:none}
 .editing .board{grid-column:1/-1;border-left:0}
-.editing .prow{grid-template-columns:56px 180px 1fr 320px;cursor:grab}
+.editing .prow{grid-template-columns:56px 180px 1fr;cursor:grab}
 .editing .prow .grip{display:flex;align-items:center;justify-content:center;font-size:22px;border-right:var(--line);opacity:.6}
 .editing .prow:hover .grip{opacity:1}
-.editing .prow .acts{right:344px}
+.editing .prow .acts{right:24px}
 .prow.dragging{opacity:.35}
 .prow.over{box-shadow:inset 0 4px 0 var(--blue)}
 
@@ -974,7 +981,7 @@ plan(){return `
     <p class="sm" style="padding:22px 24px;max-width:430px;position:relative;z-index:2" data-r style="--d:4">green is music you chose. pink is your body — rest, food, shade. hover a block: ${H} to lock, ⇄ to swap.</p>
   </div>
   <div class="board">
-    <div class="days">${[1,2,3].map(d=>`<button class="day" data-day="${d}"><span>${DAYS[d].tab[0]}</span><small>${DAYS[d].tab[1]}</small></button>`).join("")}</div>
+    <div class="dnav"><button class="dnav-a" id="dPrev" aria-label="previous day">←</button><div class="dnav-t"><b id="dTitle"></b><small id="dSub"></small></div><button class="dnav-a" id="dNext" aria-label="next day">→</button></div>
     <div class="rows" id="prows"></div>
   </div>
   <div class="bar" style="grid-template-columns:1fr 1fr"><button class="cta" data-go="phone"><span>GET THE APP</span><span class="arr">→</span></button><button class="back" id="pEdit"><span>EDIT MY PLAN</span><span class="arr">✎</span></button></div>
@@ -1084,7 +1091,7 @@ build(sc){ document.onkeydown=null;
   };setTimeout(tick,900);
 },
 plan(sc){ document.onkeydown=null;if(S.editOnOpen){S.editOnOpen=false;setTimeout(()=>{const b=$("#pEdit",sc);if(b)b.click();},300);}
-  $$(".day",sc).forEach(d=>d.onclick=()=>{S.day=+d.dataset.day;renderPlan(sc);});
+  $("#dPrev",sc).onclick=()=>{if(S.day>1){S.day--;renderPlan(sc);}};$("#dNext",sc).onclick=()=>{if(S.day<3){S.day++;renderPlan(sc);}};
   renderPlan(sc);
 },
 phone(sc){ document.onkeydown=null;
@@ -1489,14 +1496,13 @@ function moveRow(d,a,b){const R=DAYS[d].rows;const times=R.map(r=>r[0]);
   R.forEach((r,i)=>{r[0]=times[i];const k=d+"-"+i;S.locks.delete(k);delete S.swaps[k];if(st[i].lock)S.locks.add(k);if(st[i].swap)S.swaps[k]=st[i].swap;});}
 function rowData(d,i){const r=[...DAYS[d].rows[i]];const key=d+"-"+i;if(S.swaps[key]){r[1]=S.swaps[key][0];r[2]=S.swaps[key][1];r[4]="swapped by you";}const type=r[3]==="body"?"body":S.locks.has(key)?"lock":"set";return {r,type,key};}
 function renderPlan(sc,flipKey){
-  const d=S.day;$$(".day",sc).forEach(x=>x.classList.toggle("on",+x.dataset.day===d));
+  const d=S.day;$$(".day",sc).forEach(x=>x.classList.toggle("on",+x.dataset.day===d));{const t=$("#dTitle",sc);if(t){t.textContent=DAYS[d].tab[0];$("#dSub",sc).textContent=DAYS[d].tab[1];$("#dPrev",sc).disabled=d===1;$("#dNext",sc).disabled=d===3;}}
   $("#pkick",sc).textContent=`YOUR PLAN / DAY ${d} OF 3 / 7 BLOCKS`;
   const rows=$("#prows",sc);rows.style.gridTemplateRows="repeat(7,1fr)";
   rows.innerHTML=DAYS[d].rows.map((_,i)=>{const {r,type,key}=rowData(d,i);
     return `<div class="prow ${type} ${flipKey===key?"flip":""}" style="--i:${flipKey?0:i};${flipKey?"animation:none":""}" data-key="${key}" data-i="${i}" draggable="${sc.classList.contains("editing")}">
       <span class="grip" title="drag to move">⠿</span><div><span class="t">${r[0]}</span><span class="ty">${type==="lock"?H+" LOCKED":type==="body"?"YOUR BODY":"SUGGESTED"}</span><span class="ebar" style="transform:scaleX(${r[5]/100})"></span></div>
       <div><span class="nm">${r[1]}</span><span class="sub">${r[2]}</span></div>
-      <div><span class="why">${r[4]}</span></div>
       ${type!=="body"?`<div class="acts"><button class="chip" data-act="lock">${H} ${type==="lock"?"UNLOCK":"LOCK"}</button>${type==="set"?`<button class="chip" data-act="swap">⇄ SWAP</button>`:""}</div>`:""}
     </div>`;}).join("");
   $$(".chip",rows).forEach(c=>c.onclick=e=>{e.stopPropagation();const key=c.closest(".prow").dataset.key;
