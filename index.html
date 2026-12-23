@@ -967,7 +967,7 @@ plan(){return `
     <div class="days">${[1,2,3].map(d=>`<button class="day" data-day="${d}"><span>${DAYS[d].tab[0]}</span><small>${DAYS[d].tab[1]}</small></button>`).join("")}</div>
     <div class="rows" id="prows"></div>
   </div>
-  <div class="bar" style="grid-template-columns:1fr 1fr"><button class="back" id="pEdit"><span>EDIT MY PLAN</span><span class="arr">✎</span></button><button class="cta" data-go="phone"><span>GET THE APP / QR</span><span class="arr">→</span></button></div>
+  <div class="bar" style="grid-template-columns:1fr 1fr"><button class="cta" data-go="phone"><span>GET THE APP</span><span class="arr">→</span></button><button class="back" id="pEdit"><span>EDIT MY PLAN</span><span class="arr">✎</span></button></div>
 </div>`;},
 
 phone(){return `
