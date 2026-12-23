@@ -156,7 +156,7 @@ main{transition:top .6s var(--ease)}
 .marquee b{color:var(--pink);font-weight:500;margin:0 22px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* ---------- HOME · SIGNED IN ---------- */
+/* ---------- HOME / SIGNED IN ---------- */
 #home.me .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 60px}
 .me-hi{display:flex;flex-direction:column;justify-content:space-between}
 .me-hi .h1{font-size:clamp(64px,7.6vw,118px)}
@@ -773,34 +773,34 @@ function glyph(name, cls=""){const g=GLYPH[name];return `<svg class="glyph ${cls
 /* ================= data ================= */
 const S = { answers:{}, genres:{}, day:2, locks:new Set(["1-3","1-6","2-3","2-6","3-2","3-6"]), swaps:{} };
 const QUESTIONS = [
-  {k:"rhythm", kicker:"QUESTION 01 / 03 · YOUR RHYTHM", h:"when do\nyou come\nalive?", sub:"pick one. we'll put your big sets in your peak hours.", deco:"hands",
+  {k:"rhythm", kicker:"QUESTION 01 / 03 / YOUR RHYTHM", h:"when do\nyou come\nalive?", sub:"pick one. we'll put your big sets in your peak hours.", deco:"hands",
    opts:[["SUNRISE","05:00 — 08:00"],["MORNING","08:00 — 12:00"],["AFTERNOON","12:00 — 17:00"],["SUNSET","17:00 — 21:00"],["AFTER MIDNIGHT","00:00 — 04:00"]], body:"SLEEP"},
-  {k:"heat", kicker:"QUESTION 02 / 03 · THE HEAT", h:"how do\nyou handle\n34°?", sub:"the negev is hot at noon. we'll plan your shade around it.", deco:"sun",
+  {k:"heat", kicker:"QUESTION 02 / 03 / THE HEAT", h:"how do\nyou handle\n34°?", sub:"the negev is hot at noon. we'll plan your shade around it.", deco:"sun",
    opts:[["I MELT","shade every hour"],["SHADE BREAKS","a pause after each set"],["I'M FINE","just water"],["BRING IT ON","noon sets please"]], body:"HEAT"},
-  {k:"crowd", kicker:"QUESTION 03 / 03 · PEOPLE", h:"how close\nto the\ncrowd?", sub:"some people recharge in the front row. some at the edge.", deco:"palm",
+  {k:"crowd", kicker:"QUESTION 03 / 03 / PEOPLE", h:"how close\nto the\ncrowd?", sub:"some people recharge in the front row. some at the edge.", deco:"palm",
    opts:[["FRONT ROW","I want to feel the bass"],["IN THE MIDDLE","with my friends"],["AT THE EDGE","room to dance"],["FROM FAR AWAY","on a blanket"]], body:"PEOPLE"}
 ];
 const GENRES = [["TECHNO",14],["HOUSE",9],["INDIE",11],["AMBIENT",6],["JAZZ",4],["PSYTRANCE",8],["WORLD",5],["HIP HOP",3]];
 const DAYS = {
- 1:{tab:["DAY 1 · THU","14.05 · 31°"],rows:[
-  ["11:00","breakfast","CAMP · FIRST MORNING","body","slow start — you just arrived",88],
+ 1:{tab:["DAY 1 / THU","14.05 / 31°"],rows:[
+  ["11:00","breakfast","CAMP / FIRST MORNING","body","slow start — you just arrived",88],
   ["13:00","Dune Ritual","SAND CIRCLE","set","matched to your ambient",80],
   ["15:00","rest","SHADE DOME","body","hottest hour of the day",70],
   ["18:00","Moon Choir","DOME STAGE","set","sunset set — the light is soft",72],
   ["20:00","dinner + water","FOOD COURT","body","refuel before the night",64],
   ["23:00","Salt & Sun","SAND CIRCLE","set","techno — your peak hour",68],
   ["01:30","Four Elements","MAIN STAGE","set","big set after midnight",60]]},
- 2:{tab:["DAY 2 · FRI","15.05 · 34°"],rows:[
-  ["10:30","breakfast","CAMP · SLOW START","body","you slept late — no rush",92],
+ 2:{tab:["DAY 2 / FRI","15.05 / 34°"],rows:[
+  ["10:30","breakfast","CAMP / SLOW START","body","you slept late — no rush",92],
   ["12:30","Moon Choir","DOME STAGE","set","in the shade at 34°",84],
   ["14:00","rest","SHADE DOME","body","hottest hour of the day",70],
   ["17:30","Four Elements","MAIN STAGE","set","you loved it",72],
   ["19:30","dinner + water","FOOD COURT","body","refuel before the night",62],
   ["21:00","Salt & Sun","SAND CIRCLE","set","matched to your techno",66],
   ["00:30","Night Bloom","MAIN STAGE","set","big set — you're a night owl",58]]},
- 3:{tab:["DAY 3 · SAT","16.05 · 33°"],rows:[
-  ["08:00","rest in shade","CAMP · SLOW START","body","the last morning is gentle",95],
-  ["11:00","Dune Ritual","SAND CIRCLE · 31°","set","before the heat",84],
+ 3:{tab:["DAY 3 / SAT","16.05 / 33°"],rows:[
+  ["08:00","rest in shade","CAMP / SLOW START","body","the last morning is gentle",95],
+  ["11:00","Dune Ritual","SAND CIRCLE / 31°","set","before the heat",84],
   ["14:00","Four Elements","MAIN STAGE","set","you loved it",66],
   ["17:00","reset","SHADE SHOWERS","body","cool down — 28°",55],
   ["17:30","Salt Orchestra","DESERT STAGE","set","golden hour set",58],
@@ -845,13 +845,13 @@ home(){if(S.logged)return homeMe();return `
   </div>
   <div class="ctas" style="grid-column:1;display:grid;grid-template-columns:2fr 1fr">${S.logged
     ?`<button class="plan-bar" data-go="${S.answers.rhythm?"plan":"intro"}" data-cursor="plan"><span>MY PLAN</span><span class="arr">→</span></button><button class="plan-bar alt" data-go="done" data-cursor="ticket"><span>MY TICKET</span><span class="arr">→</span></button>`
-    :`<button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET · ₪890</span><span class="arr">→</span></button><button class="plan-bar alt" id="homeLogin" data-cursor="log in"><span>LOG IN</span><span class="arr">→</span></button>`}</div>
+    :`<button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET / ₪890</span><span class="arr">→</span></button><button class="plan-bar alt" id="homeLogin" data-cursor="log in"><span>LOG IN</span><span class="arr">→</span></button>`}</div>
 </div>`;},
 
 intro(){return `
 <div class="grid">
   <div class="cell" style="grid-row:1">
-    <p class="lbl q-kicker" data-r>CALIBRATION · <span id="clock">00:00</span> / 03:00</p>
+    <p class="lbl q-kicker" data-r>CALIBRATION / <span id="clock">00:00</span> / 03:00</p>
     <h1 class="big h1">${lines("let's tune\nthe festival\nto you.")}</h1>
     <p class="sm" style="padding:22px 24px;max-width:470px" data-r style="--d:4">three minutes. you tell us how your body works and what you want to hear — we do the rest. you can change everything later.</p>
   </div>
@@ -873,33 +873,33 @@ q(){return `
     <div class="qswap" id="qwrap"></div>
   </div>
   <div class="opts" id="opts"></div>
-  <div class="bar"><button class="back" id="qback"><span><span class="arr">←</span> BACK</span></button><span class="prog" id="prog"></span><button class="cta" id="qnext" disabled><span>NEXT QUESTION</span><span class="hint" id="qhint" style="display:none">PICK ONE · OR PRESS 1—5</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" id="qback"><span><span class="arr">←</span> BACK</span></button><span class="prog" id="prog"></span><button class="cta" id="qnext" disabled><span>NEXT QUESTION</span><span class="hint" id="qhint" style="display:none">PICK ONE / OR PRESS 1—5</span><span class="arr">→</span></button></div>
 </div>`;},
 
 music(){return `
 <div class="grid">
   <div class="cell" style="display:flex;flex-direction:column;padding-bottom:24px">
     <div class="m-deco" id="mdeco">${glyph("hands")}</div>
-    <p class="lbl q-kicker" data-r>STEP 02 · YOUR TASTE</p>
+    <p class="lbl q-kicker" data-r>STEP 02 / YOUR TASTE</p>
     <h1 class="big h1" style="position:relative;z-index:2">${lines("what do\nyou want\nto hear?")}</h1>
     <p class="sm q-sub" data-r style="--d:4">tap a genre to like it.<br>tap again to love it. third tap — gone.</p>
     <button class="spotify" data-r style="--d:6" id="spot">CONNECT SPOTIFY INSTEAD <span class="arr">→</span></button>
   </div>
   <div class="genres">${GENRES.map(([g,n],i)=>`<button class="genre" data-g="${g}" data-cursor="tap"><span class="top"><span>${g}</span><span class="tag"></span></span><span><span class="sm">${n} ARTISTS</span><span class="meter" style="margin-top:12px"><i></i><i></i><i></i></span></span></button>`).join("")}</div>
-  <div class="bar"><button class="back" data-go="q"><span><span class="arr">←</span> BACK</span></button><span id="gcount">0 GENRES · 0 ARTISTS</span><button class="cta" id="mnext" disabled><span class="prog-fill"></span><span id="mlbl">BUILD MY PLAN</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" data-go="q"><span><span class="arr">←</span> BACK</span></button><span id="gcount">0 GENRES / 0 ARTISTS</span><button class="cta" id="mnext" disabled><span class="prog-fill"></span><span id="mlbl">BUILD MY PLAN</span><span class="arr">→</span></button></div>
 </div>`;},
 
 build(){return `
 <div class="grid">
   <div class="cell" style="grid-row:1">
     <div class="b-deco">${glyph("hands")}</div>
-    <p class="lbl q-kicker" data-r>BUILDING · 3 DAYS · 60 ARTISTS · 5 STAGES</p>
+    <p class="lbl q-kicker" data-r>BUILDING / 3 DAYS / 60 ARTISTS / 5 STAGES</p>
     <h1 class="big h1" style="position:relative;z-index:2">${lines("building\nyour\ndays.")}</h1>
     <p class="sm" style="padding:22px 24px;max-width:320px;position:relative;z-index:2" data-r style="--d:4">a few seconds — and you see why your plan looks the way it does.</p>
   </div>
   <div class="cell bt" style="grid-row:2;display:grid;grid-template-columns:1fr 1fr">
     <div class="pct"><span class="big" id="pct">0%</span><span class="lbl">BUILT</span></div>
-    <div class="bars bl"><span class="lbl">YOUR ENERGY · DAY 1—3</span><div class="rows" id="ebars">${[92,84,72,88,66,58].map(v=>`<i style="--v:${v/100}"></i>`).join("")}${[70,60,52,46].map(v=>`<i class="thin" style="--v:${v/100}"></i>`).join("")}</div></div>
+    <div class="bars bl"><span class="lbl">YOUR ENERGY / DAY 1—3</span><div class="rows" id="ebars">${[92,84,72,88,66,58].map(v=>`<i style="--v:${v/100}"></i>`).join("")}${[70,60,52,46].map(v=>`<i class="thin" style="--v:${v/100}"></i>`).join("")}</div></div>
   </div>
   <div class="log" id="log"></div>
   <div class="bar"><button class="back" data-go="music"><span><span class="arr">←</span> BACK TO MUSIC</span></button><span id="checks">0 OF 6 CHECKS</span><button class="cta" id="bnext" data-go="plan" disabled><span>SEE MY PLAN</span><span class="arr">→</span></button></div>
@@ -909,28 +909,28 @@ plan(){return `
 <div class="grid">
   <div class="cell" style="grid-row:1">
     <div class="p-deco">${glyph("hands")}</div>
-    <p class="lbl q-kicker" data-r id="pkick">YOUR PLAN · DAY 2 OF 3 · 7 BLOCKS</p>
+    <p class="lbl q-kicker" data-r id="pkick">YOUR PLAN / DAY 2 OF 3 / 7 BLOCKS</p>
     <h1 class="big h1" style="position:relative;z-index:2">${lines("your\nplan's\nready.")}</h1>
     <p class="sm" style="padding:22px 24px;max-width:430px;position:relative;z-index:2" data-r style="--d:4">green is music you chose. pink is your body — rest, food, shade. hover a block: ${H} to lock, ⇄ to swap.</p>
   </div>
   <div class="cell bt" style="grid-row:2;display:grid;grid-template-columns:1fr 1fr">
-    <div class="pct lockN" id="lockN"><span class="big" id="lockCount">0</span><span class="lbl">LOCKED · ALL 3 DAYS ${H}</span></div>
+    <div class="pct lockN" id="lockN"><span class="big" id="lockCount">0</span><span class="lbl">LOCKED / ALL 3 DAYS ${H}</span></div>
     <ul class="legend bl"><span class="lbl">HOW TO READ IT</span>
-      <li><i style="--c:var(--green)"></i>A SET YOU CHOSE · ${H} LOCKED</li>
-      <li><i style="--c:var(--pink)"></i>YOUR BODY · REST / FOOD</li>
-      <li><i style="--c:#fff"></i>SUGGESTED · YOU CAN SWAP</li></ul>
+      <li><i style="--c:var(--green)"></i>A SET YOU CHOSE / ${H} LOCKED</li>
+      <li><i style="--c:var(--pink)"></i>YOUR BODY / REST / FOOD</li>
+      <li><i style="--c:#fff"></i>SUGGESTED / YOU CAN SWAP</li></ul>
   </div>
   <div class="board">
     <div class="days">${[1,2,3].map(d=>`<button class="day" data-day="${d}"><span>${DAYS[d].tab[0]}</span><small>${DAYS[d].tab[1]}</small></button>`).join("")}</div>
     <div class="rows" id="prows"></div>
   </div>
-  <div class="bar"><button class="back" data-go="music"><span><span class="arr">←</span> BACK</span></button><span id="pmid">DAY 2 OF 3 · HOVER TO EDIT</span><button class="cta" data-go="phone"><span>SEND TO MY PHONE</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" data-go="music"><span><span class="arr">←</span> BACK</span></button><span id="pmid">DAY 2 OF 3 / HOVER TO EDIT</span><button class="cta" data-go="phone"><span>SEND TO MY PHONE</span><span class="arr">→</span></button></div>
 </div>`;},
 
 phone(){return `
 <div class="grid">
   <div class="cell" style="grid-row:1">
-    <p class="lbl q-kicker" data-r id="phkick">PLAN READY · 3 DAYS · 0 ♥ LOCKED</p>
+    <p class="lbl q-kicker" data-r id="phkick">PLAN READY / 3 DAYS / 0 ♥ LOCKED</p>
     <h1 class="big h1">${lines("now it\nlives in\nyour pocket.")}</h1>
     <p class="sm" style="padding:22px 24px;max-width:540px" data-r style="--d:4">at the festival the app keeps listening — your energy, the heat, your mornings — and quietly moves things around. tap a block in the phone →</p>
   </div>
@@ -946,12 +946,12 @@ phone(){return `
     <div class="dev-sun">${glyph("sun")}</div>
     <div class="dev-hands">${glyph("hands")}</div>
     <div class="device"><div class="scr">
-      <div class="island" id="island"><div class="note">shade at dome stage · moved your rest 15 min earlier</div></div>
+      <div class="island" id="island"><div class="note">shade at dome stage / moved your rest 15 min earlier</div></div>
       <div class="app" id="app"></div>
       <div class="act" id="act"></div>
     </div></div>
   </div>
-  <div class="bar"><button class="back" data-go="plan"><span><span class="arr">←</span> KEEP EDITING</span></button><span>SAVED · SYNCED TO YOUR TICKET</span><button class="cta" data-go="home"><span>DONE · SEE YOU AT THE GATE</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" data-go="plan"><span><span class="arr">←</span> KEEP EDITING</span></button><span>SAVED / SYNCED TO YOUR TICKET</span><button class="cta" data-go="home"><span>DONE / SEE YOU AT THE GATE</span><span class="arr">→</span></button></div>
 </div>`;}
 };
 
@@ -990,7 +990,7 @@ home(sc){
       for(const k in v){const el=$("#cd-"+k,sc);if(!el)continue;const val=k==="d"?String(v[k]):pad(v[k]);if(prev[k]!==val){el.textContent=val;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick");prev[k]=val;}}
       const b=$("#cd-bar",sc);if(b)b.style.width=Math.min(100,Math.max(2,(now-start)/(t-start)*100))+"%";};
     tick();sc._cd=setInterval(tick,1000);}$$(".me-day",sc).forEach(el=>el.addEventListener("click",()=>{S.day=+el.dataset.d;}));
-  const hl=$("#homeLogin",sc);if(hl)hl.onclick=()=>{login();toast("signed in · demo");current=null;go("home",true);};
+  const hl=$("#homeLogin",sc);if(hl)hl.onclick=()=>{login();toast("signed in / demo");current=null;go("home",true);};
   setTimeout(()=>$$("[data-count]",sc).forEach(el=>countUp(el,+el.dataset.count,1400)),500);
   $$(".plan-bar",sc).forEach(bar=>bar.addEventListener("mousemove",e=>{const r=bar.getBoundingClientRect();bar.style.setProperty("--mx",(e.clientX-r.left)+"px");}));
   const sp=$("#splat",sc);if(sp)sc.addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;sp.style.transform=`translate(${x*-40}px,${y*-30}px) scale(${1+Math.abs(x)*.15})`;});
@@ -1011,7 +1011,7 @@ music(sc){
   $$(".genre",sc).forEach(b=>{const g=b.dataset.g;setG(b,S.genres[g]||0);
     b.addEventListener("click",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--x",(e.clientX-r.left)+"px");b.style.setProperty("--y",(e.clientY-r.top)+"px");const v=((S.genres[g]||0)+1)%3;S.genres[g]=v;setG(b,v);updG(sc);
       const d=$("#mdeco",sc);d.style.transform=`scale(${1+v*.06}) rotate(${v*8-8}deg)`;});});
-  $("#spot",sc).onclick=()=>{GENRES.slice(0,4).forEach(([g])=>S.genres[g]=2);$$(".genre",sc).forEach(b=>setG(b,S.genres[b.dataset.g]||0));updG(sc);toast("spotify connected · 4 genres loved");};
+  $("#spot",sc).onclick=()=>{GENRES.slice(0,4).forEach(([g])=>S.genres[g]=2);$$(".genre",sc).forEach(b=>setG(b,S.genres[b.dataset.g]||0));updG(sc);toast("spotify connected / 4 genres loved");};
   updG(sc);
 },
 build(sc){ document.onkeydown=null;
@@ -1034,7 +1034,7 @@ plan(sc){ document.onkeydown=null;
   renderPlan(sc);
 },
 phone(sc){ document.onkeydown=null;
-  $("#phkick",sc).innerHTML=`PLAN READY · 3 DAYS · ${S.locks.size} ${H} LOCKED · ${21-S.locks.size} FLEXIBLE`;
+  $("#phkick",sc).innerHTML=`PLAN READY / 3 DAYS / ${S.locks.size} ${H} LOCKED / ${21-S.locks.size} FLEXIBLE`;
   // qr
   let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;const N=29;let h="";
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const f=(a,b)=>x>=a&&x<a+7&&y>=b&&y<b+7;let on;
@@ -1044,8 +1044,8 @@ phone(sc){ document.onkeydown=null;
   $$(".link[data-t]",sc).forEach(a=>a.onclick=e=>{e.preventDefault();toast("opening "+a.dataset.t+" …");});
   const sms=$("#sms",sc);sms.onclick=e=>{e.preventDefault();if(sms.dataset.state==="sent")return;
     if(!sms.dataset.state){sms.dataset.state="ask";$("#smsLbl",sc).innerHTML=`<input id="tel" placeholder="050-000-0000" inputmode="tel">`;setTimeout(()=>$("#tel",sc).focus(),50);
-      $("#tel",sc).onkeydown=ev=>{if(ev.key==="Enter"){sms.dataset.state="sent";$("#smsLbl",sc).textContent="LINK SENT · CHECK YOUR PHONE";toast("demo — no message was really sent");}};}
-    else if(sms.dataset.state==="ask"&&!e.target.matches("input")){sms.dataset.state="sent";$("#smsLbl",sc).textContent="LINK SENT · CHECK YOUR PHONE";toast("demo — no message was really sent");}};
+      $("#tel",sc).onkeydown=ev=>{if(ev.key==="Enter"){sms.dataset.state="sent";$("#smsLbl",sc).textContent="LINK SENT / CHECK YOUR PHONE";toast("demo — no message was really sent");}};}
+    else if(sms.dataset.state==="ask"&&!e.target.matches("input")){sms.dataset.state="sent";$("#smsLbl",sc).textContent="LINK SENT / CHECK YOUR PHONE";toast("demo — no message was really sent");}};
   renderApp(sc);
   setTimeout(()=>{const isl=$("#island",sc);if(!isl)return;isl.classList.add("wide");setTimeout(()=>isl.classList.remove("wide"),3800);},2200);
 }
@@ -1056,7 +1056,7 @@ const ADDONS=[["camp","CAMPING SPOT",250,"palm","helps us plan your mornings"],[
 function orderLines(){const L=[];const p=T.pass==="full"?["3-DAY PASS",890]:[`DAY ${T.day} PASS`,390];L.push([`${p[0]} × ${T.qty}`,p[1]*T.qty]);ADDONS.forEach(a=>{if(T.add.has(a[0]))L.push([a[1],a[2]]);});L.push(["SERVICE FEE",0]);return L;}
 const total=()=>orderLines().reduce((s,l)=>s+l[1],0);
 const ILS=n=>`<span class="cur-sym">₪</span> ${n.toLocaleString("en-US")}`;
-function orderHTML(){const L=orderLines();return `<div class="oh"><span class="lbl xs">YOUR ORDER</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}${T.add.has("camp")?" + camping":""}</div><span class="xs">GOLDEN HOUR · 14—16.05</span></div>
+function orderHTML(){const L=orderLines();return `<div class="oh"><span class="lbl xs">YOUR ORDER</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}${T.add.has("camp")?" + camping":""}</div><span class="xs">GOLDEN HOUR / 14—16.05</span></div>
   <div class="ol">${L.map((l,i)=>`<div style="animation-delay:${i*50}ms"><span>${l[0]}</span><span>${ILS(l[1])}</span></div>`).join("")}</div>
   <div class="tot" id="tot"><span class="lbl xs">TOTAL</span><span class="big">${ILS(total())}</span><small>tickets sent by email + sms</small></div>`;}
 function refreshOrder(sc){const o=$(".order",sc);if(!o)return;o.innerHTML=orderHTML();const t=$("#tot",sc);t.classList.add("bump");setTimeout(()=>t.classList.remove("bump"),400);const p=$("#payAmt",sc);if(p)p.innerHTML=ILS(total());}
@@ -1065,10 +1065,10 @@ function qrCells(n,seed){let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280
 Object.assign(SCREENS,{
 tickets(){return `<div class="grid">
   <div class="tx-main">
-    <p class="lbl q-kicker" data-r>14—16.05 · NEGEV · 3 DAYS · 5 STAGES</p>
+    <p class="lbl q-kicker" data-r>14—16.05 / NEGEV / 3 DAYS / 5 STAGES</p>
     <h1 class="big h1">${lines("choose your\ntickets.")}</h1>
     <div class="passes">
-      <div class="pass ${T.pass==="full"?"sel":""}" data-pass="full" data-cursor="pick"><div><span class="pn">3-day pass</span><span class="sm" style="margin-top:6px">all three days · sunrise to late night</span></div>
+      <div class="pass ${T.pass==="full"?"sel":""}" data-pass="full" data-cursor="pick"><div><span class="pn">3-day pass</span><span class="sm" style="margin-top:6px">all three days / sunrise to late night</span></div>
         <div><span class="price">${ILS(890)}</span></div>
         <div><div class="qty"><button data-q="-1">−</button><span id="qty">${T.qty}</span><button data-q="1">+</button></div></div></div>
       <div class="pass ${T.pass==="day"?"sel":""}" data-pass="day" data-cursor="pick"><div><span class="pn">day pass</span><span class="sm" style="margin-top:6px">pick one day</span></div>
@@ -1076,7 +1076,7 @@ tickets(){return `<div class="grid">
         <div><div class="dchips">${[1,2,3].map(d=>`<button class="dchip ${T.day===d?"on":""}" data-d="${d}">DAY ${d}</button>`).join("")}</div></div></div>
     </div>
     <p class="k-lbl">ADD-ONS</p>
-    <div class="addons" style="margin-top:12px;border-top:var(--line)">${ADDONS.map(a=>`<button class="addon ${T.add.has(a[0])?"on":""}" data-a="${a[0]}" data-cursor="add"><span class="row"><span>${a[1]}</span><span class="bx">${T.add.has(a[0])?"✓":""}</span></span><span class="sm">+ ${ILS(a[2])} · <span style="text-transform:none">${a[4]}</span></span><span class="gl">${glyph(a[3])}</span></button>`).join("")}</div>
+    <div class="addons" style="margin-top:12px;border-top:var(--line)">${ADDONS.map(a=>`<button class="addon ${T.add.has(a[0])?"on":""}" data-a="${a[0]}" data-cursor="add"><span class="row"><span>${a[1]}</span><span class="bx">${T.add.has(a[0])?"✓":""}</span></span><span class="sm">+ ${ILS(a[2])} / <span style="text-transform:none">${a[4]}</span></span><span class="gl">${glyph(a[3])}</span></button>`).join("")}</div>
     <p class="tx-note" data-r style="--d:6">your camping spot helps us plan your mornings — we know where you wake up.</p>
   </div>
   <div class="order">${orderHTML()}</div>
@@ -1088,16 +1088,16 @@ signin(){return `<div class="grid">
     <h1 class="big h1">${lines("sign in.")}</h1>
     <div class="form">
       <div class="fld full"><label>EMAIL</label><input id="si-em" placeholder="you@email.com" autocomplete="off"></div>
-      <div class="fld full"><label>PASSWORD · DEMO, DON'T USE A REAL ONE</label><input id="si-pw" type="password" placeholder="••••••••" autocomplete="off"></div>
+      <div class="fld full"><label>PASSWORD / DEMO, DON'T USE A REAL ONE</label><input id="si-pw" type="password" placeholder="••••••••" autocomplete="off"></div>
     </div>
     <p class="tx-note">no account yet? <a href="#" data-go="tickets" style="text-decoration:underline">buy a ticket</a> — it creates one.</p>
   </div>
   <div class="order si-side"><div class="si-gl">${glyph("sun")}</div><div class="si-tx"><span class="lbl">YOUR PLAN IS WAITING</span><p>sign in to see your 3 days, your locked artists and your water + shade breaks.</p></div></div>
-  <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm" id="simsg">ANY EMAIL WORKS</span><span class="sm">DEMO · NOTHING IS SAVED</span><button class="cta" id="siGo"><span>SIGN IN</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm" id="simsg">ANY EMAIL WORKS</span><span class="sm">DEMO / NOTHING IS SAVED</span><button class="cta" id="siGo"><span>SIGN IN</span><span class="arr">→</span></button></div>
 </div>`;},
 account(){const nm=T.name||"Aviv C.";return `<div class="grid">
   <div class="tx-main">
-    <p class="lbl q-kicker" data-r>SIGNED IN · ${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} · 14—16.05</p>
+    <p class="lbl q-kicker" data-r>SIGNED IN / ${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} / 14—16.05</p>
     <h1 class="big h1">${lines(nm.toLowerCase())}</h1>
     <div class="acc-list">
       <button class="acc-row" data-go="plan"><span class="lbl">01</span><b>my plan</b><span class="arr">→</span></button>
@@ -1105,7 +1105,7 @@ account(){const nm=T.name||"Aviv C.";return `<div class="grid">
       <button class="acc-row" data-go="phone"><span class="lbl">03</span><b>get the app</b><span class="arr">→</span></button>
     </div>
   </div>
-  <div class="order si-side"><div class="si-gl">${glyph("palm")}</div><div class="si-tx"><span class="lbl">CAMP ZONE C</span><p>gates open 14.05 · 10:00. bring water, a hat and something warm for the desert night.</p></div></div>
+  <div class="order si-side"><div class="si-gl">${glyph("palm")}</div><div class="si-tx"><span class="lbl">CAMP ZONE C</span><p>gates open 14.05 / 10:00. bring water, a hat and something warm for the desert night.</p></div></div>
   <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="back" id="accOut"><span>LOG OUT</span></button><span class="sm"></span><button class="cta" data-go="plan"><span>OPEN MY PLAN</span><span class="arr">→</span></button></div>
 </div>`;},
 details(){return `<div class="grid">
@@ -1117,13 +1117,13 @@ details(){return `<div class="grid">
       <div class="fld"><label>LAST NAME</label><input id="ln" placeholder="C." autocomplete="off"></div>
       <div class="fld full"><label>EMAIL</label><input id="em" placeholder="you@email.com" autocomplete="off"></div>
       <div class="fld"><label>PASSWORD</label><input type="password" placeholder="••••••••" autocomplete="new-password"></div>
-      <div class="fld"><label>PHONE · FOR YOUR TICKET SMS</label><input placeholder="05x-xxx-xxxx" inputmode="tel" autocomplete="off"></div>
+      <div class="fld"><label>PHONE / FOR YOUR TICKET SMS</label><input placeholder="05x-xxx-xxxx" inputmode="tel" autocomplete="off"></div>
     </div>
     <button class="check ${T.terms?"on":""}" id="terms"><span class="bx">${T.terms?"✓":""}</span>I AGREE TO THE TERMS</button>
     <p class="tx-note">one account, one ticket — you'll use it to plan your festival. <a href="#" data-go="signin" style="text-decoration:underline">already have an account? sign in</a></p>
   </div>
   <div class="order">${orderHTML()}</div>
-  <div class="bar"><button class="back" data-go="tickets"><span><span class="arr">←</span> TICKETS</span></button><span class="sm" id="dmsg">FILL YOUR NAME + AGREE</span><span class="sm">DEMO · NOTHING IS SAVED</span><button class="cta" id="dnext" data-go="pay" ${T.terms?"":"disabled"}><span>CONTINUE TO PAYMENT</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" data-go="tickets"><span><span class="arr">←</span> TICKETS</span></button><span class="sm" id="dmsg">FILL YOUR NAME + AGREE</span><span class="sm">DEMO / NOTHING IS SAVED</span><button class="cta" id="dnext" data-go="pay" ${T.terms?"":"disabled"}><span>CONTINUE TO PAYMENT</span><span class="arr">→</span></button></div>
 </div>`;},
 pay(){return `<div class="grid">
   <div class="tx-main">
@@ -1140,29 +1140,29 @@ pay(){return `<div class="grid">
     <div class="demo">● DEMO PROTOTYPE — THE CARD IS FAKE. DON'T TYPE REAL CARD DETAILS.</div>
   </div>
   <div class="order">${orderHTML()}</div>
-  <div class="bar"><button class="back" data-go="details"><span><span class="arr">←</span> YOUR DETAILS</span></button><span class="sm">WE NEVER STORE YOUR CARD</span><span class="sm">SSL · 3D SECURE</span><button class="cta" id="payBtn"><span class="prog-fill"></span><span id="payLbl">PAY <span id="payAmt">${ILS(total())}</span></span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" data-go="details"><span><span class="arr">←</span> YOUR DETAILS</span></button><span class="sm">WE NEVER STORE YOUR CARD</span><span class="sm">SSL / 3D SECURE</span><button class="cta" id="payBtn"><span class="prog-fill"></span><span id="payLbl">PAY <span id="payAmt">${ILS(total())}</span></span><span class="arr">→</span></button></div>
 </div>`;},
 done(){const name=T.name||"Aviv C.";return `<div class="grid">
   <div class="confetti" id="confetti"></div>
   <div class="dn-left">
-    <p class="lbl q-kicker" data-r>ORDER #GH-2405-118 · PAID ${ILS(total())}</p>
+    <p class="lbl q-kicker" data-r>ORDER #GH-2405-118 / PAID ${ILS(total())}</p>
     <h1 class="big h1">${lines("you're\ngoing.")}</h1>
     <p class="sm" style="padding:16px 24px 0" data-r style="--d:3">your ticket is on its way to your email and phone.</p>
     <div class="ticketcard"><div class="stub"><div class="qr-mini">${qrCells(21,11)}</div><span class="xs">SCAN AT GATE A</span></div>
-      <div class="main"><span class="xs">GOLDEN HOUR · 14—16.05</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}</div>
-      <dl><div><dt>NAME</dt><dd>${name}</dd></div><div><dt>DAYS</dt><dd>${T.pass==="full"?"14—16.05":"DAY "+T.day}</dd></div><div><dt>GATE</dt><dd>A · 10:00</dd></div><div><dt>CAMP</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div></dl></div></div>
+      <div class="main"><span class="xs">GOLDEN HOUR / 14—16.05</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}</div>
+      <dl><div><dt>NAME</dt><dd>${name}</dd></div><div><dt>DAYS</dt><dd>${T.pass==="full"?"14—16.05":"DAY "+T.day}</dd></div><div><dt>GATE</dt><dd>A / 10:00</dd></div><div><dt>CAMP</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div></dl></div></div>
     <div class="wal-row"><button class="chip" id="wal">+ ADD TO WALLET</button><span class="xs">ALSO SENT TO YOUR EMAIL</span></div>
     <div class="infos"><div>DAYS<b>14—16.05</b></div><div>GATES OPEN<b>10:00</b></div><div>YOUR CAMP<b>${T.add.has("camp")?"ZONE C":"NO CAMPING"}</b></div><div>GETTING THERE<b>SHUTTLE EVERY 20′</b></div></div>
   </div>
   <div class="next">
     <div class="nh"><span class="lbl">NEXT STEP</span><div class="big">plan your<br>festival.</div><p class="sm">we'll build three days around your energy, the heat and the shade.</p></div>
     <div class="nsteps">
-      <div class="nstep" style="--c:var(--pink)"><span class="gl">${glyph("palm")}</span><span><b>01 · tell us about you</b><span class="sm">3 questions</span></span></div>
-      <div class="nstep" style="--c:var(--green)"><span class="gl">${glyph("hands")}</span><span><b>02 · your music</b><span class="sm">genres you love</span></span></div>
-      <div class="nstep" style="--c:var(--blue)"><span class="gl">${glyph("sun")}</span><span><b>03 · we build your plan</b><span class="sm">you just ♥ what you can't miss</span></span></div>
+      <div class="nstep" style="--c:var(--pink)"><span class="gl">${glyph("palm")}</span><span><b>01 / tell us about you</b><span class="sm">3 questions</span></span></div>
+      <div class="nstep" style="--c:var(--green)"><span class="gl">${glyph("hands")}</span><span><b>02 / your music</b><span class="sm">genres you love</span></span></div>
+      <div class="nstep" style="--c:var(--blue)"><span class="gl">${glyph("sun")}</span><span><b>03 / we build your plan</b><span class="sm">you just ♥ what you can't miss</span></span></div>
     </div>
   </div>
-  <div class="bar" style="grid-template-columns:1fr 1fr 2fr"><button class="back" data-go="home"><span>LATER</span></button><span class="sm">YOUR BODY · WAITING<span class="blink">_</span></span><button class="cta" data-go="intro" data-cursor="go"><span>PLAN MY FESTIVAL</span><span class="arr">→</span></button></div>
+  <div class="bar" style="grid-template-columns:1fr 1fr 2fr"><button class="back" data-go="home"><span>LATER</span></button><span class="sm">YOUR BODY / WAITING<span class="blink">_</span></span><button class="cta" data-go="intro" data-cursor="go"><span>PLAN MY FESTIVAL</span><span class="arr">→</span></button></div>
 </div>`;}
 });
 Object.assign(INIT,{
@@ -1174,7 +1174,7 @@ tickets(sc){document.onkeydown=null;sc.classList.add("tx");
 },
 signin(sc){document.onkeydown=null;sc.classList.add("tx");$("#profBtn").classList.add("here");
   $$(".fld input",sc).forEach(i=>i.oninput=()=>i.parentElement.classList.toggle("ok",i.value.trim().length>1));
-  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;$("#simsg",sc).textContent="SIGNING IN…";setTimeout(()=>{login();toast("signed in · demo");go("home");},700);};
+  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;$("#simsg",sc).textContent="SIGNING IN…";setTimeout(()=>{login();toast("signed in / demo");go("home");},700);};
   $("#siGo",sc).onclick=goIn;$("#si-pw",sc).onkeydown=e=>{if(e.key==="Enter")goIn();};setTimeout(()=>$("#si-em",sc)&&$("#si-em",sc).focus(),600);
 },
 account(sc){document.onkeydown=null;sc.classList.add("tx");$("#profBtn").classList.add("here");
@@ -1189,7 +1189,7 @@ details(sc){document.onkeydown=null;sc.classList.add("tx");
 pay(sc){document.onkeydown=null;sc.classList.add("tx");
   const cc=$("#cc",sc);cc.oninput=()=>{const d=cc.value.replace(/\D/g,"").slice(0,16);cc.value=d.replace(/(.{4})/g,"$1 ").trim();};
   const doPay=()=>{const b=$("#payBtn",sc);if(b.classList.contains("paying"))return;b.classList.add("paying");$("#payLbl",sc).textContent="PROCESSING…";setTimeout(()=>{$("#payLbl",sc).textContent="PAID ✓";T.paid=true;setTimeout(()=>go("done"),500);},1800);};
-  $("#payBtn",sc).onclick=doPay;$$(".wallet",sc).forEach(w=>w.onclick=()=>{toast(w.dataset.w+" · demo");doPay();});
+  $("#payBtn",sc).onclick=doPay;$$(".wallet",sc).forEach(w=>w.onclick=()=>{toast(w.dataset.w+" / demo");doPay();});
 },
 done(sc){document.onkeydown=null;login();
   const c=$("#confetti",sc);const cols=["var(--pink)","var(--green)","var(--blue)","var(--yel)"];const gs=["sun","hands","palm"];
@@ -1216,7 +1216,7 @@ function placeOf(sub){sub=sub.toUpperCase();if(sub.includes("CAMP"))return "CAMP
 const tempAt=h=>Math.round(22+12*Math.max(0,Math.sin((h-7)/14*Math.PI)));
 SCREENS.map=function(){return `<div class="grid">
   <div class="mside">
-    <p class="lbl q-kicker" data-r>THE SITE · 1.2 KM²</p>
+    <p class="lbl q-kicker" data-r>THE SITE / 1.2 KM²</p>
     <h1 class="big h1">${lines("know the\nsite.")}</h1>
     <div class="clock"><span class="lbl xs">DRAG THE SUN</span><div class="big"><span id="mh">14:00</span><small id="mt">34°</small></div>
       <input type="range" id="hour" min="6" max="20" step=".25" value="14"><div class="ticks"><span>06</span><span>10</span><span>13</span><span>17</span><span>20</span></div></div>
@@ -1251,7 +1251,7 @@ INIT.map=function(sc){document.onkeydown=null;
     svg.innerHTML=
       G("shade",`<g class="shade">${shadeObjs.map(o=>`<ellipse cx="${o[0]+dir*len*.8}" cy="${o[1]+o[2]*.35}" rx="${o[2]*1.1+Math.abs(dir)*len*.6}" ry="${o[2]*.55}" fill="var(--pink)" opacity=".55"/>`).join("")}</g>`)+
       `<path d="M0 600 C 200 560 300 620 520 590 S 860 560 1000 600 L1000 640 L0 640Z" fill="rgba(248,242,168,.6)"/>`+
-      G("camp",`<rect x="40" y="95" width="140" height="110" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/>${[0,1,2,3,4,5].map(i=>`<path d="M${58+(i%3)*42} ${132+Math.floor(i/3)*40} l14 -18 l14 18z" fill="var(--ink)"/>`).join("")}<text x="44" y="88">CAMP · ZONE C</text>
+      G("camp",`<rect x="40" y="95" width="140" height="110" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/>${[0,1,2,3,4,5].map(i=>`<path d="M${58+(i%3)*42} ${132+Math.floor(i/3)*40} l14 -18 l14 18z" fill="var(--ink)"/>`).join("")}<text x="44" y="88">CAMP / ZONE C</text>
         <rect x="50" y="566" width="40" height="28" fill="var(--ink)"/><text x="100" y="585">GATE A</text>`)+
       G("trees",`${TREES.map(t=>`<g transform="translate(${t[0]-14} ${t[1]-19}) scale(.66)" fill="var(--ink)">${GLYPH.palm.d.map(dd=>`<path d="${dd}"/>`).join("")}</g>`).join("")}`)+
       G("food",`<rect x="470" y="245" width="70" height="40" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.5"/><text x="470" y="238">FOOD COURT</text>`)+
@@ -1265,9 +1265,9 @@ INIT.map=function(sc){document.onkeydown=null;
       g.onmouseenter=()=>{const mine=rows.map((x,i)=>({...x,i})).filter(x=>placeOf(x.r[2])===k);
         const playing=Object.values(DAYS).flatMap(D=>D.rows).filter(r=>placeOf(r[2])===k&&r[3]==="set");
         const now=playing.length?playing[Math.floor(h)%playing.length][1]:"—";
-        tip.innerHTML=`<span class="xs">${k} · ${tempAt(h)}° · ${dir>0?"SHADE ON THE EAST":"SHADE ON THE WEST"}</span><div class="big">${now}</div>
-          ${mine.length?mine.map(x=>`<div><span>${x.r[0]} · YOUR PLAN</span><span>${x.r[1]}${x.type==="lock"?" ♥":""}</span></div>`).join(""):`<div><span>NOT IN YOUR PLAN TODAY</span><span>+ ADD</span></div>`}`;
-        tip.classList.add("show");$("#mmid",sc).textContent=k+(mine.length?` · ${mine.length} BLOCK${mine.length>1?"S":""} TODAY`:"");};
+        tip.innerHTML=`<span class="xs">${k} / ${tempAt(h)}° / ${dir>0?"SHADE ON THE EAST":"SHADE ON THE WEST"}</span><div class="big">${now}</div>
+          ${mine.length?mine.map(x=>`<div><span>${x.r[0]} / YOUR PLAN</span><span>${x.r[1]}${x.type==="lock"?" ♥":""}</span></div>`).join(""):`<div><span>NOT IN YOUR PLAN TODAY</span><span>+ ADD</span></div>`}`;
+        tip.classList.add("show");$("#mmid",sc).textContent=k+(mine.length?` / ${mine.length} BLOCK${mine.length>1?"S":""} TODAY`:"");};
       g.onmousemove=e=>{const r=wrap.getBoundingClientRect();let x=e.clientX-r.left+18,y=e.clientY-r.top+18;if(x>r.width-260)x-=280;if(y>r.height-160)y-=180;tip.style.left=x+"px";tip.style.top=y+"px";};
       g.onmouseleave=()=>{tip.classList.remove("show");$("#mmid",sc).textContent="HOVER A STAGE";};});
   };
@@ -1287,47 +1287,47 @@ SCREENS.about=function(){return `
   <div class="left">
     <div><p class="lbl q-kicker" data-r>ABOUT GOLDEN HOUR</p><h1 class="big h1">${lines("a festival\nthat listens\nto your body.")}</h1></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;align-items:end"><p class="sm" style="padding:0 24px;max-width:480px" data-r style="--d:4">three days in the negev. five stages, sixty artists, 34° at noon. most festival apps give you a lineup. we give you a plan — built around how you sleep, how you handle heat, how close you like the crowd, and what you love to hear. and when the day changes, the plan changes with it.</p>
-    <button class="scroll" onclick="document.getElementById('energy').scrollIntoView()"><i></i>SCROLL · HOW IT WORKS</button></div>
+    <button class="scroll" onclick="document.getElementById('energy').scrollIntoView()"><i></i>SCROLL / HOW IT WORKS</button></div>
   </div>
   <div class="right">${glyph("sun")}<span class="lbl" style="position:relative">THE IDEA</span><p style="position:relative;margin-top:10px" class="sm">your energy is a number from 0 to 100. it goes down with heat, crowds and late nights, and up with shade, water and sleep. we plan around it.</p></div>
 </section>
 <section id="energy">
-  <div class="sec-h"><span class="lbl">01 · THE ENERGY METER</span><div class="big">one number for how you feel.</div></div>
+  <div class="sec-h"><span class="lbl">01 / THE ENERGY METER</span><div class="big">one number for how you feel.</div></div>
   <div class="emeter">
-    <div class="num" id="enum"><span class="lbl">YOUR ENERGY · DRAG IT</span><div><span class="big" id="ev">72</span><input type="range" id="er" min="0" max="100" value="72"></div><p class="sm" id="esay"></p></div>
+    <div class="num" id="enum"><span class="lbl">YOUR ENERGY / DRAG IT</span><div><span class="big" id="ev">72</span><input type="range" id="er" min="0" max="100" value="72"></div><p class="sm" id="esay"></p></div>
     <div class="states">${ESTATES.map(s=>`<div class="state" data-v="${Math.round((s[1]+s[2])/2)}"><b>${s[0]}</b><span class="rng">${s[1]}—${s[2]}%</span><span class="sm">${s[4]}</span></div>`).join("")}</div>
   </div>
 </section>
 <section>
-  <div class="sec-h"><span class="lbl">02 · HOW TO READ US</span><div class="big">every color means something.</div></div>
+  <div class="sec-h"><span class="lbl">02 / HOW TO READ US</span><div class="big">every color means something.</div></div>
   <div class="colors">
-    <div class="ctile" style="--c:var(--pink)"><span class="hex">#FA83C9 · PINK</span><div><div class="big">your body</div><p>rest, food, water, shade. anything that gives you energy back. in the plan, pink blocks protect you.</p></div></div>
-    <div class="ctile" style="--c:var(--green)"><span class="hex">#50A85F · GREEN</span><div><div class="big">your music</div><p>the sets you chose. when you ♥ lock a set it turns green and nothing will move it.</p></div></div>
-    <div class="ctile" style="--c:var(--blue)"><span class="hex">#4545C8 · BLUE</span><div><div class="big">the system</div><p>what we're doing for you — checking, routing, the NOW line, your walk on the map.</p></div></div>
-    <div class="ctile" style="--c:var(--ink)"><span class="hex">#212121 · BLACK</span><div><div class="big">you decide</div><p>the step you're on, the button you press. black is always your move.</p></div></div>
+    <div class="ctile" style="--c:var(--pink)"><span class="hex">#FA83C9 / PINK</span><div><div class="big">your body</div><p>rest, food, water, shade. anything that gives you energy back. in the plan, pink blocks protect you.</p></div></div>
+    <div class="ctile" style="--c:var(--green)"><span class="hex">#50A85F / GREEN</span><div><div class="big">your music</div><p>the sets you chose. when you ♥ lock a set it turns green and nothing will move it.</p></div></div>
+    <div class="ctile" style="--c:var(--blue)"><span class="hex">#4545C8 / BLUE</span><div><div class="big">the system</div><p>what we're doing for you — checking, routing, the NOW line, your walk on the map.</p></div></div>
+    <div class="ctile" style="--c:var(--ink)"><span class="hex">#212121 / BLACK</span><div><div class="big">you decide</div><p>the step you're on, the button you press. black is always your move.</p></div></div>
   </div>
 </section>
 <section>
-  <div class="sec-h"><span class="lbl">03 · THE GLYPHS</span><div class="big">three signs, drawn by hand.</div></div>
+  <div class="sec-h"><span class="lbl">03 / THE GLYPHS</span><div class="big">three signs, drawn by hand.</div></div>
   <div class="glyphs">
-    <div class="gcell" style="--c:var(--blue)"><span class="gl">${glyph("sun")}</span><b>your energy</b><p class="sm">the splat. its size is your energy — big when you're charged, small when you need a break.</p><div class="tags"><span>energy</span><span>heat</span><span>sunrise · sunset</span></div></div>
+    <div class="gcell" style="--c:var(--blue)"><span class="gl">${glyph("sun")}</span><b>your energy</b><p class="sm">the splat. its size is your energy — big when you're charged, small when you need a break.</p><div class="tags"><span>energy</span><span>heat</span><span>sunrise / sunset</span></div></div>
     <div class="gcell" style="--c:var(--green)"><span class="gl">${glyph("hands")}</span><b>people</b><p class="sm">hands in the air. the crowd, your friends, food — everything you share with others.</p><div class="tags"><span>crowd</span><span>friends</span><span>food</span></div></div>
     <div class="gcell" style="--c:var(--pink)"><span class="gl">${glyph("palm")}</span><b>shade + rest</b><p class="sm">an open palm. stop, drink, sit in the shade. it's a pause, not a gap in your plan.</p><div class="tags"><span>shade</span><span>water</span><span>rest</span></div></div>
   </div>
 </section>
 <section class="faq">
-  <div class="sec-h"><span class="lbl">04 · GOOD TO KNOW</span><div class="big">questions.</div></div>
+  <div class="sec-h"><span class="lbl">04 / GOOD TO KNOW</span><div class="big">questions.</div></div>
   ${[["what if i don't want a plan?","then don't make one. your ticket works without it — the plan is there for people who want it, and you can delete it any time."],
      ["will the app move my sets without asking?","never the ones you ♥ locked. it can suggest moving a suggested set or a rest block when the heat or your energy changes, and you'll get a notification first."],
      ["how do you know my energy?","from what you told us (sleep, heat, crowd), the weather forecast, the time and how long you've been on your feet. you can always correct it in the morning check-in."],
      ["tickets & refunds","full refund until 01.05. after that you can transfer your ticket to a friend from your account."],
      ["water & heat","free water points all over the site, shade dome open all day, shade showers from 11:00 to 18:00."],
-     ["accessibility","accessible paths between all stages, viewing platforms at main stage and sand circle, and a quiet zone near camp."]].map(([q,a],i)=>`<div class="item"><button class="q">${String(i+1).padStart(2,"0")} · ${q}<span class="pl">+</span></button><div class="a"><div><p>${a}</p></div></div></div>`).join("")}
+     ["accessibility","accessible paths between all stages, viewing platforms at main stage and sand circle, and a quiet zone near camp."]].map(([q,a],i)=>`<div class="item"><button class="q">${String(i+1).padStart(2,"0")} / ${q}<span class="pl">+</span></button><div class="a"><div><p>${a}</p></div></div></div>`).join("")}
 </section>
 <section class="credits">
-  <div><span class="lbl xs">A STUDENT PROJECT</span><div class="big">aviv &amp; yuval</div><p class="sm" style="margin-top:10px">bezalel academy · visual communication · course: עוצרים. חושבים. ממשקים — 2026</p></div>
+  <div><span class="lbl xs">A STUDENT PROJECT</span><div class="big">aviv &amp; yuval</div><p class="sm" style="margin-top:10px">bezalel academy / visual communication / course: עוצרים. חושבים. ממשקים — 2026</p></div>
   <div><span class="lbl xs">START HERE</span><p style="margin-top:12px"><a href="#" data-go="tickets">buy a ticket →</a><br><a href="#" data-go="intro">plan my festival →</a><br><a href="#" data-go="map">see the map →</a></p></div>
-  <div><span class="lbl xs">DATES</span><p style="margin-top:12px">14—16.05<br>NEGEV · GATES 10:00</p></div>
+  <div><span class="lbl xs">DATES</span><p style="margin-top:12px">14—16.05<br>NEGEV / GATES 10:00</p></div>
 </section>`;};
 INIT.about=function(sc){document.onkeydown=null;
   const r=$("#er",sc),v=$("#ev",sc),box=$("#enum",sc),say=$("#esay",sc);
@@ -1354,15 +1354,15 @@ function matchOf(g){const v=S.genres[g];const any=Object.values(S.genres).some(x
 const toH=t=>{let [h,m]=t.split(":").map(Number);if(h<10)h+=24;return h+m/60;};
 SCREENS.lineup=function(){const gs=[...new Set(SETS.map(s=>s[5]))];return `
 <div class="lu-head">
-  <div><p class="lbl q-kicker" data-r>LINEUP · 3 DAYS · 5 STAGES · 24 SETS</p><h1 class="big h1">${lines("who's\nplaying.")}</h1></div>
+  <div><p class="lbl q-kicker" data-r>LINEUP / 3 DAYS / 5 STAGES / 24 SETS</p><h1 class="big h1">${lines("who's\nplaying.")}</h1></div>
   <div class="lu-ctrl">
     <div class="lu-tabs">${["ALL","DAY 1","DAY 2","DAY 3"].map((t,i)=>`<button class="day ${LU.day===i?"on":""}" data-lud="${i}"><span>${t}</span></button>`).join("")}</div>
     <div class="lu-view"><button data-v="poster" class="${LU.view==="poster"?"on":""}"><span>POSTER</span></button><button data-v="tt" class="${LU.view==="tt"?"on":""}"><span>TIMETABLE</span></button></div>
-    <div><p class="lbl xs" style="padding:18px 24px 0">FILTER BY GENRE · <span style="color:var(--green)">GREEN = MATCHES YOUR TASTE</span></p><div class="gchips">${gs.map(g=>`<button class="gchip" data-g="${g}">${g}</button>`).join("")}</div></div>
+    <div><p class="lbl xs" style="padding:18px 24px 0">FILTER BY GENRE / <span style="color:var(--green)">GREEN = MATCHES YOUR TASTE</span></p><div class="gchips">${gs.map(g=>`<button class="gchip" data-g="${g}">${g}</button>`).join("")}</div></div>
   </div>
 </div>
 <div id="lubody"></div>
-<div class="lu-foot"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="cta" data-go="${S.logged?"intro":"tickets"}"><span>${S.logged?"PLAN AROUND THESE":"BUY A TICKET · ₪890"}</span><span class="arr">→</span></button></div>
+<div class="lu-foot"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="cta" data-go="${S.logged?"intro":"tickets"}"><span>${S.logged?"PLAN AROUND THESE":"BUY A TICKET / ₪890"}</span><span class="arr">→</span></button></div>
 <div class="lucard" id="lucard"></div>`;};
 function luRender(sc){
   const body=$("#lubody",sc);const sets=SETS.filter(s=>!LU.day||s[0]===LU.day);
@@ -1374,15 +1374,15 @@ function luRender(sc){
   }else{
     const H0=11,H1=28;const hrs=[];for(let h=H0;h<H1;h++)hrs.push(h);
     body.innerHTML=`<div class="tt"><div class="hrs"><div class="colh">TIME</div>${hrs.map(h=>`<div class="h">${String(h%24).padStart(2,"0")}:00</div>`).join("")}</div>
-      ${STAGE_COLS.map(st=>`<div class="col"><div class="colh">${st}</div><div style="position:relative;height:${hrs.length*64}px">${sets.filter(s=>s[1]===st).map((s,i)=>`<div class="slot ${cls(s)}" data-n="${s[4]}" style="top:${(toH(s[2])-H0)*64+2}px;height:${s[3]*64-4}px;animation-delay:${i*40}ms"><span>${s[2]}${LU.day?"":" · D"+s[0]}</span><b>${s[4]}</b><span>${s[5]}</span>${LU.fav.has(s[4])?'<span class="fh">♥</span>':""}</div>`).join("")}</div></div>`).join("")}</div>`;
+      ${STAGE_COLS.map(st=>`<div class="col"><div class="colh">${st}</div><div style="position:relative;height:${hrs.length*64}px">${sets.filter(s=>s[1]===st).map((s,i)=>`<div class="slot ${cls(s)}" data-n="${s[4]}" style="top:${(toH(s[2])-H0)*64+2}px;height:${s[3]*64-4}px;animation-delay:${i*40}ms"><span>${s[2]}${LU.day?"":" / D"+s[0]}</span><b>${s[4]}</b><span>${s[5]}</span>${LU.fav.has(s[4])?'<span class="fh">♥</span>':""}</div>`).join("")}</div></div>`).join("")}</div>`;
   }
-  const m=sets.filter(s=>matchOf(s[5])>=80).length;const lc=$("#lucount",sc);if(lc)lc.innerHTML=`${sets.length} SETS · ${m} MATCH YOU · ${LU.fav.size} <span class="heart">♥</span>`;
+  const m=sets.filter(s=>matchOf(s[5])>=80).length;const lc=$("#lucount",sc);if(lc)lc.innerHTML=`${sets.length} SETS / ${m} MATCH YOU / ${LU.fav.size} <span class="heart">♥</span>`;
   // card
   const card=$("#lucard",sc);
   $$("[data-n]",body).forEach(el=>{const name=el.dataset.n;const all=SETS.filter(s=>s[4]===name);const s=all.find(x=>!LU.day||x[0]===LU.day)||all[0];
     el.onmouseenter=()=>{const mt=matchOf(s[5]);const gl=["AMBIENT","JAZZ","WORLD"].includes(s[5])?"palm":["TECHNO","PSYTRANCE"].includes(s[5])?"sun":"hands";
       card.style.setProperty("--c",LU.fav.has(name)?"var(--pink)":mt>=80?"var(--green)":"var(--blue)");
-      card.innerHTML=`<div class="top"><span class="big">${name}</span>${glyph(gl)}</div><div class="rows">${all.map(x=>`<div><span>DAY ${x[0]} · ${x[2]}</span><span>${x[1]}</span></div>`).join("")}<div><span>${s[5]}</span><span>${mt}% MATCH</span></div><div class="mbar"><i style="width:${mt}%"></i></div><div style="border:0;padding-top:10px"><span>${LU.fav.has(name)?"♥ IN YOUR PLAN":"CLICK TO ♥ ADD"}</span><span></span></div></div>`;card.classList.add("show");};
+      card.innerHTML=`<div class="top"><span class="big">${name}</span>${glyph(gl)}</div><div class="rows">${all.map(x=>`<div><span>DAY ${x[0]} / ${x[2]}</span><span>${x[1]}</span></div>`).join("")}<div><span>${s[5]}</span><span>${mt}% MATCH</span></div><div class="mbar"><i style="width:${mt}%"></i></div><div style="border:0;padding-top:10px"><span>${LU.fav.has(name)?"♥ IN YOUR PLAN":"CLICK TO ♥ ADD"}</span><span></span></div></div>`;card.classList.add("show");};
     el.onmousemove=e=>{let x=e.clientX+20,y=e.clientY+20;if(x>innerWidth-300)x=e.clientX-300;if(y>innerHeight-260)y=e.clientY-260;card.style.left=x+"px";card.style.top=y+"px";};
     el.onmouseleave=()=>card.classList.remove("show");
     el.onclick=()=>{LU.fav.has(name)?LU.fav.delete(name):LU.fav.add(name);toast(LU.fav.has(name)?`♥ ${name} — we'll fit it into your plan`:`removed ${name}`);card.classList.remove("show");luRender(sc);};
@@ -1403,10 +1403,10 @@ function homeMe(){
   const genres=Object.values(S.genres).filter(v=>v>0).length||3;
   return `<div class="grid">
   <div class="me-hi">
-    <div><p class="lbl q-kicker" data-r>WELCOME BACK · ${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"}${T.add.has("camp")?" · CAMP ZONE C":""}</p>
+    <div><p class="lbl q-kicker" data-r>WELCOME BACK / ${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"}${T.add.has("camp")?" / CAMP ZONE C":""}</p>
     <h1 class="big h1">${lines("hi "+name+".")}</h1>
     <div class="cd2" data-r style="--d:2">${[["d","DAYS"],["h","HOURS"],["m","MIN"],["s","SEC"]].map(([k,l],i)=>`${i?'<span class="cd2-sep">:</span>':""}<span class="cd2-g${k==="s"?" sec":""}"><span class="cd2-n" id="cd-${k}">00</span><span class="cd2-l">${l}</span></span>`).join("")}</div>
-    <p class="cd2-cap" data-r style="--d:3">until the gates open · 14.05 · 10:00</p></div>
+    <p class="cd2-cap" data-r style="--d:3">until the gates open / 14.05 / 10:00</p></div>
 
   </div>
   <div class="me-plan">
@@ -1427,7 +1427,7 @@ function renderQ(sc,first){
     const opts=$("#opts",sc);opts.style.gridTemplateRows=`repeat(${q.opts.length},1fr)`;
     opts.innerHTML=q.opts.map((o,i)=>`<button class="opt ${S.answers[q.k]===o[0]?"sel":""}" style="animation:rowIn .5s var(--out) both;animation-delay:${i*60}ms" data-cursor="pick"><span>${o[0]}</span><span class="sm">${o[1]}</span><span class="k">${i+1}</span><span class="box"></span></button>`).join("");
     $$(".opt",opts).forEach((b,i)=>b.onclick=()=>{$$(".opt",opts).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");S.answers[q.k]=q.opts[i][0];$("#qnext",sc).disabled=false;$("#qhint",sc).textContent=qi<QUESTIONS.length-1?"ENTER ↵":"ON TO MUSIC";});
-    $("#qnext",sc).disabled=!S.answers[q.k];$("#qhint",sc).textContent=S.answers[q.k]?"ENTER ↵":"PICK ONE · OR PRESS 1—"+q.opts.length;
+    $("#qnext",sc).disabled=!S.answers[q.k];$("#qhint",sc).textContent=S.answers[q.k]?"ENTER ↵":"PICK ONE / OR PRESS 1—"+q.opts.length;
     $("#qnext span",sc).textContent=qi<QUESTIONS.length-1?"NEXT QUESTION":"YOUR MUSIC";
     $("#prog",sc).innerHTML=QUESTIONS.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("")+`<span class="sm" style="margin-left:10px">0${qi+1} / 0${QUESTIONS.length}</span>`;
     bindCursor(sc);
@@ -1435,12 +1435,12 @@ function renderQ(sc,first){
   if(first)paint();else{wrap.classList.add("out");setTimeout(paint,320);}
 }
 function setG(b,v){b.classList.toggle("l1",v===1);b.classList.toggle("l2",v===2);b.querySelector(".tag").textContent=v===2?"LOVE IT":v===1?"LIKE IT":"";}
-function updG(sc){const on=GENRES.filter(([g])=>S.genres[g]>0);const a=on.reduce((s,[,n])=>s+n,0);$("#gcount",sc).textContent=`${on.length} GENRES · ${a} ARTISTS`;$("#mnext",sc).disabled=on.length===0;S.answers.taste=on.length+" GENRES";}
+function updG(sc){const on=GENRES.filter(([g])=>S.genres[g]>0);const a=on.reduce((s,[,n])=>s+n,0);$("#gcount",sc).textContent=`${on.length} GENRES / ${a} ARTISTS`;$("#mnext",sc).disabled=on.length===0;S.answers.taste=on.length+" GENRES";}
 
 function rowData(d,i){const r=[...DAYS[d].rows[i]];const key=d+"-"+i;if(S.swaps[key]){r[1]=S.swaps[key][0];r[2]=S.swaps[key][1];r[4]="swapped by you";}const type=r[3]==="body"?"body":S.locks.has(key)?"lock":"set";return {r,type,key};}
 function renderPlan(sc,flipKey){
   const d=S.day;$$(".day",sc).forEach(x=>x.classList.toggle("on",+x.dataset.day===d));
-  $("#pkick",sc).textContent=`YOUR PLAN · DAY ${d} OF 3 · 7 BLOCKS`;$("#pmid",sc).textContent=`DAY ${d} OF 3 · HOVER TO EDIT`;
+  $("#pkick",sc).textContent=`YOUR PLAN / DAY ${d} OF 3 / 7 BLOCKS`;$("#pmid",sc).textContent=`DAY ${d} OF 3 / HOVER TO EDIT`;
   const rows=$("#prows",sc);rows.style.gridTemplateRows="repeat(7,1fr)";
   rows.innerHTML=DAYS[d].rows.map((_,i)=>{const {r,type,key}=rowData(d,i);
     return `<div class="prow ${type} ${flipKey===key?"flip":""}" style="--i:${flipKey?0:i};${flipKey?"animation:none":""}" data-key="${key}">
@@ -1460,9 +1460,9 @@ function renderPlan(sc,flipKey){
 function renderApp(sc){
   const d=3;const app=$("#app",sc);
   const rows=DAYS[d].rows.map((_,i)=>rowData(d,i));
-  app.innerHTML=`<div class="app-h"><div class="row"><span>DAY 3 · SAT · 08:40</span><span>28°</span></div><div class="big">TODAY</div>
+  app.innerHTML=`<div class="app-h"><div class="row"><span>DAY 3 / SAT / 08:40</span><span>28°</span></div><div class="big">TODAY</div>
     <div style="display:flex;align-items:center;gap:10px"><div class="ebars">${[1,1,1,1,1].map(()=>"<i></i>").join("")}</div><span style="font-weight:500">ENERGY 95%</span></div></div>
-    ${rows.map(({r,type},i)=>`${i===1?'<div class="now"><span>NOW · 95%</span></div>':""}<div class="ab ${type}" data-i="${i}">
+    ${rows.map(({r,type},i)=>`${i===1?'<div class="now"><span>NOW / 95%</span></div>':""}<div class="ab ${type}" data-i="${i}">
       <div class="k">${r[0]}</div><div class="k"><span class="eb" style="width:${r[5]*.36}px"></span><span style="margin-top:4px">${r[5]}%</span></div>
       <div class="blk"><span class="n2">${r[1]}</span><span style="margin-top:3px">${r[2]}</span></div></div>`).join("")}<div style="height:30px"></div>`;
   $$(".ab",app).forEach(b=>b.onclick=()=>openAct(sc,rows[+b.dataset.i]));
@@ -1471,18 +1471,18 @@ function openAct(sc,{r,type}){
   const act=$("#act",sc);const [hh,mm]=r[0].split(":").map(Number);const lv=new Date(0,0,0,hh,mm-22);const leave=`${String(lv.getHours()).padStart(2,"0")}:${String(lv.getMinutes()).padStart(2,"0")}`;
   const bring=type==="body"?[["water","refill on the way"],["towel","for the shower"],["hat","sun until 17:00"]]:[["water","refill on the way"],["hat","sun until 17:00"],["earplugs","loud — you like the edge"],["towel","for the shade shower"]];
   act.innerHTML=`<div class="hero ${type}"><span style="font-weight:500;cursor:pointer" id="actBack">← TODAY</span><span style="float:right;font-weight:500">${type==="lock"?"♥ LOCKED":type==="body"?"YOUR BODY":"SUGGESTED"}</span>
-    <div class="big">${r[1]}</div><span>${r[2]} · ${r[0]}</span></div>
+    <div class="big">${r[1]}</div><span>${r[2]} / ${r[0]}</span></div>
     <div class="two"><div><span style="font-weight:500">LEAVE BY</span><div class="big">${leave}</div><span>6 MIN WALK</span></div><div><span style="font-weight:500">ARRIVE WITH</span><div class="big">${r[5]-4}%</div><span>YOUR ENERGY</span></div></div>
-    <div class="cond"><div>${(DAYS[3].tab[1].split("· ")[1])}</div><div class="hl">HALF SHADE</div><div>CROWDED</div><div>LOUD</div></div>
-    <div style="display:flex;justify-content:space-between;border-bottom:var(--line)"><span style="background:var(--ink);color:var(--yel);padding:6px 10px;font-weight:500">TAKE ME THERE →</span><span style="padding:6px 10px">450 M · IN SHADE</span></div>
+    <div class="cond"><div>${(DAYS[3].tab[1].split("/ ")[1])}</div><div class="hl">HALF SHADE</div><div>CROWDED</div><div>LOUD</div></div>
+    <div style="display:flex;justify-content:space-between;border-bottom:var(--line)"><span style="background:var(--ink);color:var(--yel);padding:6px 10px;font-weight:500">TAKE ME THERE →</span><span style="padding:6px 10px">450 M / IN SHADE</span></div>
     <div class="map"><svg viewBox="0 0 284 120" preserveAspectRatio="none"><ellipse cx="225" cy="50" rx="62" ry="42" fill="var(--green)"/><ellipse cx="18" cy="104" rx="52" ry="38" fill="var(--pink)"/>
       <path class="route" d="M30 92 C 90 86 120 40 218 50" fill="none" stroke="var(--blue)" stroke-width="2.5"/><rect x="24" y="86" width="10" height="10" fill="var(--blue)"/><circle cx="218" cy="50" r="7" fill="var(--ink)"/></svg></div>
-    <ul><li style="cursor:default;font-weight:500;display:block;margin-bottom:4px">BRING · BECAUSE</li>${bring.map(b=>`<li><span class="bx"></span><span>${b[0]}</span><span>${b[1]}</span></li>`).join("")}</ul>
+    <ul><li style="cursor:default;font-weight:500;display:block;margin-bottom:4px">BRING / BECAUSE</li>${bring.map(b=>`<li><span class="bx"></span><span>${b[0]}</span><span>${b[1]}</span></li>`).join("")}</ul>
     <button class="go" id="walk">START WALKING →</button>`;
   act.classList.add("open");
   $("#actBack",sc).onclick=()=>act.classList.remove("open");
   $$("li .bx",act).forEach(b=>b.parentElement.onclick=()=>b.parentElement.classList.toggle("ok"));
-  $("#walk",sc).onclick=()=>{$("#walk",sc).textContent="WALKING · 6 MIN LEFT";toast("route started — follow the blue line");};
+  $("#walk",sc).onclick=()=>{$("#walk",sc).textContent="WALKING / 6 MIN LEFT";toast("route started — follow the blue line");};
   bindCursor(sc);
 }
 
@@ -1496,15 +1496,15 @@ addEventListener("mouseover",e=>{const el=e.target.closest("[data-cursor]");if(e
 /* temp flicker */
 /* profile (demo login) */
 function setProfile(){const L=S.logged;const lb=(L?(T.name||"Aviv C."):"SIGN IN").toUpperCase();$("#profLbl").textContent=lb;const av=$("#profAv");av.classList.toggle("out",!L);av.textContent=L?(T.name||"Aviv C.").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase():"";
-  const m=$("#pmenu");m.innerHTML=L?`<div class="ph"><span class="lbl xs">SIGNED IN</span><div class="big">${T.name||"Aviv C."}</div><span class="xs">${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} · 14—16.05</span></div><button class="main" data-pm="plan">MY PLAN <span>→</span></button><button data-pm="done">MY TICKET <span>→</span></button><button data-pm="phone">GET THE APP <span>→</span></button><button data-pm="out">LOG OUT</button>`
-   :`<button class="main" data-pm="tickets">BUY A TICKET · ₪890 <span>→</span></button><button data-pm="in">LOG IN <span>→</span></button>`;}
+  const m=$("#pmenu");m.innerHTML=L?`<div class="ph"><span class="lbl xs">SIGNED IN</span><div class="big">${T.name||"Aviv C."}</div><span class="xs">${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} / 14—16.05</span></div><button class="main" data-pm="plan">MY PLAN <span>→</span></button><button data-pm="done">MY TICKET <span>→</span></button><button data-pm="phone">GET THE APP <span>→</span></button><button data-pm="out">LOG OUT</button>`
+   :`<button class="main" data-pm="tickets">BUY A TICKET / ₪890 <span>→</span></button><button data-pm="in">LOG IN <span>→</span></button>`;}
 function login(){S.logged=true;try{localStorage.setItem("gh_logged","1")}catch(e){}setProfile();}
 function logout(){S.logged=false;try{localStorage.removeItem("gh_logged")}catch(e){}setProfile();}
 try{S.logged=localStorage.getItem("gh_logged")==="1"}catch(e){S.logged=false}
 setProfile();
 $("#profBtn").onclick=e=>{e.stopPropagation();go(S.logged?"account":"signin");};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pm]");const m=$("#pmenu");
-  if(b){const a=b.dataset.pm;m.classList.remove("open");if(a==="in"){login();toast("signed in · demo");if(current==="home"){current=null;go("home",true);}}else if(a==="out"){logout();toast("signed out");if(current==="home"){current=null;go("home",true);}}else go(a);return;}
+  if(b){const a=b.dataset.pm;m.classList.remove("open");if(a==="in"){login();toast("signed in / demo");if(current==="home"){current=null;go("home",true);}}else if(a==="out"){logout();toast("signed out");if(current==="home"){current=null;go("home",true);}}else go(a);return;}
   if(!e.target.closest("#pmenu"))m.classList.remove("open");});
 
 go("home",true);
