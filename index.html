@@ -498,6 +498,16 @@ main{transition:top .6s var(--ease)}
 .addon .gl{width:46px;margin-top:auto;transition:transform .6s var(--out)}
 .addon:hover .gl{transform:rotate(-14deg) scale(1.15)}
 .tx-note{padding:16px 24px;font-size:13px}
+.lg-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--paper)}
+.lg-box{width:360px;border:var(--line);padding:40px 36px 28px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.lg-logo{font-family:"Geist";font-weight:900;font-size:34px;letter-spacing:-.04em;text-align:center;margin-bottom:22px}
+.lg-in{border:var(--line);background:transparent;padding:12px 14px;font:inherit;font-size:14px;outline:none;color:var(--ink);transition:border-color .2s}
+.lg-in:focus{border-color:var(--pink)}
+.lg-btn{margin-top:8px;text-align:center;justify-content:center;background:var(--ink);color:var(--yel);padding:13px;font-weight:500;text-transform:uppercase;transition:background .25s}
+.lg-btn:hover{background:var(--blue)}
+.lg-forgot{text-align:center;font-size:12px;margin-top:8px;color:inherit}
+.lg-alt{padding:20px;text-align:center;font-size:13px;display:block}
+.lg-alt a{color:var(--blue);text-decoration:underline}
 .si-side{background:var(--blue);color:var(--yel);justify-content:space-between}
 .si-gl{width:62%;margin:34px auto 0;animation:breathe 6s ease-in-out infinite}
 .si-tx{padding:22px 24px}.si-tx p{margin-top:10px;font-size:13px;line-height:1.5}
@@ -1082,18 +1092,15 @@ tickets(){return `<div class="grid">
   <div class="order">${orderHTML()}</div>
   <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm">NO HIDDEN FEES</span><span class="sm">REFUND UNTIL 01.05</span><button class="cta" data-go="details"><span>CONTINUE</span><span class="arr">→</span></button></div>
 </div>`;},
-signin(){return `<div class="grid">
-  <div class="tx-main">
-    <p class="lbl q-kicker" data-r>WELCOME BACK</p>
-    <h1 class="big h1">${lines("sign in.")}</h1>
-    <div class="form">
-      <div class="fld full"><label>EMAIL</label><input id="si-em" placeholder="you@email.com" autocomplete="off"></div>
-      <div class="fld full"><label>PASSWORD / DEMO, DON'T USE A REAL ONE</label><input id="si-pw" type="password" placeholder="••••••••" autocomplete="off"></div>
-    </div>
-    <p class="tx-note">no account yet? <a href="#" data-go="tickets" style="text-decoration:underline">buy a ticket</a> — it creates one.</p>
+signin(){return `<div class="lg-wrap">
+  <div class="lg-box">
+    <div class="lg-logo">GOLDEN HOUR</div>
+    <input class="lg-in" id="si-em" placeholder="email" autocomplete="off">
+    <input class="lg-in" id="si-pw" type="password" placeholder="password (demo)" autocomplete="off">
+    <button class="lg-btn" id="siGo">LOG IN</button>
+    <a href="#" class="lg-forgot" onclick="toast('demo');return false">forgot password?</a>
   </div>
-  <div class="order si-side"><div class="si-gl">${glyph("sun")}</div><div class="si-tx"><span class="lbl">YOUR PLAN IS WAITING</span><p>sign in to see your 3 days, your locked artists and your water + shade breaks.</p></div></div>
-  <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm" id="simsg">ANY EMAIL WORKS</span><span class="sm">DEMO / NOTHING IS SAVED</span><button class="cta" id="siGo"><span>SIGN IN</span><span class="arr">→</span></button></div>
+  <div class="lg-box lg-alt">don't have an account? <a href="#" data-go="tickets">buy a ticket</a></div>
 </div>`;},
 account(){const nm=T.name||"Aviv C.";return `<div class="grid">
   <div class="tx-main">
@@ -1172,10 +1179,9 @@ tickets(sc){document.onkeydown=null;sc.classList.add("tx");
   $$(".dchip",sc).forEach(b=>b.onclick=e=>{e.stopPropagation();T.pass="day";T.day=+b.dataset.d;$$(".dchip",sc).forEach(x=>x.classList.toggle("on",x===b));$$(".pass",sc).forEach(x=>x.classList.toggle("sel",x.dataset.pass==="day"));refreshOrder(sc);});
   $$(".addon",sc).forEach(b=>b.onclick=()=>{const k=b.dataset.a;T.add.has(k)?T.add.delete(k):T.add.add(k);b.classList.toggle("on");b.querySelector(".bx").textContent=T.add.has(k)?"✓":"";refreshOrder(sc);});
 },
-signin(sc){document.onkeydown=null;sc.classList.add("tx");$("#profBtn").classList.add("here");
-  $$(".fld input",sc).forEach(i=>i.oninput=()=>i.parentElement.classList.toggle("ok",i.value.trim().length>1));
-  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;$("#simsg",sc).textContent="SIGNING IN…";setTimeout(()=>{login();toast("signed in / demo");go("home");},700);};
-  $("#siGo",sc).onclick=goIn;$("#si-pw",sc).onkeydown=e=>{if(e.key==="Enter")goIn();};setTimeout(()=>$("#si-em",sc)&&$("#si-em",sc).focus(),600);
+signin(sc){document.onkeydown=null;$("#profBtn").classList.add("here");
+  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;b.textContent="LOGGING IN…";setTimeout(()=>{login();toast("signed in / demo");go("home");},600);};
+  $("#siGo",sc).onclick=goIn;$$(".lg-in",sc).forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")goIn();});setTimeout(()=>{const e=$("#si-em",sc);if(e)e.focus();},500);
 },
 account(sc){document.onkeydown=null;sc.classList.add("tx");$("#profBtn").classList.add("here");
   $("#accOut",sc).onclick=()=>{logout();toast("signed out");go("home");};
