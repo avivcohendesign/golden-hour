@@ -193,6 +193,17 @@ main{transition:top .6s var(--ease)}
 .me-stats b{display:block;font-family:"Geist";font-weight:900;font-size:44px;letter-spacing:-.03em;line-height:.9;margin-bottom:6px}
 .me-plan{border-left:var(--line);display:grid;grid-template-rows:1fr}
 .me-tix{grid-template-columns:1fr 2fr}
+.me-tixwrap{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 6% 0 5%;gap:44px}
+#home.me .me-tc{margin:0;width:100%;max-width:920px;grid-template-columns:260px 1fr}
+#home.me .me-tc .stub{padding:26px}
+#home.me .me-tc .stub .qr-mini{width:200px;height:200px;padding:10px}
+#home.me .me-tc .stub .xs{font-size:13px}
+#home.me .me-tc .main{padding:30px 36px;display:flex;flex-direction:column;justify-content:center}
+#home.me .me-tc .main .big{font-size:clamp(56px,5.6vw,96px);margin:10px 0 22px;line-height:.9}
+#home.me .me-tc dl{font-size:15px;gap:16px 28px}
+#home.me .me-tc dd{margin-top:4px}
+#home.me .me-tc::before,#home.me .me-tc::after{left:251px}
+.me-wal{margin:0}
 .mt-qr{background:var(--green);color:var(--yel);display:flex;flex-direction:column;justify-content:space-between;padding:24px}
 .mt-qrbox{width:100%!important;height:auto!important;aspect-ratio:1}
 .mt-qrbox i{background:var(--yel)!important}.mt-qrbox i.o{background:transparent!important}
@@ -1482,21 +1493,11 @@ function homeMe(){
     <div class="qr me-qr" data-r style="--d:4"><div class="qr-box">${qrCells(29,7)}</div><div><span class="lbl sm">GET THE APP</span><p class="sm" style="margin-top:10px">scan with your phone — your plan opens straight in the app.</p></div></div></div>
 
   </div>
-  <div class="me-plan me-tix">
-    <div class="mt-qr"><span class="lbl">SCAN AT GATE A</span><div class="qr-box mt-qrbox">${qrCells(29,11)}</div><p class="sm">show this at the gate.<br>works offline too.</p></div>
-    <div class="mt-main">
-      <div class="mt-gl">${glyph("sun")}</div>
-      <p class="lbl">YOUR TICKET</p>
-      <h2 class="mt-h">${T.pass==="day"?"day "+T.day+" pass":"3-day pass"}${T.add.has("camp")?"<br>+ camping":""}</h2>
-      <dl class="mt-dl">
-        <div><dt>NAME</dt><dd>${(T.name||"Aviv C.").toUpperCase()}</dd></div>
-        <div><dt>DATES</dt><dd>${T.pass==="day"?"1"+(3+T.day)+".05":"14—16.05"}</dd></div>
-        <div><dt>GATES OPEN</dt><dd>14.05 / 10:00</dd></div>
-        <div><dt>ENTRY</dt><dd>GATE A / NEGEV</dd></div>
-        <div><dt>CAMPING</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div>
-        <div><dt>TICKET NO.</dt><dd>GH-26-0417</dd></div>
-      </dl>
-    </div>
+  <div class="me-plan me-tixwrap">
+    <div class="ticketcard me-tc"><div class="stub"><div class="qr-mini">${qrCells(21,11)}</div><span class="xs">SCAN AT GATE A</span></div>
+      <div class="main"><span class="xs">GOLDEN HOUR / 14—16.05</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}</div>
+      <dl><div><dt>NAME</dt><dd>${(T.name||"Aviv C.").toUpperCase()}</dd></div><div><dt>DAYS</dt><dd>${T.pass==="full"?"14—16.05":"DAY "+T.day}</dd></div><div><dt>GATE</dt><dd>A / 10:00</dd></div><div><dt>CAMP</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div></dl></div></div>
+    <div class="wal-row me-wal"><button class="chip" onclick="toast('added to wallet / demo')">+ ADD TO WALLET</button><span class="xs">ALSO SENT TO YOUR EMAIL</span></div>
   </div>
   <div class="bar"><button class="cta" data-go="plan" style="grid-column:1/-1"><span>MY PLAN</span><span class="arr">→</span></button></div>
 </div>`;}
