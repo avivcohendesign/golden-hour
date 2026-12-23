@@ -258,7 +258,11 @@ main{transition:top .6s var(--ease)}
 #home.me .grid.m2{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 220px}
 .m2-hi{grid-column:1/3;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:28px}
 #home.me .m2-hi .hero-h{font-size:clamp(70px,10.4vw,166px);padding:28px 20px 0}
-.m2-cd{padding:0 24px}.m2-cd .lbl{margin-bottom:10px;display:block}
+.m2-cap{padding:0 24px}
+.m2-t{grid-row:2;border-top:var(--line);padding:18px 24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.m2-t+.m2-t{border-left:var(--line)}
+#home.me .m2-t .cd2-n{font-family:"Geist";font-weight:900;font-size:clamp(90px,11vw,180px);letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums}
+.m2-t.sec .cd2-n{color:var(--pink)}
 #home.me .m2-cd .cd2{padding:0}
 #home.me .m2-cd .cd2-n,#home.me .m2-cd .cd2-sep{font-size:clamp(48px,5.4vw,90px)}
 #home.me .m2-cd .cd2-l{font-size:11px}
@@ -1521,10 +1525,7 @@ function homeMe(){
   return `<div class="grid m2">
   <div class="m2-hi">
     <h1 class="big hero-h">${lines("Hi "+Nm+".")}</h1>
-    <div class="m2-cd">
-      <p class="lbl" data-r>UNTIL THE GATES OPEN</p>
-      <div class="cd2" data-r style="--d:2">${[["d","DAYS"],["h","HOURS"],["m","MIN"],["s","SEC"]].map(([k,l],i)=>`${i?'<span class="cd2-sep">:</span>':""}<span class="cd2-g${k==="s"?" sec":""}"><span class="cd2-n" id="cd-${k}">00</span><span class="cd2-l">${l}</span></span>`).join("")}</div>
-    </div>
+    <p class="lbl m2-cap" data-r>UNTIL THE GATES OPEN / 14.05 / 10:00</p>
   </div>
   <div class="m2-tix">
     <div class="ticketcard me-tc"><div class="stub"><div class="qr-mini">${qrCells(21,11)}</div><span class="xs">SCAN AT GATE A</span></div>
@@ -1532,10 +1533,7 @@ function homeMe(){
       <dl><div><dt>NAME</dt><dd>${(T.name||"Aviv C.").toUpperCase()}</dd></div><div><dt>DAYS</dt><dd>${T.pass==="full"?"14—16.05":"DAY "+T.day}</dd></div><div><dt>GATE</dt><dd>A / 10:00</dd></div><div><dt>CAMP</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div></dl></div></div>
     <button class="m2-wal" onclick="toast('added to wallet / demo')">+ ADD TO WALLET</button>
   </div>
-  <div class="m2-c" data-r style="--d:3"><span class="lbl">GATES OPEN</span><b>14.05</b><span class="xs">10:00 / GATE A / NEGEV</span></div>
-  <button class="m2-c green" data-go="myplan" data-r style="--d:4"><span class="lbl">YOUR FIRST SET</span><b>${set.r[1]}</b><span class="xs">${set.r[0]} / ${set.r[2]}</span></button>
-  <button class="m2-c pink" data-go="myplan" data-r style="--d:5"><span class="lbl">FIRST BREAK</span><b>${brk.r[1]}</b><span class="xs">${brk.r[0]} / ${brk.r[2]}</span></button>
-  <div class="m2-c ink m2-app" data-r style="--d:6"><div class="qr-box m2-qr">${qrCells(29,7)}</div><div><span class="lbl">GET THE APP</span><span class="xs">scan with your phone — your plan opens in the app.</span></div></div>
+${[["d","DAYS"],["h","HOURS"],["m","MIN"],["s","SEC"]].map(([k,l],i)=>`<div class="m2-t${k==="s"?" sec":""}" data-r style="--d:${3+i}"><span class="cd2-n" id="cd-${k}">00</span><span class="lbl">${l}</span></div>`).join("")}
 </div>`;}
 
 function countTo(el,to){const from=parseInt(el.textContent)||0;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(to-from)*p)+"%";if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
