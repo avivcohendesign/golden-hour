@@ -500,7 +500,7 @@ main{transition:top .6s var(--ease)}
 .tx-note{padding:16px 24px;font-size:13px}
 .lg-split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
 .lg-art{position:relative;overflow:hidden;border-right:var(--line);color:var(--yel)}
-.lg-slide{position:absolute;inset:0;background:var(--c);opacity:0;transition:opacity .8s var(--out);display:flex;flex-direction:column;justify-content:flex-end;padding:0 32px 96px}
+.lg-slide{position:absolute;inset:0;background:var(--c);opacity:0;transition:opacity .8s var(--out);display:flex;flex-direction:column;justify-content:flex-end;padding:0 32px 48px}
 .lg-slide.on{opacity:1}
 .lg-gl{position:absolute;top:50%;left:50%;width:46%;transform:translate(-50%,-62%) scale(.9) rotate(-8deg);transition:transform 1.2s var(--out)}
 .lg-slide.on .lg-gl{transform:translate(-50%,-62%) scale(1) rotate(0)}
@@ -1115,7 +1115,6 @@ signin(){const SL=[["pink","palm","plan around\nyour body."],["green","hands","h
   <div class="lg-art">
     ${SL.map(([c,g,t],k)=>`<div class="lg-slide${k?"":" on"}" style="--c:var(--${c})"><div class="lg-gl">${glyph(g)}</div><p class="lg-tag">${t.replace("\n","<br>")}</p></div>`).join("")}
     <div class="lg-top"><span class="lg-mark"></span><button class="lg-back" data-go="home">BACK TO WEBSITE <span class="arr">→</span></button></div>
-    <div class="lg-dots">${SL.map((_,k)=>`<i class="${k?"":"on"}" data-k="${k}"></i>`).join("")}</div>
   </div>
   <div class="lg-form">
     <h1 class="lg-h">log in.</h1>
