@@ -45,9 +45,10 @@ nav.top a:hover i{transform:translateY(-100%)}
 .ticket span{position:relative;transition:letter-spacing .4s var(--out)}
 .ticket{justify-content:flex-end;width:auto;padding:0 24px;background:transparent;color:var(--ink);font-weight:400;gap:10px;overflow:visible}
 .ticket::before{display:none}
-.hd-right{display:flex;align-items:center;height:100%}.hd-right .ticket{height:100%}body.in .hd-right .ticket{padding-right:0}
-.hd-out{display:none;padding:0 24px 0 28px;height:100%;opacity:.45;text-transform:uppercase;transition:opacity .25s}.hd-out:hover{opacity:1}
-body.in .hd-out{display:block}
+.hd-right{display:flex;align-items:center;height:100%}.hd-right .ticket{height:100%}
+.hd-right{position:relative}
+.hd-out{display:none;position:absolute;top:100%;right:0;min-width:100%;padding:16px 24px;background:var(--paper);border:var(--line);border-top:0;text-transform:uppercase;text-align:left;transition:background .25s,color .25s}.hd-out:hover{background:var(--ink);color:var(--yel)}
+body.in.pm-open .hd-out{display:block}
 .ticket #profLbl{position:relative}
 .ticket #profLbl::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--out)}
 .ticket:hover #profLbl::after,.ticket.here #profLbl::after{transform:none;transform-origin:left}
@@ -1602,8 +1603,9 @@ function login(){S.logged=true;try{localStorage.setItem("gh_logged","1")}catch(e
 function logout(){S.logged=false;try{localStorage.removeItem("gh_logged")}catch(e){}setProfile();}
 try{S.logged=localStorage.getItem("gh_logged")==="1"}catch(e){S.logged=false}
 setProfile();
-$("#profBtn").onclick=e=>{e.stopPropagation();go(S.logged?"home":"signin");};
-$("#outBtn").onclick=e=>{e.stopPropagation();logout();toast("signed out");current=null;go("home",true);};
+$("#profBtn").onclick=e=>{e.stopPropagation();if(S.logged)document.body.classList.toggle("pm-open");else go("signin");};
+document.addEventListener("click",e=>{if(!e.target.closest(".hd-right"))document.body.classList.remove("pm-open");});
+$("#outBtn").onclick=e=>{e.stopPropagation();document.body.classList.remove("pm-open");logout();toast("signed out");current=null;go("home",true);};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pm]");const m=$("#pmenu");
   if(b){const a=b.dataset.pm;m.classList.remove("open");if(a==="in"){login();toast("signed in / demo");if(current==="home"){current=null;go("home",true);}}else if(a==="out"){logout();toast("signed out");if(current==="home"){current=null;go("home",true);}}else go(a);return;}
   if(!e.target.closest("#pmenu"))m.classList.remove("open");});
