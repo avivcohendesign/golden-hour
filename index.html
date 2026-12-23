@@ -360,7 +360,8 @@ main{transition:top .6s var(--ease)}
 .prow:hover .nm{transform:translateX(8px)}
 .prow:hover .why{transform:translateX(6px)}
 .prow .acts{position:absolute;right:236px;top:50%;transform:translateY(-50%);display:flex;gap:6px;opacity:0;transition:opacity .3s}
-.prow:hover .acts{opacity:1}
+.prow:hover .acts,.editing .prow .acts{opacity:1}
+#pEdit{display:flex;justify-content:space-between;align-items:center;width:100%}.editing #pEdit{background:var(--pink);color:var(--yel)}
 .prow>.acts{border-left:0!important;padding:0!important;flex-direction:row}
 .chip{height:28px;padding:0 10px;border:var(--line);background:var(--paper);color:var(--ink);font-size:11px;font-weight:500;text-transform:uppercase;display:flex;align-items:center;gap:6px;transition:background .25s,color .25s}
 .chip:hover{background:var(--ink);color:var(--yel)}
@@ -952,7 +953,7 @@ plan(){return `
     <div class="days">${[1,2,3].map(d=>`<button class="day" data-day="${d}"><span>${DAYS[d].tab[0]}</span><small>${DAYS[d].tab[1]}</small></button>`).join("")}</div>
     <div class="rows" id="prows"></div>
   </div>
-  <div class="bar"><button class="cta" id="pFinish" style="grid-column:1/-1"><span>FINISH</span><span class="arr">→</span></button></div>
+  <div class="bar" style="grid-template-columns:1fr 1fr"><button class="back" id="pEdit"><span>EDIT MY PLAN</span><span class="arr">✎</span></button><button class="cta" data-go="phone"><span>GET THE APP / QR</span><span class="arr">→</span></button></div>
 </div>`;},
 
 phone(){return `
@@ -1474,7 +1475,7 @@ function renderPlan(sc,flipKey){
     else{const used=S.swaps[key]?ALTS.indexOf(S.swaps[key][0]):-1;const nm=ALTS[(used+1+Math.floor(Math.random()*3))%ALTS.length];S.swaps[key]=[nm,STAGES[Math.floor(Math.random()*STAGES.length)]];toast("swapped to "+nm);}
     renderPlan(sc,key);bindCursor(sc);});
   {const lc=$("#lockCount",sc);if(lc)lc.textContent=S.locks.size;}
-  $("#pFinish",sc).onclick=()=>{if(!S.logged)login();toast("your plan is saved");current=null;go("home");};
+  $("#pEdit",sc).onclick=()=>{const on=sc.classList.toggle("editing");$("#pEdit span",sc).textContent=on?"DONE EDITING":"EDIT MY PLAN";toast(on?"tap ♥ to lock, ⇄ to swap":"saved");};
   bindCursor(sc);
 }
 
