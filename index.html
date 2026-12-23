@@ -43,12 +43,13 @@ nav.top a:hover i{transform:translateY(-100%)}
 .ticket{background:var(--ink);color:var(--yel);display:flex;align-items:center;padding:0 24px;font-weight:500;text-transform:uppercase;position:relative;overflow:hidden}
 .ticket::before{content:"";position:absolute;inset:0;background:var(--pink);transform:translateX(-101%);transition:transform .5s var(--ease)}
 .ticket span{position:relative;transition:letter-spacing .4s var(--out)}
-.ticket{justify-content:center;width:auto;width:220px;padding:0 24px;background:var(--paper);color:var(--ink);border-left:var(--line);font-size:13px;gap:10px;transition:color .3s}
-.ticket::after{content:"▾";position:relative;font-size:10px;transition:transform .3s var(--out)}
-.ticket.on::after{transform:rotate(180deg)}
-.ticket::before{background:var(--ink)!important}
-.ticket:hover,.ticket.on{color:var(--yel)}.ticket.on::before{transform:none}
-.ticket:hover span{letter-spacing:.06em!important}
+.ticket{justify-content:flex-end;width:auto;padding:0 24px;background:transparent;color:var(--ink);font-weight:400;gap:10px;overflow:visible}
+.ticket::before{display:none}
+.ticket #profLbl{position:relative}
+.ticket #profLbl::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--out)}
+.ticket:hover #profLbl::after,.ticket.here #profLbl::after{transform:none;transform-origin:left}
+.ticket:hover span{letter-spacing:0}
+
 .ticket .av{position:relative;width:30px;height:30px;border-radius:50%;background:var(--yel);color:var(--ink);display:none;place-items:center;font-size:12px;font-weight:500}
 .ticket .av.out{background:transparent;border:1.5px solid var(--yel)}
 .pmenu{position:fixed;top:var(--hd);right:0;width:220px;background:var(--ink);color:var(--yel);z-index:60;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .4s var(--out)}
@@ -497,6 +498,14 @@ main{transition:top .6s var(--ease)}
 .addon .gl{width:46px;margin-top:auto;transition:transform .6s var(--out)}
 .addon:hover .gl{transform:rotate(-14deg) scale(1.15)}
 .tx-note{padding:16px 24px;font-size:13px}
+.si-side{background:var(--blue);color:var(--yel);justify-content:space-between}
+.si-gl{width:62%;margin:34px auto 0;animation:breathe 6s ease-in-out infinite}
+.si-tx{padding:22px 24px}.si-tx p{margin-top:10px;font-size:13px;line-height:1.5}
+.acc-list{border-top:var(--line);margin-top:22px}
+.acc-row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;width:100%;padding:18px 24px;border-bottom:var(--line);text-align:left;transition:background .3s,color .3s,padding .4s var(--out)}
+.acc-row b{font-family:"Geist";font-weight:900;font-size:clamp(28px,3vw,44px);letter-spacing:-.04em}
+.acc-row:hover{background:var(--ink);color:var(--yel);padding-left:36px}
+
 .k-lbl{padding:22px 24px 0;font-weight:500;text-transform:uppercase}
 /* form */
 .form{display:grid;grid-template-columns:1fr 1fr;border-top:var(--line);margin-top:22px}
@@ -737,7 +746,6 @@ main{transition:top .6s var(--ease)}
   <a class="logo" href="#" data-go="home" aria-label="golden hour home"></a>
   <nav class="top">
     <a href="#" data-go="lineup"><i>LINEUP</i><i>LINEUP</i></a>
-    <a href="#" data-go="plan"><i>MY PLAN</i><i>MY PLAN</i></a>
     <a href="#" data-go="map"><i>MAP</i><i>MAP</i></a>
     <a href="#" data-go="about"><i>ABOUT</i><i>ABOUT</i></a>
   </nav>
@@ -953,7 +961,7 @@ function go(name, instant=false){
   if(name===current) return;
   const run=()=>{
     const main=$("#main");main.innerHTML=`<section class="screen active ${TIX.has(name)&&name!=="done"?"tx":""}" id="${name}">${SCREENS[name]()}</section>`;
-    current=name;document.body.classList.toggle("flow",STEP_OF[name]!==undefined);
+    current=name;$("#profBtn").classList.remove("here");document.body.classList.toggle("flow",STEP_OF[name]!==undefined);
     updateSteps();
     const sc=$(".screen");requestAnimationFrame(()=>requestAnimationFrame(()=>sc.classList.add("in")));
     (INIT[name]||(()=>{}))(sc);
@@ -1074,6 +1082,32 @@ tickets(){return `<div class="grid">
   <div class="order">${orderHTML()}</div>
   <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm">NO HIDDEN FEES</span><span class="sm">REFUND UNTIL 01.05</span><button class="cta" data-go="details"><span>CONTINUE</span><span class="arr">→</span></button></div>
 </div>`;},
+signin(){return `<div class="grid">
+  <div class="tx-main">
+    <p class="lbl q-kicker" data-r>WELCOME BACK</p>
+    <h1 class="big h1">${lines("sign in.")}</h1>
+    <div class="form">
+      <div class="fld full"><label>EMAIL</label><input id="si-em" placeholder="you@email.com" autocomplete="off"></div>
+      <div class="fld full"><label>PASSWORD · DEMO, DON'T USE A REAL ONE</label><input id="si-pw" type="password" placeholder="••••••••" autocomplete="off"></div>
+    </div>
+    <p class="tx-note">no account yet? <a href="#" data-go="tickets" style="text-decoration:underline">buy a ticket</a> — it creates one.</p>
+  </div>
+  <div class="order si-side"><div class="si-gl">${glyph("sun")}</div><div class="si-tx"><span class="lbl">YOUR PLAN IS WAITING</span><p>sign in to see your 3 days, your locked artists and your water + shade breaks.</p></div></div>
+  <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm" id="simsg">ANY EMAIL WORKS</span><span class="sm">DEMO · NOTHING IS SAVED</span><button class="cta" id="siGo"><span>SIGN IN</span><span class="arr">→</span></button></div>
+</div>`;},
+account(){const nm=T.name||"Aviv C.";return `<div class="grid">
+  <div class="tx-main">
+    <p class="lbl q-kicker" data-r>SIGNED IN · ${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} · 14—16.05</p>
+    <h1 class="big h1">${lines(nm.toLowerCase())}</h1>
+    <div class="acc-list">
+      <button class="acc-row" data-go="plan"><span class="lbl">01</span><b>my plan</b><span class="arr">→</span></button>
+      <button class="acc-row" data-go="done"><span class="lbl">02</span><b>my ticket</b><span class="arr">→</span></button>
+      <button class="acc-row" data-go="phone"><span class="lbl">03</span><b>get the app</b><span class="arr">→</span></button>
+    </div>
+  </div>
+  <div class="order si-side"><div class="si-gl">${glyph("palm")}</div><div class="si-tx"><span class="lbl">CAMP ZONE C</span><p>gates open 14.05 · 10:00. bring water, a hat and something warm for the desert night.</p></div></div>
+  <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="back" id="accOut"><span>LOG OUT</span></button><span class="sm"></span><button class="cta" data-go="plan"><span>OPEN MY PLAN</span><span class="arr">→</span></button></div>
+</div>`;},
 details(){return `<div class="grid">
   <div class="tx-main">
     <p class="lbl q-kicker" data-r>THIS ALSO CREATES YOUR ACCOUNT</p>
@@ -1086,7 +1120,7 @@ details(){return `<div class="grid">
       <div class="fld"><label>PHONE · FOR YOUR TICKET SMS</label><input placeholder="05x-xxx-xxxx" inputmode="tel" autocomplete="off"></div>
     </div>
     <button class="check ${T.terms?"on":""}" id="terms"><span class="bx">${T.terms?"✓":""}</span>I AGREE TO THE TERMS</button>
-    <p class="tx-note">one account, one ticket — you'll use it to plan your festival. <a href="#" style="text-decoration:underline">already have an account? sign in</a></p>
+    <p class="tx-note">one account, one ticket — you'll use it to plan your festival. <a href="#" data-go="signin" style="text-decoration:underline">already have an account? sign in</a></p>
   </div>
   <div class="order">${orderHTML()}</div>
   <div class="bar"><button class="back" data-go="tickets"><span><span class="arr">←</span> TICKETS</span></button><span class="sm" id="dmsg">FILL YOUR NAME + AGREE</span><span class="sm">DEMO · NOTHING IS SAVED</span><button class="cta" id="dnext" data-go="pay" ${T.terms?"":"disabled"}><span>CONTINUE TO PAYMENT</span><span class="arr">→</span></button></div>
@@ -1137,6 +1171,14 @@ tickets(sc){document.onkeydown=null;sc.classList.add("tx");
   $$("[data-q]",sc).forEach(b=>b.onclick=e=>{e.stopPropagation();T.pass="full";T.qty=Math.max(1,Math.min(6,T.qty+ +b.dataset.q));$("#qty",sc).textContent=T.qty;$$(".pass",sc).forEach(x=>x.classList.toggle("sel",x.dataset.pass==="full"));refreshOrder(sc);});
   $$(".dchip",sc).forEach(b=>b.onclick=e=>{e.stopPropagation();T.pass="day";T.day=+b.dataset.d;$$(".dchip",sc).forEach(x=>x.classList.toggle("on",x===b));$$(".pass",sc).forEach(x=>x.classList.toggle("sel",x.dataset.pass==="day"));refreshOrder(sc);});
   $$(".addon",sc).forEach(b=>b.onclick=()=>{const k=b.dataset.a;T.add.has(k)?T.add.delete(k):T.add.add(k);b.classList.toggle("on");b.querySelector(".bx").textContent=T.add.has(k)?"✓":"";refreshOrder(sc);});
+},
+signin(sc){document.onkeydown=null;sc.classList.add("tx");$("#profBtn").classList.add("here");
+  $$(".fld input",sc).forEach(i=>i.oninput=()=>i.parentElement.classList.toggle("ok",i.value.trim().length>1));
+  const goIn=()=>{const b=$("#siGo",sc);if(b.disabled)return;b.disabled=true;$("#simsg",sc).textContent="SIGNING IN…";setTimeout(()=>{login();toast("signed in · demo");go("home");},700);};
+  $("#siGo",sc).onclick=goIn;$("#si-pw",sc).onkeydown=e=>{if(e.key==="Enter")goIn();};setTimeout(()=>$("#si-em",sc)&&$("#si-em",sc).focus(),600);
+},
+account(sc){document.onkeydown=null;sc.classList.add("tx");$("#profBtn").classList.add("here");
+  $("#accOut",sc).onclick=()=>{logout();toast("signed out");go("home");};
 },
 details(sc){document.onkeydown=null;sc.classList.add("tx");
   const chk=()=>{const fn=$("#fn",sc).value.trim();T.name=(fn+" "+$("#ln",sc).value.trim()).trim()||T.name;const ok=fn&&T.terms;$("#dnext",sc).disabled=!ok;$("#dmsg",sc).textContent=ok?"READY ✓":(fn?"AGREE TO THE TERMS":"FILL YOUR NAME + AGREE");};
@@ -1368,9 +1410,9 @@ function homeMe(){
 
   </div>
   <div class="me-plan">
-    <div class="me-days">${[1,2,3].map(d=>{const rr=DAYS[d].rows.map((_,i)=>rowData(d,i));return `<div class="me-day" data-go="${ready?"plan":"intro"}" data-d="${d}"><div class="me-dh"><b>${DAYS[d].tab[0]}</b><span>${DAYS[d].tab[1]}</span></div>${rr.map(({r,type},i)=>`<div class="me-b ${type}" style="--i:${i+d*2}"><span class="t">${r[0]}</span><span class="nm">${r[1]}</span></div>`).join("")}</div>`}).join("")}</div>
+    <div class="me-days">${[1,2,3].map(d=>{const rr=DAYS[d].rows.map((_,i)=>rowData(d,i));return `<div class="me-day" data-go="plan" data-d="${d}"><div class="me-dh"><b>${DAYS[d].tab[0]}</b><span>${DAYS[d].tab[1]}</span></div>${rr.map(({r,type},i)=>`<div class="me-b ${type}" style="--i:${i+d*2}"><span class="t">${r[0]}</span><span class="nm">${r[1]}</span></div>`).join("")}</div>`}).join("")}</div>
   </div>
-  <div class="bar"><button class="cta" style="grid-column:1/3" data-go="${ready?"plan":"intro"}"><span>${ready?"OPEN MY PLAN":"FINISH MY PLAN · 3 MINUTES"}</span><span class="arr">→</span></button><button class="back" data-go="phone"><span>GET THE APP <span class="arr">→</span></span></button></div>
+  <div class="bar"><button class="cta" style="grid-column:1/3" data-go="plan"><span>OPEN MY PLAN</span><span class="arr">→</span></button><button class="back" data-go="phone"><span>GET THE APP <span class="arr">→</span></span></button></div>
 </div>`;}
 
 function countTo(el,to){const from=parseInt(el.textContent)||0;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(to-from)*p)+"%";if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
@@ -1453,15 +1495,14 @@ addEventListener("mouseover",e=>{const el=e.target.closest("[data-cursor]");if(e
 
 /* temp flicker */
 /* profile (demo login) */
-function setProfile(){const L=S.logged;$("#profLbl").textContent=L?(T.name||"Aviv C."):"PROFILE";const av=$("#profAv");av.classList.toggle("out",!L);av.textContent=L?(T.name||"Aviv C.").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase():"";
+function setProfile(){const L=S.logged;const lb=(L?(T.name||"Aviv C."):"SIGN IN").toUpperCase();$("#profLbl").textContent=lb;const av=$("#profAv");av.classList.toggle("out",!L);av.textContent=L?(T.name||"Aviv C.").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase():"";
   const m=$("#pmenu");m.innerHTML=L?`<div class="ph"><span class="lbl xs">SIGNED IN</span><div class="big">${T.name||"Aviv C."}</div><span class="xs">${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} · 14—16.05</span></div><button class="main" data-pm="plan">MY PLAN <span>→</span></button><button data-pm="done">MY TICKET <span>→</span></button><button data-pm="phone">GET THE APP <span>→</span></button><button data-pm="out">LOG OUT</button>`
    :`<button class="main" data-pm="tickets">BUY A TICKET · ₪890 <span>→</span></button><button data-pm="in">LOG IN <span>→</span></button>`;}
 function login(){S.logged=true;try{localStorage.setItem("gh_logged","1")}catch(e){}setProfile();}
 function logout(){S.logged=false;try{localStorage.removeItem("gh_logged")}catch(e){}setProfile();}
 try{S.logged=localStorage.getItem("gh_logged")==="1"}catch(e){S.logged=false}
 setProfile();
-$("#profBtn").onclick=e=>{e.stopPropagation();$("#pmenu").classList.toggle("open");};
-new MutationObserver(()=>$("#profBtn").classList.toggle("on",$("#pmenu").classList.contains("open"))).observe($("#pmenu"),{attributes:true,attributeFilter:["class"]});
+$("#profBtn").onclick=e=>{e.stopPropagation();go(S.logged?"account":"signin");};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pm]");const m=$("#pmenu");
   if(b){const a=b.dataset.pm;m.classList.remove("open");if(a==="in"){login();toast("signed in · demo");if(current==="home"){current=null;go("home",true);}}else if(a==="out"){logout();toast("signed out");if(current==="home"){current=null;go("home",true);}}else go(a);return;}
   if(!e.target.closest("#pmenu"))m.classList.remove("open");});
