@@ -853,9 +853,9 @@ home(){if(S.logged)return homeMe();return `
     <div class="hcard" style="--c:var(--blue)" data-r><div>${glyph("sun")}</div><p>03<br>we build 3 days around you<small>you lock the sets you can't miss</small></p></div>
     <div class="splat-wrap"><div class="splat" id="splat">${glyph("sun")}</div></div>
   </div>
-  <div class="ctas" style="grid-column:1;display:grid;grid-template-columns:2fr 1fr">${S.logged
+  <div class="ctas" style="grid-column:1;display:grid;grid-template-columns:${S.logged?"2fr 1fr":"1fr"}">${S.logged
     ?`<button class="plan-bar" data-go="${S.answers.rhythm?"plan":"intro"}" data-cursor="plan"><span>MY PLAN</span><span class="arr">→</span></button><button class="plan-bar alt" data-go="done" data-cursor="ticket"><span>MY TICKET</span><span class="arr">→</span></button>`
-    :`<button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET / ₪890</span><span class="arr">→</span></button><button class="plan-bar alt" id="homeLogin" data-cursor="log in"><span>LOG IN</span><span class="arr">→</span></button>`}</div>
+    :`<button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET / ₪890</span><span class="arr">→</span></button>`}</div>
 </div>`;},
 
 intro(){return `
