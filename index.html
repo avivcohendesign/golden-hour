@@ -375,6 +375,16 @@ main{transition:top .6s var(--ease)}
 .prow:hover .why{transform:translateX(6px)}
 .prow .acts{position:absolute;right:236px;top:50%;transform:translateY(-50%);display:flex;gap:6px;opacity:0;transition:opacity .3s}
 .prow:hover .acts,.editing .prow .acts{opacity:1}
+.prow .grip{display:none}
+.editing .cell{display:none}
+.editing .board{grid-column:1/-1;border-left:0}
+.editing .prow{grid-template-columns:56px 180px 1fr 320px;cursor:grab}
+.editing .prow .grip{display:flex;align-items:center;justify-content:center;font-size:22px;border-right:var(--line);opacity:.6}
+.editing .prow:hover .grip{opacity:1}
+.editing .prow .acts{right:344px}
+.prow.dragging{opacity:.35}
+.prow.over{box-shadow:inset 0 4px 0 var(--blue)}
+
 #pEdit{display:flex;justify-content:space-between;align-items:center;width:100%}.editing #pEdit{background:var(--pink);color:var(--yel)}
 .prow>.acts{border-left:0!important;padding:0!important;flex-direction:row}
 .chip{height:28px;padding:0 10px;border:var(--line);background:var(--paper);color:var(--ink);font-size:11px;font-weight:500;text-transform:uppercase;display:flex;align-items:center;gap:6px;transition:background .25s,color .25s}
@@ -884,7 +894,7 @@ home(){if(S.logged)return homeMe();return `
         <div class="fact"><span class="big" data-count="5">0</span><span>STAGES<br>NEGEV</span></div>
         <div class="fact"><span class="big" data-count="60">0</span><span>ARTISTS<br>SUNRISE TO NIGHT</span></div>
       </div>
-      <p class="hero-p sm" data-r style="--d:5">tell us how your body works. we'll plan three days around your energy, the heat and the shade.</p>
+      <p class="hero-p sm" data-r style="--d:5">three days in the negev desert — from sunrise sets on the dunes to the last song under the stars. bring water, bring friends.</p>
     </div>
   </div>
   <div class="home-right">
@@ -1473,14 +1483,18 @@ function renderQ(sc,first){
 function setG(b,v){b.classList.toggle("l1",v===1);b.classList.toggle("l2",v===2);b.querySelector(".tag").textContent=v===2?"LOVE IT":v===1?"LIKE IT":"";}
 function updG(sc){const on=GENRES.filter(([g])=>S.genres[g]>0);const a=on.reduce((s,[,n])=>s+n,0);$("#gcount",sc).textContent=`${on.length} GENRES / ${a} ARTISTS`;$("#mnext",sc).disabled=on.length===0;S.answers.taste=on.length+" GENRES";}
 
+function moveRow(d,a,b){const R=DAYS[d].rows;const times=R.map(r=>r[0]);
+  const st=R.map((_,i)=>({lock:S.locks.has(d+"-"+i),swap:S.swaps[d+"-"+i]}));
+  const [m]=R.splice(a,1);R.splice(b,0,m);const [ms]=st.splice(a,1);st.splice(b,0,ms);
+  R.forEach((r,i)=>{r[0]=times[i];const k=d+"-"+i;S.locks.delete(k);delete S.swaps[k];if(st[i].lock)S.locks.add(k);if(st[i].swap)S.swaps[k]=st[i].swap;});}
 function rowData(d,i){const r=[...DAYS[d].rows[i]];const key=d+"-"+i;if(S.swaps[key]){r[1]=S.swaps[key][0];r[2]=S.swaps[key][1];r[4]="swapped by you";}const type=r[3]==="body"?"body":S.locks.has(key)?"lock":"set";return {r,type,key};}
 function renderPlan(sc,flipKey){
   const d=S.day;$$(".day",sc).forEach(x=>x.classList.toggle("on",+x.dataset.day===d));
   $("#pkick",sc).textContent=`YOUR PLAN / DAY ${d} OF 3 / 7 BLOCKS`;
   const rows=$("#prows",sc);rows.style.gridTemplateRows="repeat(7,1fr)";
   rows.innerHTML=DAYS[d].rows.map((_,i)=>{const {r,type,key}=rowData(d,i);
-    return `<div class="prow ${type} ${flipKey===key?"flip":""}" style="--i:${flipKey?0:i};${flipKey?"animation:none":""}" data-key="${key}">
-      <div><span class="t">${r[0]}</span><span class="ty">${type==="lock"?H+" LOCKED":type==="body"?"YOUR BODY":"SUGGESTED"}</span><span class="ebar" style="transform:scaleX(${r[5]/100})"></span></div>
+    return `<div class="prow ${type} ${flipKey===key?"flip":""}" style="--i:${flipKey?0:i};${flipKey?"animation:none":""}" data-key="${key}" data-i="${i}" draggable="${sc.classList.contains("editing")}">
+      <span class="grip" title="drag to move">⠿</span><div><span class="t">${r[0]}</span><span class="ty">${type==="lock"?H+" LOCKED":type==="body"?"YOUR BODY":"SUGGESTED"}</span><span class="ebar" style="transform:scaleX(${r[5]/100})"></span></div>
       <div><span class="nm">${r[1]}</span><span class="sub">${r[2]}</span></div>
       <div><span class="why">${r[4]}</span></div>
       ${type!=="body"?`<div class="acts"><button class="chip" data-act="lock">${H} ${type==="lock"?"UNLOCK":"LOCK"}</button>${type==="set"?`<button class="chip" data-act="swap">⇄ SWAP</button>`:""}</div>`:""}
@@ -1490,7 +1504,14 @@ function renderPlan(sc,flipKey){
     else{const used=S.swaps[key]?ALTS.indexOf(S.swaps[key][0]):-1;const nm=ALTS[(used+1+Math.floor(Math.random()*3))%ALTS.length];S.swaps[key]=[nm,STAGES[Math.floor(Math.random()*STAGES.length)]];toast("swapped to "+nm);}
     renderPlan(sc,key);bindCursor(sc);});
   {const lc=$("#lockCount",sc);if(lc)lc.textContent=S.locks.size;}
-  $("#pEdit",sc).onclick=()=>{const on=sc.classList.toggle("editing");$("#pEdit span",sc).textContent=on?"DONE EDITING":"EDIT MY PLAN";toast(on?"tap ♥ to lock, ⇄ to swap":"saved");};
+  let dragI=null;
+  $$(".prow",rows).forEach(pr=>{
+    pr.addEventListener("dragstart",e=>{if(!sc.classList.contains("editing")){e.preventDefault();return;}dragI=+pr.dataset.i;pr.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(dragI));}catch(_){}});
+    pr.addEventListener("dragend",()=>{pr.classList.remove("dragging");$$(".prow",rows).forEach(x=>x.classList.remove("over"));});
+    pr.addEventListener("dragover",e=>{if(dragI===null)return;e.preventDefault();$$(".prow",rows).forEach(x=>x.classList.toggle("over",x===pr&&+pr.dataset.i!==dragI));});
+    pr.addEventListener("drop",e=>{e.preventDefault();const to=+pr.dataset.i;if(dragI!==null&&to!==dragI){moveRow(d,dragI,to);toast("moved to "+DAYS[d].rows[to][0]);}dragI=null;renderPlan(sc,d+"-"+to);});
+  });
+  $("#pEdit",sc).onclick=()=>{const on=sc.classList.toggle("editing");$("#pEdit span",sc).textContent=on?"DONE EDITING":"EDIT MY PLAN";toast(on?"drag ⠿ to move / ♥ lock / ⇄ swap":"saved");renderPlan(sc);};
   bindCursor(sc);
 }
 
@@ -1545,6 +1566,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pm]");cons
   if(b){const a=b.dataset.pm;m.classList.remove("open");if(a==="in"){login();toast("signed in / demo");if(current==="home"){current=null;go("home",true);}}else if(a==="out"){logout();toast("signed out");if(current==="home"){current=null;go("home",true);}}else go(a);return;}
   if(!e.target.closest("#pmenu"))m.classList.remove("open");});
 
+/* DEV SHORTCUT: space on the tickets screen skips the whole flow to "your plan's ready" */
+document.addEventListener("keydown",e=>{if(e.code!=="Space"||current!=="tickets"||e.target.closest("input,textarea"))return;e.preventDefault();
+  T.name=T.name||"Aviv C.";T.terms=true;T.paid=true;login();
+  QUESTIONS.forEach(q=>{if(!S.answers[q.k])S.answers[q.k]=q.opts[1][0];});
+  if(!Object.keys(S.genres).length)GENRES.slice(0,4).forEach(([g])=>S.genres[g]=2);
+  go("plan");});
 go("home",true);
 </script>
 </body>
