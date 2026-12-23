@@ -149,10 +149,19 @@ main{transition:top .6s var(--ease)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- HOME · SIGNED IN ---------- */
-#home.me .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 60px}
+#home.me .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 60px}
 .me-hi{display:flex;flex-direction:column;justify-content:space-between}
 .me-hi .h1{font-size:clamp(64px,7.6vw,118px)}
 .me-hi .h1 em{font-style:normal;color:var(--pink)}
+.cd2{display:flex;align-items:flex-start;padding:10px 20px 0;font-family:"Geist";font-weight:900;letter-spacing:-.05em}
+.cd2-g{display:flex;flex-direction:column;overflow:hidden}
+.cd2-n{display:block;font-size:clamp(48px,6vw,96px);line-height:.9;font-variant-numeric:tabular-nums}
+.cd2-n.tick{animation:cdTick .45s var(--out)}
+.cd2-g.sec .cd2-n{color:var(--pink)}
+.cd2-sep{font-size:clamp(48px,6vw,96px);line-height:.85;margin:0 .04em;opacity:.25}
+.cd2-l{font-family:"Geist Mono";font-size:11px;font-weight:500;letter-spacing:.04em;margin:6px 0 0 4px}
+.cd2-cap{padding:14px 24px 0;font-size:13px}
+@keyframes cdTick{from{transform:translateY(-60%);opacity:0}}
 .cd{margin:0;border-top:var(--line)}
 .cd-top{display:flex;justify-content:space-between;padding:14px 24px;font-size:11px;font-weight:500;text-transform:uppercase;border-bottom:var(--line)}
 .cd-cells{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr}
@@ -170,6 +179,19 @@ main{transition:top .6s var(--ease)}
 .me-stats b{display:block;font-family:"Geist";font-weight:900;font-size:44px;letter-spacing:-.03em;line-height:.9;margin-bottom:6px}
 .me-plan{border-left:var(--line);display:grid;grid-template-rows:60px 1fr}
 .me-plan .ph{display:flex;justify-content:space-between;align-items:center;padding:0 24px;border-bottom:var(--line);font-weight:500;text-transform:uppercase}
+.me-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.me-day{display:grid;grid-template-rows:56px repeat(7,1fr);cursor:pointer}
+.me-day+.me-day{border-left:var(--line)}
+.me-dh{padding:10px 16px;border-bottom:var(--line);display:flex;flex-direction:column;justify-content:center;font-size:11px;text-transform:uppercase}
+.me-dh b{font-weight:500;font-size:13px}
+.me-b{display:flex;flex-direction:column;justify-content:center;padding:6px 16px;border-bottom:var(--line);animation:rowIn .6s var(--out) both;animation-delay:calc(var(--i)*45ms);transition:padding .3s var(--out)}
+.me-b:last-child{border-bottom:0}
+.me-b.body{background:var(--pink);color:var(--yel)}
+.me-b.lock{background:var(--green);color:var(--yel)}
+.me-b .t{font-size:11px}
+.me-b .nm{font-family:"Geist";font-weight:900;font-size:clamp(14px,1.35vw,20px);letter-spacing:-.03em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-day:hover .me-b{padding-left:22px}
+.me-day:hover .me-dh{background:var(--ink);color:var(--yel)}
 .me-rows{display:grid}
 .me-row{display:grid;grid-template-columns:96px 1fr;border-bottom:var(--line);animation:rowIn .6s var(--out) both;animation-delay:calc(var(--i)*60ms);cursor:pointer;transition:padding .35s var(--out)}
 .me-row:last-child{border-bottom:0}
@@ -817,11 +839,9 @@ intro(){return `
     <h1 class="big h1">${lines("let's tune\nthe festival\nto you.")}</h1>
     <p class="sm" style="padding:22px 24px;max-width:470px" data-r style="--d:4">three minutes. you tell us how your body works and what you want to hear — we do the rest. you can change everything later.</p>
   </div>
-  <div class="cell bt" style="grid-row:2;display:grid;grid-template-columns:1fr 1fr">
+  <div class="cell bt" style="grid-row:2;display:grid;grid-template-columns:1fr">
     <button class="start" data-go="q" data-cursor="go"><span class="lbl" style="display:flex;justify-content:space-between">START <span>3 MINUTES</span></span>
       <svg class="big-arr" viewBox="0 0 90 60" fill="currentColor"><path d="M0 22h52V0l38 30-38 30V38H0z"/></svg></button>
-    <div class="waiting bl"><span class="lbl">YOUR BODY · WAITING<span class="blink">_</span></span>
-      <table><tr><td>SLEEP</td><td id="w-SLEEP">—</td><td>HEAT</td><td id="w-HEAT">—</td></tr><tr><td>PEOPLE</td><td id="w-PEOPLE">—</td><td>TASTE</td><td id="w-TASTE">—</td></tr></table></div>
   </div>
   <div class="tiles">
     <div class="tile" style="--c:var(--pink)"><div class="n">01</div><div class="gl">${glyph("palm")}</div><div class="d"><b>ABOUT YOU</b>3 questions about sleep, heat, people and what recharges you.</div></div>
@@ -953,11 +973,11 @@ home(sc){
       let ms=t-now;const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60};
       for(const k in v){const el=$("#cd-"+k,sc);if(!el)continue;const val=k==="d"?String(v[k]):pad(v[k]);if(prev[k]!==val){el.textContent=val;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick");prev[k]=val;}}
       const b=$("#cd-bar",sc);if(b)b.style.width=Math.min(100,Math.max(2,(now-start)/(t-start)*100))+"%";};
-    tick();sc._cd=setInterval(tick,1000);}$$(".me-bring li",sc).forEach(li=>li.onclick=()=>li.classList.toggle("ok"));
+    tick();sc._cd=setInterval(tick,1000);}$$(".me-day",sc).forEach(el=>el.addEventListener("click",()=>{S.day=+el.dataset.d;}));
   const hl=$("#homeLogin",sc);if(hl)hl.onclick=()=>{login();toast("signed in · demo");current=null;go("home",true);};
   setTimeout(()=>$$("[data-count]",sc).forEach(el=>countUp(el,+el.dataset.count,1400)),500);
   $$(".plan-bar",sc).forEach(bar=>bar.addEventListener("mousemove",e=>{const r=bar.getBoundingClientRect();bar.style.setProperty("--mx",(e.clientX-r.left)+"px");}));
-  const sp=$("#splat",sc);sc.addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;sp.style.transform=`translate(${x*-40}px,${y*-30}px) scale(${1+Math.abs(x)*.15})`;});
+  const sp=$("#splat",sc);if(sp)sc.addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;sp.style.transform=`translate(${x*-40}px,${y*-30}px) scale(${1+Math.abs(x)*.15})`;});
 },
 intro(sc){
   const t0=Date.now();const c=$("#clock",sc);const iv=setInterval(()=>{if(!document.body.contains(c))return clearInterval(iv);const s=Math.floor((Date.now()-t0)/1000);c.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;},1000);
@@ -1334,16 +1354,14 @@ function homeMe(){
   return `<div class="grid">
   <div class="me-hi">
     <div><p class="lbl q-kicker" data-r>WELCOME BACK · ${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"}${T.add.has("camp")?" · CAMP ZONE C":""}</p>
-    <h1 class="big h1">${lines("hi "+name+".")}</h1></div>
-    <div class="cd" data-r style="--d:3">
-      <div class="cd-top"><span>UNTIL THE GATES OPEN</span><span>14.05 · 10:00 · GATE A</span></div>
-      <div class="cd-cells">${[["d","DAYS"],["h","HOURS"],["m","MIN"],["s","SEC"]].map(([k,l])=>`<div class="cd-cell${k==="s"?" sec":""}"><span class="cd-n" id="cd-${k}">00</span><span class="cd-l">${l}</span></div>`).join("")}</div>
-      <div class="cd-bar"><i id="cd-bar"></i></div>
-    </div>
+    <h1 class="big h1">${lines("hi "+name+".")}</h1>
+    <div class="cd2" data-r style="--d:2">${[["d","DAYS"],["h","HOURS"],["m","MIN"],["s","SEC"]].map(([k,l],i)=>`${i?'<span class="cd2-sep">:</span>':""}<span class="cd2-g${k==="s"?" sec":""}"><span class="cd2-n" id="cd-${k}">00</span><span class="cd2-l">${l}</span></span>`).join("")}</div>
+    <p class="cd2-cap" data-r style="--d:3">until the gates open · 14.05 · 10:00</p></div>
+
   </div>
   <div class="me-plan">
-    <div class="ph"><span>${ready?"YOUR DAY 1 · THU 14.05":"A FIRST DRAFT · DAY 1"}</span><span>${ready?"31°":"TUNE IT TO YOU →"}</span></div>
-    <div class="me-rows" style="grid-template-rows:repeat(${rows.length},1fr)">${rows.map(({r,type},i)=>`<div class="me-row ${type}" style="--i:${i}" data-go="${ready?"plan":"intro"}"><div><span>${r[0]}</span><span class="sb">${type==="lock"?"♥ LOCKED":type==="body"?"YOUR BODY":"SUGGESTED"}</span></div><div><span class="nm">${r[1]}</span><span class="sb">${r[2]}</span></div></div>`).join("")}</div>
+    <div class="ph"><span>${ready?"YOUR 3 DAYS":"A FIRST DRAFT · 3 DAYS"}</span><span>${ready?S.locks.size+" ♥ LOCKED":"TUNE IT TO YOU →"}</span></div>
+    <div class="me-days">${[1,2,3].map(d=>{const rr=DAYS[d].rows.map((_,i)=>rowData(d,i));return `<div class="me-day" data-go="${ready?"plan":"intro"}" data-d="${d}"><div class="me-dh"><b>${DAYS[d].tab[0]}</b><span>${DAYS[d].tab[1]}</span></div>${rr.map(({r,type},i)=>`<div class="me-b ${type}" style="--i:${i+d*2}"><span class="t">${r[0]}</span><span class="nm">${r[1]}</span></div>`).join("")}</div>`}).join("")}</div>
   </div>
   <div class="bar"><button class="cta" style="grid-column:1/3" data-go="${ready?"plan":"intro"}"><span>${ready?"OPEN MY PLAN":"FINISH MY PLAN · 3 MINUTES"}</span><span class="arr">→</span></button><button class="back" data-go="phone"><span>GET THE APP <span class="arr">→</span></span></button></div>
 </div>`;}
