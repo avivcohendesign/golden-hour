@@ -266,14 +266,17 @@ main{transition:top .6s var(--ease)}
 #home.me .m2-cd .cd2{padding:0}
 #home.me .m2-cd .cd2-n,#home.me .m2-cd .cd2-sep{font-size:clamp(48px,5.4vw,90px)}
 #home.me .m2-cd .cd2-l{font-size:11px}
-.m2-tix{grid-column:3/5;grid-row:1;background:var(--blue);border-left:var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:0 6%;overflow:hidden}
-#home.me .m2-tix .me-tc{max-width:none;grid-template-columns:190px 1fr;box-shadow:12px 14px 0 var(--ink)}
-#home.me .m2-tix .me-tc .stub{padding:20px}
-#home.me .m2-tix .me-tc .stub .qr-mini{width:150px;height:150px;padding:8px}
-#home.me .m2-tix .me-tc .main{padding:24px 28px}
-#home.me .m2-tix .me-tc .main .big{font-size:clamp(44px,4.2vw,70px);margin:8px 0 18px}
-#home.me .m2-tix .me-tc dl{font-size:13px;gap:12px 22px}
-#home.me .m2-tix .me-tc::before,#home.me .m2-tix .me-tc::after{left:181px;background:var(--blue)}
+.m2-tix{grid-column:1/5;grid-row:1;background:var(--blue);color:var(--yel);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 5% 34px;overflow:hidden}
+.m2-top{align-self:stretch;display:flex;justify-content:space-between;align-items:flex-end;margin:0 -2.5%}
+.m2-h{font-family:"Geist";font-weight:900;font-size:clamp(56px,6.4vw,104px);letter-spacing:-.05em;line-height:.85}
+.m2-tix .wal{display:none}
+#home.me .m2-tix .me-tc{max-width:1180px;width:100%;grid-template-columns:270px 1fr;box-shadow:16px 18px 0 var(--ink)}
+#home.me .m2-tix .me-tc .stub{padding:24px}
+#home.me .m2-tix .me-tc .stub .qr-mini{width:220px;height:220px;padding:10px}
+#home.me .m2-tix .me-tc .main{padding:28px 40px}
+#home.me .m2-tix .me-tc .main .big{font-size:clamp(64px,7vw,124px);margin:8px 0 20px}
+#home.me .m2-tix .me-tc dl{font-size:15px;gap:14px 30px;grid-template-columns:repeat(4,auto);justify-content:start}
+#home.me .m2-tix .me-tc::before,#home.me .m2-tix .me-tc::after{left:261px;background:var(--blue)}
 .m2-wal{color:var(--yel);border:1px solid var(--yel);padding:12px 18px;text-transform:uppercase;font-size:12px;transition:background .25s,color .25s}
 .m2-wal:hover{background:var(--yel);color:var(--blue)}
 .m2-c{grid-row:2;border-top:var(--line);padding:22px 24px;display:flex;flex-direction:column;text-align:left;transition:padding .35s var(--out)}
@@ -1523,11 +1526,8 @@ function homeMe(){
   const rows=DAYS[1].rows.map((_,i)=>rowData(1,i));
   const set=rows.find(x=>x.type!=="body")||rows[1];const brk=rows.find((x,i)=>x.type==="body"&&i>0)||rows[0];
   return `<div class="grid m2">
-  <div class="m2-hi">
-    <h1 class="big hero-h">${lines("Hi "+Nm+".")}</h1>
-    <p class="lbl m2-cap" data-r>UNTIL THE GATES OPEN / 14.05 / 10:00</p>
-  </div>
   <div class="m2-tix">
+    <div class="m2-top"><h1 class="m2-h">${lines("Hi "+Nm+".")}</h1><p class="lbl">UNTIL THE GATES OPEN / 14.05 / 10:00</p></div>
     <div class="ticketcard me-tc"><div class="stub"><div class="qr-mini">${qrCells(21,11)}</div><span class="xs">SCAN AT GATE A</span></div>
       <div class="main"><span class="xs">GOLDEN HOUR / 14—16.05</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}</div>
       <dl><div><dt>NAME</dt><dd>${(T.name||"Aviv C.").toUpperCase()}</dd></div><div><dt>DAYS</dt><dd>${T.pass==="full"?"14—16.05":"DAY "+T.day}</dd></div><div><dt>GATE</dt><dd>A / 10:00</dd></div><div><dt>CAMP</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div></dl></div></div>
