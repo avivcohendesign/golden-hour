@@ -1238,7 +1238,6 @@ done(){const name=T.name||"Aviv C.";return `<div class="grid">
       <div class="main"><span class="xs">GOLDEN HOUR / 14—16.05</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}</div>
       <dl><div><dt>NAME</dt><dd>${name}</dd></div><div><dt>DAYS</dt><dd>${T.pass==="full"?"14—16.05":"DAY "+T.day}</dd></div><div><dt>GATE</dt><dd>A / 10:00</dd></div><div><dt>CAMP</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div></dl></div></div>
     <div class="wal-row"><button class="chip" id="wal">+ ADD TO WALLET</button><span class="xs">ALSO SENT TO YOUR EMAIL</span></div>
-    <div class="infos"><div>DAYS<b>14—16.05</b></div><div>GATES OPEN<b>10:00</b></div><div>YOUR CAMP<b>${T.add.has("camp")?"ZONE C":"NO CAMPING"}</b></div><div>GETTING THERE<b>SHUTTLE EVERY 20′</b></div></div>
   </div>
   <div class="next">
     <div class="nh"><span class="lbl">NEXT STEP</span><div class="big">plan your<br>festival.</div><p class="sm">we'll build three days around your energy, the heat and the shade.</p></div>
@@ -1248,7 +1247,7 @@ done(){const name=T.name||"Aviv C.";return `<div class="grid">
       <div class="nstep" style="--c:var(--blue)"><span class="gl">${glyph("sun")}</span><span><b>03 / we build your plan</b><span class="sm">you just ♥ what you can't miss</span></span></div>
     </div>
   </div>
-  <div class="bar" style="grid-template-columns:1fr 1fr 2fr"><button class="back" data-go="home"><span>LATER</span></button><span class="sm">YOUR BODY / WAITING<span class="blink">_</span></span><button class="cta" data-go="intro" data-cursor="go"><span>PLAN MY FESTIVAL</span><span class="arr">→</span></button></div>
+  <div class="bar" style="grid-template-columns:1fr"><button class="cta" data-go="intro" data-cursor="go"><span>PLAN MY FESTIVAL</span><span class="arr">→</span></button></div>
 </div>`;}
 });
 Object.assign(INIT,{
