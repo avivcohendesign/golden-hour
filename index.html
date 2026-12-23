@@ -1510,7 +1510,7 @@ function renderPlan(sc,flipKey){
   const rows=$("#prows",sc);rows.style.gridTemplateRows="repeat(7,1fr)";
   rows.innerHTML=DAYS[d].rows.map((_,i)=>{const {r,type,key}=rowData(d,i);
     return `<div class="prow ${type} ${flipKey===key?"flip":""}" style="--i:${flipKey?0:i};${flipKey?"animation:none":""}" data-key="${key}" data-i="${i}" draggable="${sc.classList.contains("editing")}">
-      <span class="grip" title="drag to move">⠿</span><div><span class="t">${r[0]}</span><span class="ty">${type==="lock"?H+" LOCKED":type==="body"?"YOUR BODY":"SUGGESTED"}</span><span class="ebar" style="transform:scaleX(${r[5]/100})"></span></div>
+      <span class="grip" title="drag to move">⠿</span><div><span class="t">${r[0]}</span><span class="ty">${type==="lock"?H+" LOCKED":type==="body"?"YOUR BODY":"SUGGESTED"}</span></div>
       <div><span class="nm">${r[1]}</span><span class="sub">${r[2]}</span></div>
       ${type!=="body"?`<div class="acts"><button class="chip" data-act="lock">${H} ${type==="lock"?"UNLOCK":"LOCK"}</button>${type==="set"?`<button class="chip" data-act="swap">⇄ SWAP</button>`:""}</div>`:""}
     </div>`;}).join("");
