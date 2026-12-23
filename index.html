@@ -160,7 +160,7 @@ main{transition:top .6s var(--ease)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- HOME / SIGNED IN ---------- */
-#home.me .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 60px}
+#home.me .grid{grid-template-columns:minmax(0,1fr) minmax(0,3fr);grid-template-rows:1fr 60px}
 .me-hi{display:flex;flex-direction:column;justify-content:space-between}
 .me-hi .h1{font-size:clamp(64px,7.6vw,118px)}
 .me-hi .hero-h{white-space:nowrap}
@@ -230,6 +230,20 @@ main{transition:top .6s var(--ease)}
 .me-bring li.ok span{text-decoration:line-through;opacity:.7}
 .me-bring .gl{position:absolute;width:150px;right:-30px;bottom:-30px;opacity:.9}
 #home.me .bar{grid-template-columns:1fr 1fr 25%;grid-column:1/3}
+#home.me .hero-h{font-size:clamp(44px,4.6vw,72px);padding:24px 20px 0}
+#home.me .cd2-n,#home.me .cd2-sep{font-size:clamp(28px,2.6vw,42px)}
+#home.me .cd2{padding-top:18px}
+#home.me .cd2-l{font-size:10px;margin-left:2px}
+#home.me .cd2-cap{font-size:12px}
+#home.me .me-qr{grid-template-columns:96px 1fr;gap:12px;padding-top:28px}
+#home.me .me-qr .qr-box{width:96px;height:96px}
+#home.me .me-qr p{font-size:11px}
+.me-b .pl{font-size:10px;text-transform:uppercase;margin-top:4px;opacity:.85}
+.me-b .t{font-size:12px}
+.me-b .nm{font-size:clamp(18px,1.9vw,30px)!important}
+.me-b{padding:6px 22px!important}
+.me-dh{padding:10px 22px!important}
+
 
 /* ---------- INTRO ---------- */
 #intro .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 180px}
@@ -1019,6 +1033,7 @@ home(sc){
       for(const k in v){const el=$("#cd-"+k,sc);if(!el)continue;const val=k==="d"?String(v[k]):pad(v[k]);if(prev[k]!==val){el.textContent=val;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick");prev[k]=val;}}
       const b=$("#cd-bar",sc);if(b)b.style.width=Math.min(100,Math.max(2,(now-start)/(t-start)*100))+"%";};
     tick();sc._cd=setInterval(tick,1000);}$$(".me-day",sc).forEach(el=>el.addEventListener("click",()=>{S.day=+el.dataset.d;}));
+  const me=$("#meEdit",sc);if(me)me.onclick=()=>{S.editOnOpen=true;go("plan");};
   const hl=$("#homeLogin",sc);if(hl)hl.onclick=()=>{login();toast("signed in / demo");current=null;go("home",true);};
   setTimeout(()=>$$("[data-count]",sc).forEach(el=>countUp(el,+el.dataset.count,1400)),500);
   $$(".plan-bar",sc).forEach(bar=>bar.addEventListener("mousemove",e=>{const r=bar.getBoundingClientRect();bar.style.setProperty("--mx",(e.clientX-r.left)+"px");}));
@@ -1058,7 +1073,7 @@ build(sc){ document.onkeydown=null;
     else{$("#checks",sc).textContent="6 OF 6 CHECKS";$$("#ebars i",sc).forEach(b=>b.style.transform=`scaleX(${getComputedStyle(b).getPropertyValue("--v")})`);const b=$("#bnext",sc);b.disabled=false;b.animate([{transform:"scale(1)"},{transform:"scale(1.02)"},{transform:"scale(1)"}],{duration:600,iterations:2});}
   };setTimeout(tick,900);
 },
-plan(sc){ document.onkeydown=null;
+plan(sc){ document.onkeydown=null;if(S.editOnOpen){S.editOnOpen=false;setTimeout(()=>{const b=$("#pEdit",sc);if(b)b.click();},300);}
   $$(".day",sc).forEach(d=>d.onclick=()=>{S.day=+d.dataset.day;renderPlan(sc);});
   renderPlan(sc);
 },
@@ -1431,9 +1446,9 @@ function homeMe(){
 
   </div>
   <div class="me-plan">
-    <div class="me-days">${[1,2,3].map(d=>{const rr=DAYS[d].rows.map((_,i)=>rowData(d,i));return `<div class="me-day" data-go="plan" data-d="${d}"><div class="me-dh"><b>${DAYS[d].tab[0]}</b><span>${DAYS[d].tab[1]}</span></div>${rr.map(({r,type},i)=>`<div class="me-b ${type}" style="--i:${i+d*2}"><span class="t">${r[0]}</span><span class="nm">${r[1]}</span></div>`).join("")}</div>`}).join("")}</div>
+    <div class="me-days">${[1,2,3].map(d=>{const rr=DAYS[d].rows.map((_,i)=>rowData(d,i));return `<div class="me-day" data-go="plan" data-d="${d}"><div class="me-dh"><b>${DAYS[d].tab[0]}</b><span>${DAYS[d].tab[1]}</span></div>${rr.map(({r,type},i)=>`<div class="me-b ${type}" style="--i:${i+d*2}"><span class="t">${r[0]}</span><span class="nm">${r[1]}</span><span class="pl">${r[2]}</span></div>`).join("")}</div>`}).join("")}</div>
   </div>
-  <div class="bar"><button class="cta" style="grid-column:1/-1" data-go="phone"><span>GET THE APP</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="cta" id="meEdit" style="grid-column:1/-1"><span>EDIT MY PLAN</span><span class="arr">✎</span></button></div>
 </div>`;}
 
 function countTo(el,to){const from=parseInt(el.textContent)||0;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(to-from)*p)+"%";if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
