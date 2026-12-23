@@ -277,7 +277,7 @@ main{transition:top .6s var(--ease)}
 #home.me .m2-tix .me-tc .main .big{font-size:clamp(64px,7vw,124px);margin:8px 0 20px}
 #home.me .m2-tix .me-tc dl{font-size:15px;gap:14px 30px;grid-template-columns:repeat(4,auto);justify-content:start}
 #home.me .m2-tix .me-tc::before,#home.me .m2-tix .me-tc::after{left:261px;background:var(--blue)}
-.m2-wal{color:var(--yel);border:1px solid var(--yel);padding:12px 18px;text-transform:uppercase;font-size:12px;transition:background .25s,color .25s}
+.m2-wal{margin-top:36px;color:var(--yel);border:1px solid var(--yel);padding:12px 18px;text-transform:uppercase;font-size:12px;transition:background .25s,color .25s}
 .m2-wal:hover{background:var(--yel);color:var(--blue)}
 .m2-c{grid-row:2;border-top:var(--line);padding:22px 24px;display:flex;flex-direction:column;text-align:left;transition:padding .35s var(--out)}
 .m2-c+.m2-c{border-left:var(--line)}
@@ -1527,7 +1527,7 @@ function homeMe(){
   const set=rows.find(x=>x.type!=="body")||rows[1];const brk=rows.find((x,i)=>x.type==="body"&&i>0)||rows[0];
   return `<div class="grid m2">
   <div class="m2-tix">
-    <div class="m2-top"><h1 class="m2-h">${lines("Hi "+Nm+".")}</h1><p class="lbl">UNTIL THE GATES OPEN / 14.05 / 10:00</p></div>
+    <div class="m2-top"><h1 class="m2-h">${lines("Hi "+Nm+".")}</h1></div>
     <div class="ticketcard me-tc"><div class="stub"><div class="qr-mini">${qrCells(21,11)}</div><span class="xs">SCAN AT GATE A</span></div>
       <div class="main"><span class="xs">GOLDEN HOUR / 14—16.05</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}</div>
       <dl><div><dt>NAME</dt><dd>${(T.name||"Aviv C.").toUpperCase()}</dd></div><div><dt>DAYS</dt><dd>${T.pass==="full"?"14—16.05":"DAY "+T.day}</dd></div><div><dt>GATE</dt><dd>A / 10:00</dd></div><div><dt>CAMP</dt><dd>${T.add.has("camp")?"ZONE C":"—"}</dd></div></dl></div></div>
