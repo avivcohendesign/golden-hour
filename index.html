@@ -150,9 +150,21 @@ main{transition:top .6s var(--ease)}
 
 /* ---------- HOME · SIGNED IN ---------- */
 #home.me .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 60px}
-.me-hi{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:28px}
+.me-hi{display:flex;flex-direction:column;justify-content:space-between}
 .me-hi .h1{font-size:clamp(64px,7.6vw,118px)}
 .me-hi .h1 em{font-style:normal;color:var(--pink)}
+.cd{margin:0;border-top:var(--line)}
+.cd-top{display:flex;justify-content:space-between;padding:14px 24px;font-size:11px;font-weight:500;text-transform:uppercase;border-bottom:var(--line)}
+.cd-cells{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr}
+.cd-cell{padding:14px 20px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;overflow:hidden}
+.cd-cell+.cd-cell{border-left:var(--line)}
+.cd-cell.sec{background:var(--pink);color:var(--yel)}
+.cd-n{display:block;font-family:"Geist";font-weight:900;font-size:clamp(56px,6vw,96px);letter-spacing:-.05em;line-height:.85;font-variant-numeric:tabular-nums}
+.cd-n.tick{animation:cdTick .45s var(--out)}
+@keyframes cdTick{from{transform:translateY(-60%);opacity:0}}
+.cd-l{font-size:11px;font-weight:500;letter-spacing:.04em}
+.cd-bar{height:6px;background:rgba(33,33,33,.08);border-top:var(--line)}
+.cd-bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .6s var(--out)}
 .me-stats{display:flex;gap:40px;padding:0 24px}
 .me-stats div{font-size:11px;font-weight:500;text-transform:uppercase;line-height:1.35}
 .me-stats b{display:block;font-family:"Geist";font-weight:900;font-size:44px;letter-spacing:-.03em;line-height:.9;margin-bottom:6px}
@@ -935,7 +947,13 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g
 /* ================= screen logic ================= */
 const INIT = {
 home(sc){
-  sc.classList.toggle("me",!!S.logged);$$(".me-bring li",sc).forEach(li=>li.onclick=()=>li.classList.toggle("ok"));
+  sc.classList.toggle("me",!!S.logged);
+  if(S.logged){const pad=n=>String(n).padStart(2,"0");const prev={};const start=new Date(2026,11,1);
+    const tick=()=>{if(!document.body.contains(sc)){clearInterval(sc._cd);return;}const now=new Date();let t=new Date(now.getFullYear(),4,14,10);if(t<now)t=new Date(now.getFullYear()+1,4,14,10);
+      let ms=t-now;const v={d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60};
+      for(const k in v){const el=$("#cd-"+k,sc);if(!el)continue;const val=k==="d"?String(v[k]):pad(v[k]);if(prev[k]!==val){el.textContent=val;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick");prev[k]=val;}}
+      const b=$("#cd-bar",sc);if(b)b.style.width=Math.min(100,Math.max(2,(now-start)/(t-start)*100))+"%";};
+    tick();sc._cd=setInterval(tick,1000);}$$(".me-bring li",sc).forEach(li=>li.onclick=()=>li.classList.toggle("ok"));
   const hl=$("#homeLogin",sc);if(hl)hl.onclick=()=>{login();toast("signed in · demo");current=null;go("home",true);};
   setTimeout(()=>$$("[data-count]",sc).forEach(el=>countUp(el,+el.dataset.count,1400)),500);
   $$(".plan-bar",sc).forEach(bar=>bar.addEventListener("mousemove",e=>{const r=bar.getBoundingClientRect();bar.style.setProperty("--mx",(e.clientX-r.left)+"px");}));
@@ -1316,7 +1334,12 @@ function homeMe(){
   return `<div class="grid">
   <div class="me-hi">
     <div><p class="lbl q-kicker" data-r>WELCOME BACK · ${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"}${T.add.has("camp")?" · CAMP ZONE C":""}</p>
-    <h1 class="big h1">${lines("hi "+name+".\n<em>"+daysToGo()+"</em> days\nto go.")}</h1></div>
+    <h1 class="big h1">${lines("hi "+name+".")}</h1></div>
+    <div class="cd" data-r style="--d:3">
+      <div class="cd-top"><span>UNTIL THE GATES OPEN</span><span>14.05 · 10:00 · GATE A</span></div>
+      <div class="cd-cells">${[["d","DAYS"],["h","HOURS"],["m","MIN"],["s","SEC"]].map(([k,l])=>`<div class="cd-cell${k==="s"?" sec":""}"><span class="cd-n" id="cd-${k}">00</span><span class="cd-l">${l}</span></div>`).join("")}</div>
+      <div class="cd-bar"><i id="cd-bar"></i></div>
+    </div>
   </div>
   <div class="me-plan">
     <div class="ph"><span>${ready?"YOUR DAY 1 · THU 14.05":"A FIRST DRAFT · DAY 1"}</span><span>${ready?"31°":"TUNE IT TO YOU →"}</span></div>
@@ -1407,7 +1430,7 @@ addEventListener("mouseover",e=>{const el=e.target.closest("[data-cursor]");if(e
 /* profile (demo login) */
 function setProfile(){const L=S.logged;$("#profLbl").textContent=L?(T.name||"Aviv C."):"PROFILE";const av=$("#profAv");av.classList.toggle("out",!L);av.textContent=L?(T.name||"Aviv C.").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase():"";
   const m=$("#pmenu");m.innerHTML=L?`<div class="ph"><span class="lbl xs">SIGNED IN</span><div class="big">${T.name||"Aviv C."}</div><span class="xs">${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} · 14—16.05</span></div><button class="main" data-pm="plan">MY PLAN <span>→</span></button><button data-pm="done">MY TICKET <span>→</span></button><button data-pm="phone">GET THE APP <span>→</span></button><button data-pm="out">LOG OUT</button>`
-   :`<div class="ph"><span class="lbl xs">NOT SIGNED IN</span><div class="big">hi.</div><span class="xs">buy a ticket or log in to see your plan.</span></div><button class="main" data-pm="tickets">BUY A TICKET · ₪890 <span>→</span></button><button data-pm="in">LOG IN <span>→</span></button>`;}
+   :`<button class="main" data-pm="tickets">BUY A TICKET · ₪890 <span>→</span></button><button data-pm="in">LOG IN <span>→</span></button>`;}
 function login(){S.logged=true;try{localStorage.setItem("gh_logged","1")}catch(e){}setProfile();}
 function logout(){S.logged=false;try{localStorage.removeItem("gh_logged")}catch(e){}setProfile();}
 try{S.logged=localStorage.getItem("gh_logged")==="1"}catch(e){S.logged=false}
