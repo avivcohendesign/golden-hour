@@ -45,6 +45,9 @@ nav.top a:hover i{transform:translateY(-100%)}
 .ticket span{position:relative;transition:letter-spacing .4s var(--out)}
 .ticket{justify-content:flex-end;width:auto;padding:0 24px;background:transparent;color:var(--ink);font-weight:400;gap:10px;overflow:visible}
 .ticket::before{display:none}
+.hd-right{display:flex;align-items:center;height:100%}.hd-right .ticket{height:100%}body.in .hd-right .ticket{padding-right:0}
+.hd-out{display:none;padding:0 24px 0 28px;height:100%;opacity:.45;text-transform:uppercase;transition:opacity .25s}.hd-out:hover{opacity:1}
+body.in .hd-out{display:block}
 .ticket #profLbl{position:relative}
 .ticket #profLbl::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--out)}
 .ticket:hover #profLbl::after,.ticket.here #profLbl::after{transform:none;transform-origin:left}
@@ -780,7 +783,7 @@ main{transition:top .6s var(--ease)}
     <a href="#" data-go="map"><i>MAP</i><i>MAP</i></a>
     <a href="#" data-go="about"><i>ABOUT</i><i>ABOUT</i></a>
   </nav>
-  <button class="ticket" id="profBtn"><span id="profLbl">PROFILE</span><span class="av out" id="profAv"></span></button>
+  <div class="hd-right"><button class="ticket" id="profBtn"><span id="profLbl">PROFILE</span><span class="av out" id="profAv"></span></button><button class="hd-out" id="outBtn">LOG OUT</button></div>
 </header>
 
 <div class="steps" id="steps">
@@ -1130,19 +1133,6 @@ signin(){const SL=[["pink","palm","plan around\nyour body."],["green","hands","h
     <div class="lg-soc"><button class="lg-sb" data-s="Google">GOOGLE</button><button class="lg-sb" data-s="Apple">APPLE</button></div>
   </div>
 </div>`;},
-account(){const nm=T.name||"Aviv C.";return `<div class="grid">
-  <div class="tx-main">
-    <p class="lbl q-kicker" data-r>SIGNED IN / ${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} / 14—16.05</p>
-    <h1 class="big h1">${lines(nm.toLowerCase())}</h1>
-    <div class="acc-list">
-      <button class="acc-row" data-go="plan"><span class="lbl">01</span><b>my plan</b><span class="arr">→</span></button>
-      <button class="acc-row" data-go="done"><span class="lbl">02</span><b>my ticket</b><span class="arr">→</span></button>
-      <button class="acc-row" data-go="phone"><span class="lbl">03</span><b>get the app</b><span class="arr">→</span></button>
-    </div>
-  </div>
-  <div class="order si-side"><div class="si-gl">${glyph("palm")}</div><div class="si-tx"><span class="lbl">CAMP ZONE C</span><p>gates open 14.05 / 10:00. bring water, a hat and something warm for the desert night.</p></div></div>
-  <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="back" id="accOut"><span>LOG OUT</span></button><span class="sm"></span><button class="cta" data-go="plan"><span>OPEN MY PLAN</span><span class="arr">→</span></button></div>
-</div>`;},
 details(){return `<div class="grid">
   <div class="tx-main">
     <p class="lbl q-kicker" data-r>THIS ALSO CREATES YOUR ACCOUNT</p>
@@ -1215,9 +1205,6 @@ signin(sc){document.onkeydown=null;$("#profBtn").classList.add("here");
   const sl=$$(".lg-slide",sc),dt=$$(".lg-dots i",sc);let k=0;const show=n=>{k=n;sl.forEach((e,i)=>e.classList.toggle("on",i===k));dt.forEach((e,i)=>e.classList.toggle("on",i===k));};
   dt.forEach(d=>d.onclick=()=>show(+d.dataset.k));const iv=setInterval(()=>{if(!document.body.contains(sc)){clearInterval(iv);return;}show((k+1)%sl.length);},3500);
   setTimeout(()=>{const e=$("#si-em",sc);if(e)e.focus();},500);
-},
-account(sc){document.onkeydown=null;sc.classList.add("tx");$("#profBtn").classList.add("here");
-  $("#accOut",sc).onclick=()=>{logout();toast("signed out");go("home");};
 },
 details(sc){document.onkeydown=null;sc.classList.add("tx");
   const chk=()=>{const fn=$("#fn",sc).value.trim();T.name=(fn+" "+$("#ln",sc).value.trim()).trim()||T.name;const ok=fn&&T.terms;$("#dnext",sc).disabled=!ok;$("#dmsg",sc).textContent=ok?"READY ✓":(fn?"AGREE TO THE TERMS":"FILL YOUR NAME + AGREE");};
@@ -1534,14 +1521,15 @@ addEventListener("mouseover",e=>{const el=e.target.closest("[data-cursor]");if(e
 
 /* temp flicker */
 /* profile (demo login) */
-function setProfile(){const L=S.logged;const lb=(L?(T.name||"Aviv C."):"SIGN IN").toUpperCase();$("#profLbl").textContent=lb;const av=$("#profAv");av.classList.toggle("out",!L);av.textContent=L?(T.name||"Aviv C.").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase():"";
+function setProfile(){const L=S.logged;document.body.classList.toggle("in",L);const lb=(L?(T.name||"Aviv C."):"SIGN IN").toUpperCase();$("#profLbl").textContent=lb;const av=$("#profAv");av.classList.toggle("out",!L);av.textContent=L?(T.name||"Aviv C.").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase():"";
   const m=$("#pmenu");m.innerHTML=L?`<div class="ph"><span class="lbl xs">SIGNED IN</span><div class="big">${T.name||"Aviv C."}</div><span class="xs">${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} / 14—16.05</span></div><button class="main" data-pm="plan">MY PLAN <span>→</span></button><button data-pm="done">MY TICKET <span>→</span></button><button data-pm="phone">GET THE APP <span>→</span></button><button data-pm="out">LOG OUT</button>`
    :`<button class="main" data-pm="tickets">BUY A TICKET / ₪890 <span>→</span></button><button data-pm="in">LOG IN <span>→</span></button>`;}
 function login(){S.logged=true;try{localStorage.setItem("gh_logged","1")}catch(e){}setProfile();}
 function logout(){S.logged=false;try{localStorage.removeItem("gh_logged")}catch(e){}setProfile();}
 try{S.logged=localStorage.getItem("gh_logged")==="1"}catch(e){S.logged=false}
 setProfile();
-$("#profBtn").onclick=e=>{e.stopPropagation();go(S.logged?"account":"signin");};
+$("#profBtn").onclick=e=>{e.stopPropagation();go(S.logged?"home":"signin");};
+$("#outBtn").onclick=e=>{e.stopPropagation();logout();toast("signed out");current=null;go("home",true);};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pm]");const m=$("#pmenu");
   if(b){const a=b.dataset.pm;m.classList.remove("open");if(a==="in"){login();toast("signed in / demo");if(current==="home"){current=null;go("home",true);}}else if(a==="out"){logout();toast("signed out");if(current==="home"){current=null;go("home",true);}}else go(a);return;}
   if(!e.target.closest("#pmenu"))m.classList.remove("open");});
