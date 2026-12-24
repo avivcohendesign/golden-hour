@@ -652,6 +652,7 @@ button.m2-c:hover{padding-left:34px}
 .fld label{display:block;font-size:11px;font-weight:500;text-transform:uppercase;margin-bottom:6px;transition:color .3s}
 .fld input{width:100%;border:0;background:transparent;font:inherit;font-size:20px;outline:none;color:var(--ink);font-family:"Geist";font-weight:900;letter-spacing:-.02em}
 .fld input::placeholder{color:rgba(33,33,33,.25)}
+.fld input[readonly]{cursor:default;user-select:none}
 .fld::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
 .fld:focus-within::after{transform:none}
 .fld:focus-within label{color:var(--pink)}
@@ -1298,12 +1299,12 @@ pay(){return `<div class="grid">
     <div class="wallets"><button class="wallet dark" data-w="Apple Pay" data-cursor="pay"><span>Apple Pay</span></button><button class="wallet" data-w="Google Pay" data-cursor="pay"><span>Google Pay</span></button></div>
     <div class="or">or pay with card</div>
     <div class="form" style="margin-top:0">
-      <div class="fld full"><label>CARD NUMBER</label><input id="cc" value="4580 0000 0000 1204" inputmode="numeric" autocomplete="off"></div>
-      <div class="fld"><label>EXPIRY</label><input value="05 / 27" autocomplete="off"></div>
-      <div class="fld"><label>CVV</label><input value="000" autocomplete="off"></div>
-      <div class="fld full"><label>NAME ON CARD</label><input value="${(T.name||"Aviv C.")}" autocomplete="off"></div>
+      <div class="fld full"><label>CARD NUMBER</label><input id="cc" name="gh-demo-a" value="4580 0000 0000 1204" readonly tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
+      <div class="fld"><label>EXPIRY</label><input name="gh-demo-b" value="05 / 27" readonly tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
+      <div class="fld"><label>CVV</label><input name="gh-demo-c" value="000" readonly tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
+      <div class="fld full"><label>NAME ON CARD</label><input name="gh-demo-d" value="${(T.name||"Aviv C.")}" readonly tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
     </div>
-    <div class="demo">● DEMO PROTOTYPE — THE CARD IS FAKE. DON'T TYPE REAL CARD DETAILS.</div>
+    <div class="demo">● DEMO PROTOTYPE — THE CARD IS FAKE AND LOCKED. NO REAL CARD DETAILS CAN BE ENTERED.</div>
   </div>
   <div class="order">${orderHTML()}</div>
   <div class="bar"><button class="back" data-go="details"><span><span class="arr">←</span> YOUR DETAILS</span></button><span class="sm">WE NEVER STORE YOUR CARD</span><span class="sm">SSL / 3D SECURE</span><button class="cta" id="payBtn"><span class="prog-fill"></span><span id="payLbl">PAY <span id="payAmt">${ILS(total())}</span></span><span class="arr">→</span></button></div>
