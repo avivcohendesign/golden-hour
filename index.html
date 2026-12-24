@@ -1134,6 +1134,7 @@ const PAGE_WIPE=false; /* page-transition wipe: off for now, set to true to brin
 function go(name, instant=false){
   if(name==="myplan"&&!S.logged){S.afterLogin="myplan";name="signin";}
   if(name===current) return;
+  if(name==="tickets"&&!TIX.has(current))S.ticketsFrom=current||"home";
   const run=()=>{
     const main=$("#main");main.innerHTML=`<section class="screen active ${TIX.has(name)&&name!=="done"?"tx":""}" id="${name}">${SCREENS[name]()}</section>`;
     current=name;$("#profBtn").classList.remove("here");document.body.classList.toggle("flow",STEP_OF[name]!==undefined);
@@ -1230,7 +1231,7 @@ phone(sc){ document.onkeydown=null;
 /* ================= TICKETS ================= */
 const T = {pass:"full", qty:1, day:2, add:new Set(["camp"]), terms:false, paid:false};
 const ADDONS=[["camp","CAMPING SPOT",250,"palm","helps us plan your mornings"],["park","PARKING",60,"hands","one car, all 3 days"],["shuttle","SHUTTLE",40,"sun","every 20′ from be'er sheva"]];
-function orderLines(){const L=[];const p=T.pass==="full"?["3-DAY PASS",890]:[`DAY ${T.day} PASS`,390];L.push([`${p[0]} × ${T.qty}`,p[1]*T.qty]);ADDONS.forEach(a=>{if(T.add.has(a[0]))L.push([a[1],a[2]]);});L.push(["SERVICE FEE",0]);return L;}
+function orderLines(){const L=[];const p=T.pass==="full"?["3-DAY PASS",890]:[`DAY ${T.day} PASS`,390];L.push([p[0],p[1]]);ADDONS.forEach(a=>{if(T.add.has(a[0]))L.push([a[1],a[2]]);});L.push(["SERVICE FEE",0]);return L;}
 const total=()=>orderLines().reduce((s,l)=>s+l[1],0);
 const ILS=n=>`<span class="cur-sym">₪</span> ${n.toLocaleString("en-US")}`;
 function orderHTML(){const L=orderLines();return `<div class="oh"><span class="lbl xs">YOUR ORDER</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}${T.add.has("camp")?" + camping":""}</div><span class="xs">GOLDEN HOUR / 14—16.05</span></div>
@@ -1243,11 +1244,11 @@ Object.assign(SCREENS,{
 tickets(){return `<div class="grid">
   <div class="tx-main">
     <p class="lbl q-kicker" data-r>14—16.05 / NEGEV / 3 DAYS / 5 STAGES</p>
-    <h1 class="big h1">${lines("choose your\ntickets.")}</h1>
+    <h1 class="big h1">${lines("choose your\nticket.")}</h1>
     <div class="passes">
       <div class="pass ${T.pass==="full"?"sel":""}" data-pass="full" data-cursor="pick"><div><span class="pn">3-day pass</span><span class="sm" style="margin-top:6px">all three days / sunrise to late night</span></div>
         <div><span class="price">${ILS(890)}</span></div>
-        <div><div class="qty"><button data-q="-1">−</button><span id="qty">${T.qty}</span><button data-q="1">+</button></div></div></div>
+        <div><span class="xs">ONE TICKET / ONE PERSON</span></div></div>
       <div class="pass ${T.pass==="day"?"sel":""}" data-pass="day" data-cursor="pick"><div><span class="pn">day pass</span><span class="sm" style="margin-top:6px">pick one day</span></div>
         <div><span class="price">${ILS(390)}</span><span class="xs">ONE DAY</span></div>
         <div><div class="dchips">${[1,2,3].map(d=>`<button class="dchip ${T.day===d?"on":""}" data-d="${d}">DAY ${d}</button>`).join("")}</div></div></div>
@@ -1257,7 +1258,7 @@ tickets(){return `<div class="grid">
     <p class="tx-note" data-r style="--d:6">your camping spot helps us plan your mornings — we know where you wake up.</p>
   </div>
   <div class="order">${orderHTML()}</div>
-  <div class="bar"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><span class="sm">NO HIDDEN FEES</span><span class="sm">REFUND UNTIL 01.05</span><button class="cta" data-go="details"><span>CONTINUE</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" id="tBack"><span><span class="arr">←</span> BACK</span></button><span></span><span></span><button class="cta" data-go="details"><span>CONTINUE</span><span class="arr">→</span></button></div>
 </div>`;},
 signin(){const SL=[["pink","palm","plan around\nyour body."],["green","hands","hear what\nyou love."],["blue","sun","stay in the\nshade."]];return `<div class="lg-split">
   <div class="lg-art">
@@ -1334,7 +1335,7 @@ done(){const name=T.name||"Aviv C.";return `<div class="grid">
 Object.assign(INIT,{
 tickets(sc){document.onkeydown=null;sc.classList.add("tx");
   $$(".pass",sc).forEach(p=>p.onclick=e=>{T.pass=p.dataset.pass;$$(".pass",sc).forEach(x=>x.classList.toggle("sel",x===p));refreshOrder(sc);});
-  $$("[data-q]",sc).forEach(b=>b.onclick=e=>{e.stopPropagation();T.pass="full";T.qty=Math.max(1,Math.min(6,T.qty+ +b.dataset.q));$("#qty",sc).textContent=T.qty;$$(".pass",sc).forEach(x=>x.classList.toggle("sel",x.dataset.pass==="full"));refreshOrder(sc);});
+  $("#tBack",sc).onclick=()=>go(S.ticketsFrom||"home");
   $$(".dchip",sc).forEach(b=>b.onclick=e=>{e.stopPropagation();T.pass="day";T.day=+b.dataset.d;$$(".dchip",sc).forEach(x=>x.classList.toggle("on",x===b));$$(".pass",sc).forEach(x=>x.classList.toggle("sel",x.dataset.pass==="day"));refreshOrder(sc);});
   $$(".addon",sc).forEach(b=>b.onclick=()=>{const k=b.dataset.a;T.add.has(k)?T.add.delete(k):T.add.add(k);b.classList.toggle("on");b.querySelector(".bx").textContent=T.add.has(k)?"✓":"";refreshOrder(sc);});
 },
