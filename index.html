@@ -755,6 +755,35 @@ button.m2-c:hover{padding-left:34px}
 .mscale i{display:block;width:100px;height:8px;border:var(--line);border-top:0}
 .sun-ind{position:absolute;width:60px;color:var(--yel);transition:left .6s var(--out),top .6s var(--out);filter:drop-shadow(0 0 0 var(--ink))}
 
+
+/* ---------- landing (signed out home) ---------- */
+#home:not(.me){overflow-y:auto;scroll-behavior:smooth}
+#home:not(.me) .grid.land-hero{position:relative;inset:auto;height:calc(100vh - var(--hd) - 76px);min-height:560px;border-bottom:var(--line)}
+.land-scroll{grid-column:1;display:flex;align-items:center;gap:14px;height:60px;padding:0 24px;border-top:var(--line);text-transform:uppercase;font-weight:500;text-align:left}
+.land-scroll .arr{margin-left:auto}
+.land-scroll i{display:block;width:2px;height:30px;background:var(--ink);animation:drop 1.6s var(--out) infinite;transform-origin:top}
+.land-scroll:hover{background:var(--ink);color:var(--yel)}.land-scroll:hover i{background:var(--yel)}
+#home section{border-bottom:var(--line)}
+.lu-teaser{display:grid;grid-template-columns:repeat(4,1fr)}
+.lt-day{padding:22px 24px;border-right:var(--line)}
+.lt-day ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.lt-day li{display:flex;flex-direction:column;gap:3px}
+.lt-day b{font-family:"Geist";font-weight:900;letter-spacing:-.04em;line-height:.95;font-size:clamp(22px,2vw,32px)}
+.lt-day li.t1 b{font-size:clamp(30px,3vw,48px)}
+.lt-day .xs{text-transform:uppercase;opacity:.7}
+.lt-all{background:var(--green);color:var(--yel);display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;text-align:left}
+.lt-all .big{font-size:clamp(40px,4.4vw,72px);line-height:.9;transition:transform .4s var(--out)}
+.lt-all:hover .big{transform:translateX(10px)}
+.buybar{position:sticky;bottom:0;z-index:20}
+.buybar-btn{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;width:100%;height:76px;padding:0 24px;background:var(--ink);color:var(--yel);text-align:left;text-transform:uppercase;transition:background .3s}
+.buybar-btn:hover{background:var(--pink)}
+.bb-main{font-family:"Geist";font-weight:900;font-size:30px;letter-spacing:-.03em;text-transform:none}
+.bb-main{text-transform:uppercase}
+.bb-sub{font-size:13px;opacity:.8;grid-column:2/4;padding-left:0}
+.buybar-btn .arr{justify-self:end}
+.buybar-btn .arr{font-size:26px;transition:transform .3s var(--out)}
+.buybar-btn:hover .arr{transform:translateX(8px)}
+
 /* ---------- ABOUT ---------- */
 #about{overflow-y:auto;scroll-behavior:smooth}
 #about section,.ab-sec{border-bottom:var(--line)}
@@ -882,7 +911,6 @@ button.m2-c:hover{padding-left:34px}
 <header>
   <a class="logo" href="#" data-go="home" aria-label="golden hour home"></a>
   <nav class="top">
-    <a href="#" data-go="about"><i>ABOUT</i><i>ABOUT</i></a>
     <a href="#" data-go="lineup"><i>LINEUP</i><i>LINEUP</i></a>
     <a href="#" data-go="myplan" class="nav-in"><i>MY PLAN</i><i>MY PLAN</i></a>
   </nav>
@@ -961,8 +989,11 @@ $(".logo").innerHTML=[..."GOLDEN HOUR"].map(c=>`<span>${c===" "?"&nbsp;":c}</spa
 
 /* ================= screens ================= */
 const SCREENS = {
-home(){if(S.logged)return homeMe();return `
-<div class="grid">
+home(){if(S.logged)return homeMe();
+  const ab=SCREENS.about();const abBody=ab.slice(ab.indexOf('<section id="energy">'));
+  const heads=d=>{const seen=new Set();return SETS.filter(x=>x[0]===d&&x[6]<=2&&!seen.has(x[4])&&seen.add(x[4])).sort((a,b)=>a[6]-b[6]);};
+  return `
+<div class="grid land-hero">
   <div class="home-left">
     <h1 class="big hero-h">${lines("A festival\nbuilt around\nyour body<span class='ast'>*</span>")}</h1>
     <div class="home-bottom">
@@ -980,10 +1011,20 @@ home(){if(S.logged)return homeMe();return `
     <div class="hcard" style="--c:var(--blue)" data-r><div>${glyph("sun")}</div><p>03<br>we build 3 days around you<small>you lock the sets you can't miss</small></p></div>
     <div class="splat-wrap"><div class="splat" id="splat">${glyph("sun")}</div></div>
   </div>
-  <div class="ctas" style="grid-column:1;display:grid;grid-template-columns:${S.logged?"2fr 1fr":"1fr"}">${S.logged
+  <button class="land-scroll" id="landScroll"><i></i><span>SCROLL / WHAT'S INSIDE</span><span class="arr">↓</span></button>
+  <div class="ctas" style="display:none">${S.logged
     ?`<button class="plan-bar" data-go="${S.answers.rhythm?"plan":"intro"}" data-cursor="plan"><span>MY PLAN</span><span class="arr">→</span></button><button class="plan-bar alt" data-go="done" data-cursor="ticket"><span>MY TICKET</span><span class="arr">→</span></button>`
     :`<button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET / ₪890</span><span class="arr">→</span></button>`}</div>
-</div>`;},
+</div>
+<section class="land-lu" id="landLu">
+  <div class="sec-h"><span class="lbl">THE LINEUP</span><div class="big">sixty artists, three days.</div></div>
+  <div class="lu-teaser">
+    ${[1,2,3].map(d=>`<div class="lt-day"><span class="lbl">${DAYS[d].tab[0]} / ${DAYS[d].tab[1]}</span><ul>${heads(d).map(x=>`<li class="t${x[6]}"><b>${x[4]}</b><span class="xs">${x[2]} / ${x[1]}</span></li>`).join("")}</ul></div>`).join("")}
+    <button class="lt-all" data-go="lineup"><span class="lbl">+ 40 MORE ARTISTS</span><span class="big">full<br>lineup →</span></button>
+  </div>
+</section>
+${abBody}
+<div class="buybar"><button class="buybar-btn" data-go="tickets"><span class="bb-main">BUY A TICKET</span><span class="bb-sub">3-DAY PASS ₪890 / DAY PASS ₪390 / 14—16.05 NEGEV</span><span class="arr">→</span></button></div>`;},
 
 intro(){return `
 <div class="grid">
@@ -1116,6 +1157,7 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g
 /* ================= screen logic ================= */
 const INIT = {
 home(sc){
+  if(!S.logged){INIT.about(sc);const ls=$("#landScroll",sc);if(ls)ls.onclick=()=>$("#landLu",sc).scrollIntoView({behavior:"smooth"});}
   sc.classList.toggle("me",!!S.logged);
   if(S.logged){const pad=n=>String(n).padStart(2,"0");const prev={};const start=new Date(2026,11,1);
     const tick=()=>{if(!document.body.contains(sc)){clearInterval(sc._cd);return;}const now=new Date();let t=new Date(now.getFullYear(),4,14,10);if(t<now)t=new Date(now.getFullYear()+1,4,14,10);
