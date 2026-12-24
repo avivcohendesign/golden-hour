@@ -707,6 +707,17 @@ button.m2-c:hover{padding-left:34px}
 .infos b{display:block;font-size:14px;font-weight:500;margin-top:4px}
 .confetti{position:absolute;inset:0;pointer-events:none;z-index:20;overflow:hidden}
 .confetti .glyph{position:absolute;width:40px;top:-60px;animation:fall linear forwards}
+.confetti i{position:absolute;top:-30px;display:block;animation:fall cubic-bezier(.3,.1,.6,1) forwards}
+.confetti .cg{position:absolute;top:-60px;animation:fall linear forwards}
+.confetti .cg svg{width:100%;height:auto;display:block}
+.dn-ok{display:flex;align-items:center;gap:18px;padding:18px 24px;background:var(--green);color:var(--yel);border-bottom:var(--line)}
+.ok-ic{width:44px;height:44px;border-radius:50%;border:2px solid var(--yel);display:grid;place-items:center;flex:none;animation:okPop .5s var(--out) .15s both}
+.ok-ic svg{width:26px;height:26px;fill:none;stroke:var(--yel);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:okDraw .45s ease .5s forwards}
+.ok-t b{display:block;font-family:"Geist";font-weight:900;font-size:22px;letter-spacing:-.01em}
+.ok-t span{font-size:12px;text-transform:uppercase}
+@keyframes okPop{from{transform:scale(.3);opacity:0}}
+@keyframes okDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
 @keyframes fall{to{transform:translateY(120vh) rotate(540deg)}}
 
 /* ---------- MAP ---------- */
@@ -1313,7 +1324,7 @@ pay(){return `<div class="grid">
 done(){const name=T.name||"Aviv C.";return `<div class="grid">
   <div class="confetti" id="confetti"></div>
   <div class="dn-left">
-    <p class="lbl q-kicker" data-r>ORDER #GH-2405-118 / PAID ${ILS(total())}</p>
+    <div class="dn-ok"><span class="ok-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ok-t"><b>PAYMENT SUCCESSFUL</b><span>ORDER #GH-2405-118 / PAID ${ILS(total())}</span></span></div>
     <h1 class="big h1">${lines("you're\ngoing.")}</h1>
     <p class="sm" style="padding:16px 24px 0" data-r style="--d:3">your ticket is on its way to your email and phone.</p>
     <div class="ticketcard"><div class="stub"><div class="qr-mini">${qrCells(21,11)}</div><span class="xs">SCAN AT GATE A</span></div>
@@ -1360,7 +1371,12 @@ pay(sc){document.onkeydown=null;sc.classList.add("tx");
   $("#payBtn",sc).onclick=doPay;$$(".wallet",sc).forEach(w=>w.onclick=()=>{toast(w.dataset.w+" / demo");doPay();});
 },
 done(sc){document.onkeydown=null;login();
-  const c=$("#confetti",sc);const cols=["var(--pink)","var(--green)","var(--blue)","var(--yel)"];const gs=["sun","hands","palm"];
+  const c=$("#confetti",sc);const cols=["var(--pink)","var(--green)","var(--blue)","var(--yel)","var(--ink)"];const gs=["sun","hands","palm"];
+  const R=(a,b)=>a+Math.random()*(b-a);let h="";
+  for(let k=0;k<90;k++){const col=cols[k%cols.length],d=R(2.2,4.2),dl=R(0,1.2),x=R(0,100);
+    if(k%6===0)h+=`<span class="cg" style="left:${x}%;color:${col};width:${R(28,52)}px;animation-duration:${d}s;animation-delay:${dl}s">${glyph(gs[k%3])}</span>`;
+    else h+=`<i style="left:${x}%;background:${col};width:${R(6,12)}px;height:${R(10,20)}px;animation-duration:${d}s;animation-delay:${dl}s"></i>`;}
+  c.innerHTML=h;setTimeout(()=>{c.innerHTML="";},6000);
   $("#wal",sc).onclick=()=>{$("#wal",sc).textContent="✓ ADDED TO WALLET";toast("demo — added to wallet");};
 }
 });
