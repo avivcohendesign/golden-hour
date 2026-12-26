@@ -120,6 +120,9 @@ main{transition:top .6s var(--ease)}
 #home .grid{grid-template-columns:3fr 1fr;grid-template-rows:1fr auto}
 .hero-h{font-size:clamp(70px,10.4vw,166px);padding:28px 20px 0}
 .ast{color:var(--pink);display:inline-block}
+.hero-gh{font-size:clamp(90px,13.6vw,230px)}
+.hero-sub{font-family:"Geist";font-weight:900;font-size:clamp(24px,2.5vw,40px);line-height:1.05;letter-spacing:-.02em;padding:18px 24px 0;max-width:560px}
+.hero-sub .ast{margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-p{padding:0;max-width:420px}
 .home-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:0 24px 28px}
@@ -717,7 +720,7 @@ button.m2-c:hover{padding-left:34px}
 .nstep{display:grid;grid-template-columns:90px 1fr;align-items:center;background:var(--c);color:var(--yel);border-bottom:var(--line);padding-right:24px;transition:padding .45s var(--out)}
 .nstep:last-child{border-bottom:0}
 .nstep .gl{width:52px;margin-left:24px;transition:transform .6s var(--out)}
-.nstep:hover{padding-left:14px}.nstep:hover .gl{transform:rotate(12deg) scale(1.15)}
+.nstep{cursor:default}
 .nstep b{display:block;font-weight:500;text-transform:uppercase}
 .infos{grid-column:1/3;display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--line);margin-top:auto}
 .infos div{padding:14px 24px;font-size:11px;text-transform:uppercase}
@@ -868,11 +871,24 @@ button.m2-c:hover{padding-left:34px}
 .faq .item.open .a{grid-template-rows:1fr;border-bottom:var(--line)}
 .faq .a>div{overflow:hidden}
 .faq .a p{padding:18px 24px 22px;max-width:720px;font-size:14px}
-.credits{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--ink);color:var(--yel)}
-.credits>div{padding:28px 24px}
-.credits>div+div{border-left:1px solid rgba(248,242,168,.3)}
-.credits .big{font-size:clamp(40px,4.6vw,72px);color:#fff}
-.credits a{text-decoration:underline;text-underline-offset:4px}
+.credits{background:var(--ink);color:var(--yel)}
+.cr-cols{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(248,242,168,.25)}
+.cr-cols>div{padding:28px 24px 36px}
+.cr-cols>div+div{border-left:1px solid rgba(248,242,168,.25)}
+.cr-big{font-family:"Geist";font-weight:900;font-size:clamp(26px,2.4vw,38px);line-height:1;letter-spacing:-.02em;margin-top:14px;text-transform:uppercase}
+.cr-dim{opacity:.6;margin-top:12px}
+.cr-l{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.cr-l a{width:max-content;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .3s}
+.cr-l a:hover{background-size:100% 1px}
+.cr-word{display:flex;align-items:center;gap:1.2vw;padding:10px 24px 0;overflow:hidden;border-bottom:1px solid rgba(248,242,168,.25)}
+.cr-word>span:first-child{font-family:"Geist";font-weight:900;font-size:12.8vw;line-height:.9;letter-spacing:-.06em;white-space:nowrap;padding-bottom:2.4vw}
+.cr-gl{width:4.6vw;flex:none;align-self:center}
+.cr-gl svg{width:100%;height:auto;display:block}
+.cr-legal{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.cr-legal>span{padding:16px 24px;opacity:.7}
+.cr-legal>span+span{border-left:1px solid rgba(248,242,168,.25)}
+.cr-legal a:hover{text-decoration:underline}
+.cr-r{text-align:right}
 
 /* ---------- LINEUP ---------- */
 #lineup{overflow-y:auto}
@@ -1013,6 +1029,7 @@ const STEP_SETS={plan:[["ABOUT YOU","var(--pink)"],["YOUR MUSIC","var(--green)"]
 const $ = (s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
 const lines = (txt,d0=0)=>txt.split("\n").map((l,i)=>`<span class="line-mask" style="--d:${d0+i}"><span>${l}</span></span>`).join("");
 const H = `<span class="heart">♥</span>`;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-toast]");if(t){e.preventDefault();toast(t.dataset.toast);return;}const sc=e.target.closest("[data-scroll]");if(sc){e.preventDefault();const el=sc.closest(".screen")?.querySelector("#"+sc.dataset.scroll);if(el)el.scrollIntoView({behavior:"smooth"});}});
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),2200);}
 function countUp(el,to,dur=1200,suf=""){const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
 $(".logo").innerHTML=[..."GOLDEN HOUR"].map(c=>`<span>${c===" "?"&nbsp;":c}</span>`).join("");
@@ -1025,7 +1042,8 @@ home(){if(S.logged)return homeMe();
   return `
 <div class="grid land-hero">
   <div class="home-left">
-    <h1 class="big hero-h">${lines("A festival\nbuilt around\nyour body<span class='ast'>*</span>")}</h1>
+    <div><h1 class="big hero-h hero-gh">${lines("golden\nhour<span class='ast'>*</span>")}</h1>
+    <p class="hero-sub" data-r style="--d:3"><span class="ast">*</span>a festival built<br>around your body</p></div>
     <div class="home-bottom">
       <div class="facts" data-r style="--d:4">
         <div class="fact"><span class="big" data-count="3">0</span><span>DAYS<br>14—16.05</span></div>
@@ -1530,9 +1548,14 @@ SCREENS.about=function(){return `
      ["accessibility","accessible paths between all stages, viewing platforms at main stage and sand circle, and a quiet zone near camp."]].map(([q,a],i)=>`<div class="item"><button class="q">${String(i+1).padStart(2,"0")} / ${q}<span class="pl">+</span></button><div class="a"><div><p>${a}</p></div></div></div>`).join("")}
 </section>
 <section class="credits">
-  <div><span class="lbl xs">A STUDENT PROJECT</span><div class="big">aviv &amp; yuval</div><p class="sm" style="margin-top:10px">bezalel academy / visual communication / course: עוצרים. חושבים. ממשקים — 2026</p></div>
-  <div><span class="lbl xs">START HERE</span><p style="margin-top:12px"><a href="#" data-go="tickets">buy a ticket →</a><br><a href="#" data-go="intro">plan my festival →</a><br><a href="#" data-go="map">see the map →</a></p></div>
-  <div><span class="lbl xs">DATES</span><p style="margin-top:12px">14—16.05<br>NEGEV / GATES 10:00</p></div>
+  <div class="cr-cols">
+    <div><span class="lbl xs">GOLDEN HOUR FESTIVAL</span><p class="cr-big">14—16.05<br>NEGEV DESERT</p><p class="sm cr-dim">gates open 10:00 / last song under the stars</p></div>
+    <div><span class="lbl xs">FESTIVAL</span><p class="cr-l"><a href="#" data-go="lineup">lineup</a><a href="#" data-go="tickets">tickets</a><a href="#" data-go="myplan">my plan</a><a href="#" data-go="phone">get the app</a></p></div>
+    <div><span class="lbl xs">INFO</span><p class="cr-l"><a href="#" data-scroll="energy">your energy</a><a href="#" data-toast="shuttles from tel aviv + be'er sheva">getting there</a><a href="#" data-toast="camping opens 13.05 / 16:00">camping</a><a href="#" data-toast="accessible paths between all stages">accessibility</a></p></div>
+    <div><span class="lbl xs">STAY IN THE LOOP</span><p class="cr-l"><a href="#" data-toast="instagram / demo">instagram ↗</a><a href="#" data-toast="tiktok / demo">tiktok ↗</a><a href="#" data-toast="playlist / demo">spotify playlist ↗</a><a href="#" data-toast="newsletter / demo">newsletter →</a></p></div>
+  </div>
+  <div class="cr-word"><span>golden hour</span><span class="cr-gl" style="color:var(--pink)">${glyph("sun")}</span><span class="cr-gl" style="color:var(--green)">${glyph("hands")}</span><span class="cr-gl" style="color:var(--blue)">${glyph("palm")}</span></div>
+  <div class="cr-legal"><span>© GOLDEN HOUR FESTIVAL</span><span><a href="#" data-toast="terms / demo">terms</a> / <a href="#" data-toast="privacy / demo">privacy</a> / <a href="#" data-toast="cookies / demo">cookies</a></span><span>NO GLASS / NO DRONES / BRING WATER</span><span class="cr-r">MADE UNDER THE DESERT SUN</span></div>
 </section>`;};
 INIT.about=function(sc){document.onkeydown=null;
   const r=$("#er",sc),v=$("#ev",sc),box=$("#enum",sc),say=$("#esay",sc);
