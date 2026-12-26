@@ -324,6 +324,11 @@ button.m2-c:hover{padding-left:34px}
 .tiles{grid-column:2;grid-row:1/3;border-left:var(--line);display:grid;grid-template-rows:repeat(3,1fr)}
 .tile{display:grid;grid-template-columns:1fr 1fr;background:var(--c);color:var(--yel);border-bottom:var(--line);position:relative}
 .tile:last-child{border-bottom:0}
+.tile{cursor:pointer}
+.tile .t-st{display:block;margin-top:14px;font-size:11px;font-weight:500;letter-spacing:.04em}
+.tile.lock{background:var(--paper);color:rgba(33,33,33,.22)}
+.tile.lock .d{border-left-color:rgba(33,33,33,.12)}
+.tile.lock .d b{color:rgba(33,33,33,.32)}
 .tile .n{font-family:"TheBasics","The Basics","Geist Mono";font-weight:400;font-size:clamp(80px,8vw,124px);line-height:1;padding:16px 20px;transition:transform .6s var(--out)}
 .tile .gl{position:absolute;left:24px;bottom:16px;width:54px;transition:transform .8s var(--out)}
 .tile .d{border-left:var(--line);padding:22px 24px;font-size:14px}
@@ -356,6 +361,18 @@ button.m2-c:hover{padding-left:34px}
 .qswap{transition:opacity .35s, transform .45s var(--out)}
 .qswap.out{opacity:0;transform:translateY(-16px)}
 
+
+/* step colour + progress (q / music) */
+.flowbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid rgba(255,248,170,.45);font-size:12px;font-weight:500;letter-spacing:.04em;position:relative;z-index:3}
+.fb-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fb-seg i{height:4px;background:rgba(255,248,170,.3)}
+.fb-seg i.on{background:var(--yel)}
+#q .q-left{background:var(--pink);color:var(--yel)}
+#music .m-left{background:var(--green);color:var(--yel)}
+#q .q-left .sm,#music .m-left .sm{color:var(--yel)}
+#q .q-left .q-deco{color:rgba(255,248,170,.35)}
+#music .m-left .m-deco{color:rgba(255,248,170,.35)}
+#music .m-left .spotify{color:var(--yel);border-color:var(--yel)}
 /* ---------- MUSIC ---------- */
 #music .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 60px}
 .genres{border-left:var(--line);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
@@ -1050,15 +1067,16 @@ intro(){return `
       <svg class="big-arr" viewBox="0 0 90 60" fill="currentColor"><path d="M0 22h52V0l38 30-38 30V38H0z"/></svg></button>
   </div>
   <div class="tiles">
-    <div class="tile" style="--c:var(--pink)"><div class="n">01</div><div class="gl">${glyph("palm")}</div><div class="d"><b>ABOUT YOU</b>3 questions about sleep, heat, people and what recharges you.</div></div>
-    <div class="tile" style="--c:var(--green)"><div class="n">02</div><div class="gl">${glyph("hands")}</div><div class="d"><b>YOUR MUSIC</b>tap the genres and artists you love. we match them to 60 artists.</div></div>
-    <div class="tile" style="--c:var(--blue)"><div class="n">03</div><div class="gl">${glyph("sun")}</div><div class="d"><b>YOUR PLAN</b>we build 3 days around your energy. you just lock what you can't miss.</div></div>
+    <div class="tile t-on" style="--c:var(--pink)" data-go="q" data-cursor="go"><div class="n">01</div><div class="gl">${glyph("palm")}</div><div class="d"><b>ABOUT YOU</b>3 questions about sleep, heat, people and what recharges you.<span class="t-st">START HERE →</span></div></div>
+    <div class="tile lock" style="--c:var(--green)" data-go="q" title="starts after step 01"><div class="n">02</div><div class="gl">${glyph("hands")}</div><div class="d"><b>YOUR MUSIC</b>tap the genres and artists you love. we match them to 60 artists.<span class="t-st">OPENS AFTER 01</span></div></div>
+    <div class="tile lock" style="--c:var(--blue)" data-go="q" title="starts after step 01"><div class="n">03</div><div class="gl">${glyph("sun")}</div><div class="d"><b>YOUR PLAN</b>we build 3 days around your energy. you just lock what you can't miss.<span class="t-st">OPENS AFTER 02</span></div></div>
   </div>
 </div>`;},
 
 q(){return `
 <div class="grid">
   <div class="cell q-left">
+    <div class="flowbar" style="--fc:var(--pink)"><span class="fb-n">STEP 1 / 3</span><span class="fb-seg"><i class="on"></i><i class=""></i><i class=""></i></span><span class="fb-t">ABOUT YOU</span></div>
     <div class="q-deco" id="qdeco"></div>
     <div class="qswap" id="qwrap"></div>
   </div>
@@ -1068,9 +1086,10 @@ q(){return `
 
 music(){return `
 <div class="grid">
-  <div class="cell" style="display:flex;flex-direction:column;padding-bottom:24px">
+  <div class="cell m-left" style="display:flex;flex-direction:column;padding-bottom:24px">
+    <div class="flowbar" style="--fc:var(--green)"><span class="fb-n">STEP 2 / 3</span><span class="fb-seg"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="fb-t">YOUR MUSIC</span></div>
     <div class="m-deco" id="mdeco">${glyph("hands")}</div>
-    <p class="lbl q-kicker" data-r>STEP 02 / YOUR TASTE</p>
+    <div style="height:28px"></div>
     <h1 class="big h1" style="position:relative;z-index:2">${lines("what do\nyou want\nto hear?")}</h1>
     <p class="sm q-sub" data-r style="--d:4">tap a genre to like it.<br>tap again to love it. third tap — gone.</p>
     <button class="spotify" data-r style="--d:6" id="spot">CONNECT SPOTIFY INSTEAD <span class="arr">→</span></button>
