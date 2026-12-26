@@ -1630,7 +1630,6 @@ function renderQ(sc,first){
     $$(".opt",opts).forEach((b,i)=>b.onclick=()=>{$$(".opt",opts).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");S.answers[q.k]=q.opts[i][0];$("#qnext",sc).disabled=false;$("#qhint",sc).textContent=qi<QUESTIONS.length-1?"ENTER ↵":"ON TO MUSIC";});
     $("#qnext",sc).disabled=!S.answers[q.k];$("#qhint",sc).textContent=S.answers[q.k]?"ENTER ↵":"PICK ONE / OR PRESS 1—"+q.opts.length;
     $("#qnext span",sc).textContent=qi<QUESTIONS.length-1?"NEXT QUESTION":"YOUR MUSIC";
-    $("#prog",sc).innerHTML=QUESTIONS.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("")+`<span class="sm" style="margin-left:10px">0${qi+1} / 0${QUESTIONS.length}</span>`;
     bindCursor(sc);
   };
   if(first)paint();else{wrap.classList.add("out");setTimeout(paint,320);}
