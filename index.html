@@ -1382,7 +1382,8 @@ signin(sc){document.onkeydown=null;$("#profBtn").classList.add("here");
 details(sc){document.onkeydown=null;sc.classList.add("tx");
   const chk=()=>{const fn=$("#fn",sc).value.trim();T.name=(fn+" "+$("#ln",sc).value.trim()).trim()||T.name;const ok=fn&&T.terms;$("#dnext",sc).disabled=!ok;$("#dmsg",sc).textContent=ok?"READY ✓":(fn?"AGREE TO THE TERMS":"FILL YOUR NAME + AGREE");};
   $$(".fld input",sc).forEach(i=>i.oninput=()=>{i.parentElement.classList.toggle("ok",i.value.trim().length>1);chk();});
-  if(T.name){const [a,...b]=T.name.split(" ");$("#fn",sc).value=a;$("#ln",sc).value=b.join(" ");}
+  {const [a,...b]=(T.name||"Aviv Cohen").split(" ");$("#fn",sc).value=a;$("#ln",sc).value=b.join(" ")||"Cohen";$("#fn",sc).parentElement.classList.add("ok");$("#ln",sc).parentElement.classList.add("ok");}
+  T.terms=true;{const t=$("#terms",sc);t.classList.add("on");t.querySelector(".bx").textContent="✓";}
   $("#terms",sc).onclick=()=>{T.terms=!T.terms;const t=$("#terms",sc);t.classList.toggle("on",T.terms);t.querySelector(".bx").textContent=T.terms?"✓":"";chk();};chk();
 },
 pay(sc){document.onkeydown=null;sc.classList.add("tx");
