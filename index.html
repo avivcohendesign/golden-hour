@@ -790,7 +790,8 @@ button.m2-c:hover{padding-left:34px}
 
 
 /* ---------- landing (signed out home) ---------- */
-#home:not(.me){overflow-y:auto;scroll-behavior:smooth}
+#home{overflow-y:auto;scroll-behavior:smooth}
+#home.me .grid.m2{position:relative;inset:auto;height:calc(100vh - var(--hd));min-height:600px;border-bottom:var(--line)}
 #home:not(.me) .grid.land-hero{position:relative;inset:auto;height:calc(100vh - var(--hd) - 76px);min-height:560px;border-bottom:var(--line)}
 .land-scroll{grid-column:1;display:flex;align-items:center;gap:14px;height:60px;padding:0 24px;border-top:var(--line);text-transform:uppercase;font-weight:500;text-align:left}
 .land-scroll .arr{margin-left:auto}
@@ -881,7 +882,7 @@ button.m2-c:hover{padding-left:34px}
 .cr-l a{width:max-content;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .3s}
 .cr-l a:hover{background-size:100% 1px}
 .cr-word{display:flex;align-items:center;gap:1.2vw;padding:10px 24px 0;overflow:hidden;border-bottom:1px solid rgba(248,242,168,.25)}
-.cr-word>span:first-child{font-family:"Geist";font-weight:900;font-size:12.8vw;line-height:.9;letter-spacing:-.06em;white-space:nowrap;padding-bottom:2.4vw}
+.cr-word>span:first-child{font-family:"Geist";font-weight:900;font-size:10.6vw;line-height:.9;letter-spacing:-.05em;white-space:nowrap;padding-bottom:2.4vw}
 .cr-gl{width:4.6vw;flex:none;align-self:center}
 .cr-gl svg{width:100%;height:auto;display:block}
 .cr-legal{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
@@ -986,40 +987,40 @@ const S = { answers:{}, genres:{}, day:2, locks:new Set(["1-3","1-6","2-3","2-6"
 const QUESTIONS = [
   {k:"rhythm", kicker:"QUESTION 01 / 03 / YOUR RHYTHM", h:"when do\nyou come\nalive?", sub:"pick one. we'll put your big sets in your peak hours.", deco:"hands",
    opts:[["SUNRISE","05:00 — 08:00"],["MORNING","08:00 — 12:00"],["AFTERNOON","12:00 — 17:00"],["SUNSET","17:00 — 21:00"],["AFTER MIDNIGHT","00:00 — 04:00"]], body:"SLEEP"},
-  {k:"heat", kicker:"QUESTION 02 / 03 / THE HEAT", h:"how do\nyou handle\n34°?", sub:"the negev is hot at noon. we'll plan your shade around it.", deco:"sun",
+  {k:"heat", kicker:"QUESTION 02 / 03 / THE HEAT", h:"how do\nyou handle\n24°?", sub:"the sun hits hard at noon. we'll plan your shade around it.", deco:"sun",
    opts:[["I MELT","shade every hour"],["SHADE BREAKS","a pause after each set"],["I'M FINE","just water"],["BRING IT ON","noon sets please"]], body:"HEAT"},
   {k:"crowd", kicker:"QUESTION 03 / 03 / PEOPLE", h:"how close\nto the\ncrowd?", sub:"some people recharge in the front row. some at the edge.", deco:"palm",
    opts:[["FRONT ROW","I want to feel the bass"],["IN THE MIDDLE","with my friends"],["AT THE EDGE","room to dance"],["FROM FAR AWAY","on a blanket"]], body:"PEOPLE"}
 ];
 const GENRES = [["TECHNO",14],["HOUSE",9],["INDIE",11],["AMBIENT",6],["JAZZ",4],["PSYTRANCE",8],["WORLD",5],["HIP HOP",3]];
 const DAYS = {
- 1:{tab:["DAY 1 / THU","14.05 / 31°"],rows:[
+ 1:{tab:["DAY 1 / THU","14.05 / 21°"],rows:[
   ["11:00","breakfast","CAMP / FIRST MORNING","body","slow start — you just arrived",88],
-  ["13:00","Dune Ritual","SAND CIRCLE","set","matched to your ambient",80],
+  ["13:00","Dock Ritual","CANAL CIRCLE","set","matched to your ambient",80],
   ["15:00","rest","SHADE DOME","body","hottest hour of the day",70],
   ["18:00","Moon Choir","DOME STAGE","set","sunset set — the light is soft",72],
   ["20:00","dinner + water","FOOD COURT","body","refuel before the night",64],
-  ["23:00","Salt & Sun","SAND CIRCLE","set","techno — your peak hour",68],
+  ["23:00","Salt & Sun","CANAL CIRCLE","set","techno — your peak hour",68],
   ["01:30","Four Elements","MAIN STAGE","set","big set after midnight",60]]},
- 2:{tab:["DAY 2 / FRI","15.05 / 34°"],rows:[
+ 2:{tab:["DAY 2 / FRI","15.05 / 24°"],rows:[
   ["10:30","breakfast","CAMP / SLOW START","body","you slept late — no rush",92],
-  ["12:30","Moon Choir","DOME STAGE","set","in the shade at 34°",84],
+  ["12:30","Moon Choir","DOME STAGE","set","in the shade at 24°",84],
   ["14:00","rest","SHADE DOME","body","hottest hour of the day",70],
   ["17:30","Four Elements","MAIN STAGE","set","you loved it",72],
   ["19:30","dinner + water","FOOD COURT","body","refuel before the night",62],
-  ["21:00","Salt & Sun","SAND CIRCLE","set","matched to your techno",66],
+  ["21:00","Salt & Sun","CANAL CIRCLE","set","matched to your techno",66],
   ["00:30","Night Bloom","MAIN STAGE","set","big set — you're a night owl",58]]},
- 3:{tab:["DAY 3 / SAT","16.05 / 33°"],rows:[
+ 3:{tab:["DAY 3 / SAT","16.05 / 23°"],rows:[
   ["08:00","rest in shade","CAMP / SLOW START","body","the last morning is gentle",95],
-  ["11:00","Dune Ritual","SAND CIRCLE / 31°","set","before the heat",84],
+  ["11:00","Dock Ritual","CANAL CIRCLE / 21°","set","before the heat",84],
   ["14:00","Four Elements","MAIN STAGE","set","you loved it",66],
-  ["17:00","reset","SHADE SHOWERS","body","cool down — 28°",55],
-  ["17:30","Salt Orchestra","DESERT STAGE","set","golden hour set",58],
+  ["17:00","reset","SHADE SHOWERS","body","cool down — 19°",55],
+  ["17:30","Salt Orchestra","HARBOUR STAGE","set","golden hour set",58],
   ["19:00","rest","COLD SHOWER","body","save energy for the end",52],
-  ["21:00","Night Bloom","DUNE STAGE","set","the closing set",46]]}
+  ["21:00","Night Bloom","DOCK STAGE","set","the closing set",46]]}
 };
-const ALTS = ["Mirage Unit","Low Tide","Hollow Palm","Sun Eater","Quiet Dunes","Glass Camel","Velvet Static"];
-const STAGES = ["DOME STAGE","SAND CIRCLE","MAIN STAGE","DESERT STAGE","DUNE STAGE"];
+const ALTS = ["Mist Unit","Low Tide","Hollow Palm","Sun Eater","Quiet Docks","Glass Tulip","Velvet Static"];
+const STAGES = ["DOME STAGE","CANAL CIRCLE","MAIN STAGE","HARBOUR STAGE","DOCK STAGE"];
 const ORDER = ["home","intro","q","music","build","plan","phone"];
 const STEP_OF = {intro:0,q:0,music:1,build:2,plan:3,phone:3,tickets:0,details:1,pay:2,done:3};
 const TIX=new Set(["tickets","details","pay","done"]);
@@ -1042,15 +1043,15 @@ home(){if(S.logged)return homeMe();
   return `
 <div class="grid land-hero">
   <div class="home-left">
-    <div><h1 class="big hero-h hero-gh">${lines("golden\nhour<span class='ast'>*</span>")}</h1>
+    <div><h1 class="big hero-h hero-gh">${lines("GOLDEN\nHOUR<span class='ast'>*</span>")}</h1>
     <p class="hero-sub" data-r style="--d:3"><span class="ast">*</span>a festival built<br>around your body</p></div>
     <div class="home-bottom">
       <div class="facts" data-r style="--d:4">
         <div class="fact"><span class="big" data-count="3">0</span><span>DAYS<br>14—16.05</span></div>
-        <div class="fact"><span class="big" data-count="5">0</span><span>STAGES<br>NEGEV</span></div>
+        <div class="fact"><span class="big" data-count="5">0</span><span>STAGES<br>AMSTERDAM</span></div>
         <div class="fact"><span class="big" data-count="60">0</span><span>ARTISTS<br>SUNRISE TO NIGHT</span></div>
       </div>
-      <p class="hero-p sm" data-r style="--d:5">three days in the negev desert — from sunrise sets on the dunes to the last song under the stars. bring water, bring friends.</p>
+      <p class="hero-p sm" data-r style="--d:5">three days in amsterdam — from sunrise sets on the water to the last song under the stars. bring water, bring friends.</p>
     </div>
   </div>
   <div class="home-right">
@@ -1062,17 +1063,10 @@ home(){if(S.logged)return homeMe();
   <button class="land-scroll" id="landScroll"><i></i><span>SCROLL / WHAT'S INSIDE</span><span class="arr">↓</span></button>
   <div class="ctas" style="display:none">${S.logged
     ?`<button class="plan-bar" data-go="${S.answers.rhythm?"plan":"intro"}" data-cursor="plan"><span>MY PLAN</span><span class="arr">→</span></button><button class="plan-bar alt" data-go="done" data-cursor="ticket"><span>MY TICKET</span><span class="arr">→</span></button>`
-    :`<button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET / ₪890</span><span class="arr">→</span></button>`}</div>
+    :`<button class="plan-bar" data-go="tickets" data-cursor="buy"><span>BUY A TICKET / €249</span><span class="arr">→</span></button>`}</div>
 </div>
-<section class="land-lu" id="landLu">
-  <div class="sec-h"><span class="lbl">THE LINEUP</span><div class="big">sixty artists, three days.</div></div>
-  <div class="lu-teaser">
-    ${[1,2,3].map(d=>`<div class="lt-day"><span class="lbl">${DAYS[d].tab[0]} / ${DAYS[d].tab[1]}</span><ul>${heads(d).map(x=>`<li class="t${x[6]}"><b>${x[4]}</b><span class="xs">${x[2]} / ${x[1]}</span></li>`).join("")}</ul></div>`).join("")}
-    <button class="lt-all" data-go="lineup"><span class="lbl">+ 40 MORE ARTISTS</span><span class="big">full<br>lineup →</span></button>
-  </div>
-</section>
-${abBody}
-<div class="buybar"><button class="buybar-btn" data-go="tickets"><span class="bb-main">BUY A TICKET</span><span class="bb-sub">3-DAY PASS ₪890 / DAY PASS ₪390 / 14—16.05 NEGEV</span><span class="arr">→</span></button></div>`;},
+${landRest()}
+<div class="buybar"><button class="buybar-btn" data-go="tickets"><span class="bb-main">BUY A TICKET</span><span class="bb-sub">3-DAY PASS €249 / DAY PASS €109 / 14—16.05 AMSTERDAM</span><span class="arr">→</span></button></div>`;},
 
 intro(){return `
 <div class="grid">
@@ -1208,7 +1202,8 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g
 /* ================= screen logic ================= */
 const INIT = {
 home(sc){
-  if(!S.logged){INIT.about(sc);const ls=$("#landScroll",sc);if(ls)ls.onclick=()=>$("#landLu",sc).scrollIntoView({behavior:"smooth"});}
+  INIT.about(sc);
+  if(!S.logged){const ls=$("#landScroll",sc);if(ls)ls.onclick=()=>$("#landLu",sc).scrollIntoView({behavior:"smooth"});}
   sc.classList.toggle("me",!!S.logged);
   if(S.logged){const pad=n=>String(n).padStart(2,"0");const prev={};const start=new Date(2026,11,1);
     const tick=()=>{if(!document.body.contains(sc)){clearInterval(sc._cd);return;}const now=new Date();let t=new Date(now.getFullYear(),4,14,10);if(t<now)t=new Date(now.getFullYear()+1,4,14,10);
@@ -1243,7 +1238,7 @@ music(sc){
 build(sc){ document.onkeydown=null;
   const rh=S.answers.rhythm||"AFTER MIDNIGHT";const heat=S.answers.heat||"SHADE BREAKS";const loved=Object.entries(S.genres).filter(([,v])=>v>0).length||3;
   const night={"SUNRISE":"big sets at sunrise — you're an early bird","MORNING":"big sets before noon — you wake up early","AFTERNOON":"big sets in the afternoon","SUNSET":"big sets at sunset — the golden hour","AFTER MIDNIGHT":"big sets after midnight — you're a night owl"}[rh];
-  const steps=[["matched "+ (loved+2) +" artists to your taste"],[night],[heat==="BRING IT ON"?"noon sets kept — you said bring it on":"shade at noon on day 2 — 34° forecast"],["walking distances between stages"],["leaving room for food and water"],["locking the sets you can't miss"]];
+  const steps=[["matched "+ (loved+2) +" artists to your taste"],[night],[heat==="BRING IT ON"?"noon sets kept — you said bring it on":"shade at noon on day 2 — 24° forecast"],["walking distances between stages"],["leaving room for food and water"],["locking the sets you can't miss"]];
   const log=$("#log",sc);log.innerHTML=steps.map((s,i)=>`<div class="lrow next"><div><span class="tm">—</span><span class="st">NEXT</span></div><div>${s[0]}</div></div>`).join("");
   const rows=$$(".lrow",log);let i=0,t=0;
   const tick=()=>{if(!document.body.contains(log))return;
@@ -1279,10 +1274,10 @@ phone(sc){ document.onkeydown=null;
 };
 /* ================= TICKETS ================= */
 const T = {pass:"full", qty:1, day:2, add:new Set(["camp"]), terms:false, paid:false};
-const ADDONS=[["camp","CAMPING SPOT",250,"palm","helps us plan your mornings"],["park","PARKING",60,"hands","one car, all 3 days"],["shuttle","SHUTTLE",40,"sun","every 20′ from be'er sheva"]];
-function orderLines(){const L=[];const p=T.pass==="full"?["3-DAY PASS",890]:[`DAY ${T.day} PASS`,390];L.push([p[0],p[1]]);ADDONS.forEach(a=>{if(T.add.has(a[0]))L.push([a[1],a[2]]);});L.push(["SERVICE FEE",0]);return L;}
+const ADDONS=[["camp","CAMPING SPOT",79,"palm","helps us plan your mornings"],["park","BIKE PARKING",8,"hands","one car, all 3 days"],["shuttle","FERRY PASS",12,"sun","every 15′ from centraal station"]];
+function orderLines(){const L=[];const p=T.pass==="full"?["3-DAY PASS",249]:[`DAY ${T.day} PASS`,109];L.push([p[0],p[1]]);ADDONS.forEach(a=>{if(T.add.has(a[0]))L.push([a[1],a[2]]);});L.push(["SERVICE FEE",0]);return L;}
 const total=()=>orderLines().reduce((s,l)=>s+l[1],0);
-const ILS=n=>`<span class="cur-sym">₪</span> ${n.toLocaleString("en-US")}`;
+const ILS=n=>`<span class="cur-sym">€</span>${n.toLocaleString("en-US")}`;
 function orderHTML(){const L=orderLines();return `<div class="oh"><span class="lbl xs">YOUR ORDER</span><div class="big">${T.pass==="full"?"3-day pass":"day "+T.day+" pass"}${T.add.has("camp")?" + camping":""}</div><span class="xs">GOLDEN HOUR / 14—16.05</span></div>
   <div class="ol">${L.map((l,i)=>`<div style="animation-delay:${i*50}ms"><span>${l[0]}</span><span>${ILS(l[1])}</span></div>`).join("")}</div>
   <div class="tot" id="tot"><span class="lbl xs">TOTAL</span><span class="big">${ILS(total())}</span><small>tickets sent by email + sms</small></div>`;}
@@ -1292,7 +1287,7 @@ function qrCells(n,seed){let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280
 Object.assign(SCREENS,{
 tickets(){return `<div class="grid">
   <div class="tx-main">
-    <p class="lbl q-kicker" data-r>14—16.05 / NEGEV / 3 DAYS / 5 STAGES</p>
+    <p class="lbl q-kicker" data-r>14—16.05 / AMSTERDAM / 3 DAYS / 5 STAGES</p>
     <h1 class="big h1">${lines("choose your\nticket.")}</h1>
     <div class="passes">
       <div class="pass ${T.pass==="full"?"sel":""}" data-pass="full" data-cursor="pick"><div><span class="pn">3-day pass</span><span class="sm" style="margin-top:6px">all three days / sunrise to late night</span></div>
@@ -1340,7 +1335,7 @@ details(){return `<div class="grid">
     <p class="tx-note">one account, one ticket — you'll use it to plan your festival. <a href="#" data-go="signin" style="text-decoration:underline">already have an account? sign in</a></p>
   </div>
   <div class="order">${orderHTML()}</div>
-  <div class="bar"><button class="back" data-go="tickets"><span><span class="arr">←</span> TICKETS</span></button><span class="sm" id="dmsg">FILL YOUR NAME + AGREE</span><span class="sm">DEMO / NOTHING IS SAVED</span><button class="cta" id="dnext" data-go="pay" ${T.terms?"":"disabled"}><span>CONTINUE TO PAYMENT</span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" data-go="tickets"><span><span class="arr">←</span> TICKETS</span></button><span class="sm" id="dmsg"></span><span></span><button class="cta" id="dnext" data-go="pay" ${T.terms?"":"disabled"}><span>CONTINUE TO PAYMENT</span><span class="arr">→</span></button></div>
 </div>`;},
 pay(){return `<div class="grid">
   <div class="tx-main">
@@ -1357,7 +1352,7 @@ pay(){return `<div class="grid">
     <div class="demo">● DEMO PROTOTYPE — THE CARD IS FAKE AND LOCKED. NO REAL CARD DETAILS CAN BE ENTERED.</div>
   </div>
   <div class="order">${orderHTML()}</div>
-  <div class="bar"><button class="back" data-go="details"><span><span class="arr">←</span> YOUR DETAILS</span></button><span class="sm">WE NEVER STORE YOUR CARD</span><span class="sm">SSL / 3D SECURE</span><button class="cta" id="payBtn"><span class="prog-fill"></span><span id="payLbl">PAY <span id="payAmt">${ILS(total())}</span></span><span class="arr">→</span></button></div>
+  <div class="bar"><button class="back" data-go="details"><span><span class="arr">←</span> YOUR DETAILS</span></button><span></span><span></span><button class="cta" id="payBtn"><span class="prog-fill"></span><span id="payLbl">PAY <span id="payAmt">${ILS(total())}</span></span><span class="arr">→</span></button></div>
 </div>`;},
 done(){const name=T.name||"Aviv C.";return `<div class="grid">
   <div class="confetti" id="confetti"></div>
@@ -1398,7 +1393,7 @@ signin(sc){document.onkeydown=null;$("#profBtn").classList.add("here");
   setTimeout(()=>{const e=$("#si-em",sc);if(e)e.focus();},500);
 },
 details(sc){document.onkeydown=null;sc.classList.add("tx");
-  const chk=()=>{const fn=$("#fn",sc).value.trim();T.name=(fn+" "+$("#ln",sc).value.trim()).trim()||T.name;const ok=fn&&T.terms;$("#dnext",sc).disabled=!ok;$("#dmsg",sc).textContent=ok?"READY ✓":(fn?"AGREE TO THE TERMS":"FILL YOUR NAME + AGREE");};
+  const chk=()=>{const fn=$("#fn",sc).value.trim();T.name=(fn+" "+$("#ln",sc).value.trim()).trim()||T.name;const ok=fn&&T.terms;$("#dnext",sc).disabled=!ok;};
   $$(".fld input",sc).forEach(i=>i.oninput=()=>{i.parentElement.classList.toggle("ok",i.value.trim().length>1);chk();});
   {const [a,...b]=(T.name||"Aviv Cohen").split(" ");$("#fn",sc).value=a;$("#ln",sc).value=b.join(" ")||"Cohen";$("#fn",sc).parentElement.classList.add("ok");$("#ln",sc).parentElement.classList.add("ok");}
   T.terms=true;{const t=$("#terms",sc);t.classList.add("on");t.querySelector(".bx").textContent="✓";}
@@ -1424,9 +1419,9 @@ done(sc){document.onkeydown=null;login();
 const PLACES={
  "MAIN STAGE":{x:700,y:190,r:62,c:"var(--green)",t:"stage"},
  "DOME STAGE":{x:330,y:165,r:46,c:"var(--green)",t:"stage"},
- "SAND CIRCLE":{x:530,y:430,r:50,c:"var(--green)",t:"stage"},
- "DESERT STAGE":{x:850,y:440,r:42,c:"var(--green)",t:"stage"},
- "DUNE STAGE":{x:200,y:450,r:44,c:"var(--green)",t:"stage"},
+ "CANAL CIRCLE":{x:530,y:430,r:50,c:"var(--green)",t:"stage"},
+ "HARBOUR STAGE":{x:850,y:440,r:42,c:"var(--green)",t:"stage"},
+ "DOCK STAGE":{x:200,y:450,r:44,c:"var(--green)",t:"stage"},
  "CAMP":{x:110,y:150,t:"camp"},
  "FOOD COURT":{x:505,y:265,t:"food"},
  "SHADE DOME":{x:400,y:320,t:"shade"},
@@ -1436,12 +1431,12 @@ const PLACES={
 const TREES=[[260,280],[460,140],[600,520],[760,320],[330,540],[880,250],[150,330]];
 const WATER=[[440,220],[620,250],[300,380],[760,520],[560,330]];
 function placeOf(sub){sub=sub.toUpperCase();if(sub.includes("CAMP"))return "CAMP";if(sub.includes("FOOD"))return "FOOD COURT";if(sub.includes("SHADE DOME"))return "SHADE DOME";if(sub.includes("SHOWER"))return "SHADE SHOWERS";for(const k of Object.keys(PLACES))if(sub.includes(k))return k;return "FOOD COURT";}
-const tempAt=h=>Math.round(22+12*Math.max(0,Math.sin((h-7)/14*Math.PI)));
+const tempAt=h=>Math.round(13+11*Math.max(0,Math.sin((h-7)/14*Math.PI)));
 SCREENS.map=function(){return `<div class="grid">
   <div class="mside">
     <p class="lbl q-kicker" data-r>THE SITE / 1.2 KM²</p>
     <h1 class="big h1">${lines("know the\nsite.")}</h1>
-    <div class="clock"><span class="lbl xs">DRAG THE SUN</span><div class="big"><span id="mh">14:00</span><small id="mt">34°</small></div>
+    <div class="clock"><span class="lbl xs">DRAG THE SUN</span><div class="big"><span id="mh">14:00</span><small id="mt">24°</small></div>
       <input type="range" id="hour" min="6" max="20" step=".25" value="14"><div class="ticks"><span>06</span><span>10</span><span>13</span><span>17</span><span>20</span></div></div>
     <div class="mstats"><div>SHADE ON SITE<b id="mshade">22%</b></div><div>YOUR WALK<b id="mwalk">0′</b></div></div>
     <div class="layers">${[["route","MY ROUTE","var(--blue)"],["stages","STAGES","var(--green)"],["shade","SHADE","var(--pink)"],["water","WATER","#8fd3ff"],["food","FOOD","var(--yel)"],["camp","CAMP + GATE","var(--ink)"]].map(l=>`<button class="layer" data-l="${l[0]}" style="--c:${l[2]}" data-cursor="toggle"><i></i>${l[1]}<b>ON</b></button>`).join("")}</div>
@@ -1509,7 +1504,7 @@ SCREENS.about=function(){return `
 <section class="ab-hero">
   <div class="left">
     <div><p class="lbl q-kicker" data-r>ABOUT GOLDEN HOUR</p><h1 class="big h1">${lines("a festival\nthat listens\nto your body.")}</h1></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;align-items:end"><p class="sm" style="padding:0 24px;max-width:480px" data-r style="--d:4">three days in the negev. five stages, sixty artists, 34° at noon. most festival apps give you a lineup. we give you a plan — built around how you sleep, how you handle heat, how close you like the crowd, and what you love to hear. and when the day changes, the plan changes with it.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;align-items:end"><p class="sm" style="padding:0 24px;max-width:480px" data-r style="--d:4">three days in amsterdam. five stages, sixty artists, 24° at noon. most festival apps give you a lineup. we give you a plan — built around how you sleep, how you handle heat, how close you like the crowd, and what you love to hear. and when the day changes, the plan changes with it.</p>
     <button class="scroll" onclick="document.getElementById('energy').scrollIntoView()"><i></i>SCROLL / HOW IT WORKS</button></div>
   </div>
   <div class="right">${glyph("sun")}<span class="lbl" style="position:relative">THE IDEA</span><p style="position:relative;margin-top:10px" class="sm">your energy is a number from 0 to 100. it goes down with heat, crowds and late nights, and up with shade, water and sleep. we plan around it.</p></div>
@@ -1545,17 +1540,17 @@ SCREENS.about=function(){return `
      ["how do you know my energy?","from what you told us (sleep, heat, crowd), the weather forecast, the time and how long you've been on your feet. you can always correct it in the morning check-in."],
      ["tickets & refunds","full refund until 01.05. after that you can transfer your ticket to a friend from your account."],
      ["water & heat","free water points all over the site, shade dome open all day, shade showers from 11:00 to 18:00."],
-     ["accessibility","accessible paths between all stages, viewing platforms at main stage and sand circle, and a quiet zone near camp."]].map(([q,a],i)=>`<div class="item"><button class="q">${String(i+1).padStart(2,"0")} / ${q}<span class="pl">+</span></button><div class="a"><div><p>${a}</p></div></div></div>`).join("")}
+     ["accessibility","accessible paths between all stages, viewing platforms at main stage and canal circle, and a quiet zone near camp."]].map(([q,a],i)=>`<div class="item"><button class="q">${String(i+1).padStart(2,"0")} / ${q}<span class="pl">+</span></button><div class="a"><div><p>${a}</p></div></div></div>`).join("")}
 </section>
 <section class="credits">
   <div class="cr-cols">
-    <div><span class="lbl xs">GOLDEN HOUR FESTIVAL</span><p class="cr-big">14—16.05<br>NEGEV DESERT</p><p class="sm cr-dim">gates open 10:00 / last song under the stars</p></div>
+    <div><span class="lbl xs">GOLDEN HOUR FESTIVAL</span><p class="cr-big">14—16.05<br>AMSTERDAM</p><p class="sm cr-dim">gates open 10:00 / last song by the water</p></div>
     <div><span class="lbl xs">FESTIVAL</span><p class="cr-l"><a href="#" data-go="lineup">lineup</a><a href="#" data-go="tickets">tickets</a><a href="#" data-go="myplan">my plan</a><a href="#" data-go="phone">get the app</a></p></div>
-    <div><span class="lbl xs">INFO</span><p class="cr-l"><a href="#" data-scroll="energy">your energy</a><a href="#" data-toast="shuttles from tel aviv + be'er sheva">getting there</a><a href="#" data-toast="camping opens 13.05 / 16:00">camping</a><a href="#" data-toast="accessible paths between all stages">accessibility</a></p></div>
+    <div><span class="lbl xs">INFO</span><p class="cr-l"><a href="#" data-scroll="energy">your energy</a><a href="#" data-toast="free ferries from centraal station">getting there</a><a href="#" data-toast="camping opens 13.05 / 16:00">camping</a><a href="#" data-toast="accessible paths between all stages">accessibility</a></p></div>
     <div><span class="lbl xs">STAY IN THE LOOP</span><p class="cr-l"><a href="#" data-toast="instagram / demo">instagram ↗</a><a href="#" data-toast="tiktok / demo">tiktok ↗</a><a href="#" data-toast="playlist / demo">spotify playlist ↗</a><a href="#" data-toast="newsletter / demo">newsletter →</a></p></div>
   </div>
-  <div class="cr-word"><span>golden hour</span><span class="cr-gl" style="color:var(--pink)">${glyph("sun")}</span><span class="cr-gl" style="color:var(--green)">${glyph("hands")}</span><span class="cr-gl" style="color:var(--blue)">${glyph("palm")}</span></div>
-  <div class="cr-legal"><span>© GOLDEN HOUR FESTIVAL</span><span><a href="#" data-toast="terms / demo">terms</a> / <a href="#" data-toast="privacy / demo">privacy</a> / <a href="#" data-toast="cookies / demo">cookies</a></span><span>NO GLASS / NO DRONES / BRING WATER</span><span class="cr-r">MADE UNDER THE DESERT SUN</span></div>
+  <div class="cr-word"><span>GOLDEN HOUR</span><span class="cr-gl" style="color:var(--pink)">${glyph("sun")}</span><span class="cr-gl" style="color:var(--green)">${glyph("hands")}</span><span class="cr-gl" style="color:var(--blue)">${glyph("palm")}</span></div>
+  <div class="cr-legal"><span>© GOLDEN HOUR FESTIVAL</span><span><a href="#" data-toast="terms / demo">terms</a> / <a href="#" data-toast="privacy / demo">privacy</a> / <a href="#" data-toast="cookies / demo">cookies</a></span><span>NO GLASS / NO DRONES / BRING WATER</span><span class="cr-r">MADE BY THE IJ</span></div>
 </section>`;};
 INIT.about=function(sc){document.onkeydown=null;
   const r=$("#er",sc),v=$("#ev",sc),box=$("#enum",sc),say=$("#esay",sc);
@@ -1570,14 +1565,14 @@ INIT.about=function(sc){document.onkeydown=null;
 
 /* ================= LINEUP ================= */
 const SETS=[
- [1,"SAND CIRCLE","13:00",1,"Dune Ritual","AMBIENT",3],[1,"DOME STAGE","18:00",1.5,"Moon Choir","INDIE",2],[1,"SAND CIRCLE","23:00",1.5,"Salt & Sun","TECHNO",2],[1,"MAIN STAGE","01:30",2,"Four Elements","TECHNO",1],
- [1,"DESERT STAGE","20:00",1.5,"Mirage Unit","PSYTRANCE",2],[1,"DUNE STAGE","16:00",1,"Low Tide","JAZZ",3],[1,"MAIN STAGE","19:00",1.5,"Glass Camel","WORLD",2],[1,"DOME STAGE","14:30",1,"Hollow Palm","INDIE",3],
- [2,"DOME STAGE","12:30",1.25,"Moon Choir","INDIE",2],[2,"MAIN STAGE","17:30",1.5,"Four Elements","TECHNO",1],[2,"SAND CIRCLE","21:00",1.5,"Salt & Sun","TECHNO",2],[2,"MAIN STAGE","00:30",2,"Night Bloom","HOUSE",1],
- [2,"DESERT STAGE","22:00",1,"Sun Eater","HIP HOP",2],[2,"DUNE STAGE","15:00",1.5,"Quiet Dunes","AMBIENT",3],[2,"DESERT STAGE","02:00",2,"Velvet Static","HOUSE",3],[2,"DOME STAGE","19:00",1.5,"Oud Machine","WORLD",3],
- [3,"SAND CIRCLE","11:00",1,"Dune Ritual","AMBIENT",3],[3,"MAIN STAGE","14:00",1.5,"Four Elements","TECHNO",1],[3,"DESERT STAGE","17:30",1.5,"Salt Orchestra","JAZZ",1],[3,"DUNE STAGE","21:00",1.5,"Night Bloom","HOUSE",1],
- [3,"DESERT STAGE","23:30",1.5,"Fata Morgana","PSYTRANCE",2],[3,"MAIN STAGE","01:00",2,"Neon Bedouin","TECHNO",2],[3,"DOME STAGE","16:00",1,"Soft Riot","INDIE",3],[3,"SAND CIRCLE","19:30",1,"Camel Club","HIP HOP",3]];
+ [1,"CANAL CIRCLE","13:00",1,"Dock Ritual","AMBIENT",3],[1,"DOME STAGE","18:00",1.5,"Moon Choir","INDIE",2],[1,"CANAL CIRCLE","23:00",1.5,"Salt & Sun","TECHNO",2],[1,"MAIN STAGE","01:30",2,"Four Elements","TECHNO",1],
+ [1,"HARBOUR STAGE","20:00",1.5,"Mist Unit","PSYTRANCE",2],[1,"DOCK STAGE","16:00",1,"Low Tide","JAZZ",3],[1,"MAIN STAGE","19:00",1.5,"Glass Tulip","WORLD",2],[1,"DOME STAGE","14:30",1,"Hollow Palm","INDIE",3],
+ [2,"DOME STAGE","12:30",1.25,"Moon Choir","INDIE",2],[2,"MAIN STAGE","17:30",1.5,"Four Elements","TECHNO",1],[2,"CANAL CIRCLE","21:00",1.5,"Salt & Sun","TECHNO",2],[2,"MAIN STAGE","00:30",2,"Night Bloom","HOUSE",1],
+ [2,"HARBOUR STAGE","22:00",1,"Sun Eater","HIP HOP",2],[2,"DOCK STAGE","15:00",1.5,"Quiet Docks","AMBIENT",3],[2,"HARBOUR STAGE","02:00",2,"Velvet Static","HOUSE",3],[2,"DOME STAGE","19:00",1.5,"Oud Machine","WORLD",3],
+ [3,"CANAL CIRCLE","11:00",1,"Dock Ritual","AMBIENT",3],[3,"MAIN STAGE","14:00",1.5,"Four Elements","TECHNO",1],[3,"HARBOUR STAGE","17:30",1.5,"Salt Orchestra","JAZZ",1],[3,"DOCK STAGE","21:00",1.5,"Night Bloom","HOUSE",1],
+ [3,"HARBOUR STAGE","23:30",1.5,"North Sea Ghost","PSYTRANCE",2],[3,"MAIN STAGE","01:00",2,"Neon Canal","TECHNO",2],[3,"DOME STAGE","16:00",1,"Soft Riot","INDIE",3],[3,"CANAL CIRCLE","19:30",1,"Bike Club","HIP HOP",3]];
 const LU={day:0,view:"poster",genre:null,fav:new Set()};
-const STAGE_COLS=["MAIN STAGE","DOME STAGE","SAND CIRCLE","DESERT STAGE","DUNE STAGE"];
+const STAGE_COLS=["MAIN STAGE","DOME STAGE","CANAL CIRCLE","HARBOUR STAGE","DOCK STAGE"];
 function matchOf(g){const v=S.genres[g];const any=Object.values(S.genres).some(x=>x>0);if(!any)return {TECHNO:96,AMBIENT:84,HOUSE:78}[g]||(38+g.length*3);return v===2?96:v===1?82:(36+g.length*3);}
 const toH=t=>{let [h,m]=t.split(":").map(Number);if(h<10)h+=24;return h+m/60;};
 SCREENS.lineup=function(){const gs=[...new Set(SETS.map(s=>s[5]))];return `
@@ -1590,7 +1585,7 @@ SCREENS.lineup=function(){const gs=[...new Set(SETS.map(s=>s[5]))];return `
   </div>
 </div>
 <div id="lubody"></div>
-<div class="lu-foot"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="cta" data-go="${S.logged?"intro":"tickets"}"><span>${S.logged?"PLAN AROUND THESE":"BUY A TICKET / ₪890"}</span><span class="arr">→</span></button></div>
+<div class="lu-foot"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="cta" data-go="${S.logged?"intro":"tickets"}"><span>${S.logged?"PLAN AROUND THESE":"BUY A TICKET / €249"}</span><span class="arr">→</span></button></div>
 <div class="lucard" id="lucard"></div>`;};
 function luRender(sc){
   const body=$("#lubody",sc);const sets=SETS.filter(s=>!LU.day||s[0]===LU.day);
@@ -1625,6 +1620,17 @@ INIT.lineup=function(sc){document.onkeydown=null;
 
 
 function daysToGo(){const now=new Date();let f=new Date(now.getFullYear(),4,14);if(f<now)f=new Date(now.getFullYear()+1,4,14);return Math.ceil((f-now)/864e5);}
+function landRest(){
+  const ab=SCREENS.about();const abBody=ab.slice(ab.indexOf('<section id="energy">'));
+  const heads=d=>{const seen=new Set();return SETS.filter(x=>x[0]===d&&x[6]<=2&&!seen.has(x[4])&&seen.add(x[4])).sort((a,b)=>a[6]-b[6]);};
+  return `<section class="land-lu" id="landLu">
+  <div class="sec-h"><span class="lbl">THE LINEUP</span><div class="big">sixty artists, three days.</div></div>
+  <div class="lu-teaser">
+    ${[1,2,3].map(d=>`<div class="lt-day"><span class="lbl">${DAYS[d].tab[0]} / ${DAYS[d].tab[1]}</span><ul>${heads(d).map(x=>`<li class="t${x[6]}"><b>${x[4]}</b><span class="xs">${x[2]} / ${x[1]}</span></li>`).join("")}</ul></div>`).join("")}
+    <button class="lt-all" data-go="lineup"><span class="lbl">+ 40 MORE ARTISTS</span><span class="big">full<br>lineup →</span></button>
+  </div>
+</section>
+${abBody}`;}
 function homeMe(){
   const name=(T.name||"Aviv C.").split(" ")[0];const Nm=name.charAt(0).toUpperCase()+name.slice(1).toLowerCase();
   const rows=DAYS[1].rows.map((_,i)=>rowData(1,i));
@@ -1638,7 +1644,8 @@ function homeMe(){
     <button class="m2-wal" onclick="toast('added to wallet / demo')">+ ADD TO WALLET</button>
   </div>
 ${[["d","DAYS"],["h","HOURS"],["m","MIN"],["s","SEC"]].map(([k,l],i)=>`<div class="m2-t${k==="s"?" sec":""}" data-r style="--d:${3+i}"><span class="cd2-n" id="cd-${k}">00</span><span class="lbl">${l}</span></div>`).join("")}
-</div>`;}
+</div>
+${landRest()}`;}
 
 function countTo(el,to){const from=parseInt(el.textContent)||0;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(to-from)*p)+"%";if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
 
@@ -1695,7 +1702,7 @@ function renderPlan(sc,flipKey){
 function renderApp(sc){
   const d=3;const app=$("#app",sc);
   const rows=DAYS[d].rows.map((_,i)=>rowData(d,i));
-  app.innerHTML=`<div class="app-h"><div class="row"><span>DAY 3 / SAT / 08:40</span><span>28°</span></div><div class="big">TODAY</div>
+  app.innerHTML=`<div class="app-h"><div class="row"><span>DAY 3 / SAT / 08:40</span><span>19°</span></div><div class="big">TODAY</div>
     <div style="display:flex;align-items:center;gap:10px"><div class="ebars">${[1,1,1,1,1].map(()=>"<i></i>").join("")}</div><span style="font-weight:500">ENERGY 95%</span></div></div>
     ${rows.map(({r,type},i)=>`${i===1?'<div class="now"><span>NOW / 95%</span></div>':""}<div class="ab ${type}" data-i="${i}">
       <div class="k">${r[0]}</div><div class="k"><span class="eb" style="width:${r[5]*.36}px"></span><span style="margin-top:4px">${r[5]}%</span></div>
@@ -1732,7 +1739,7 @@ addEventListener("mouseover",e=>{const el=e.target.closest("[data-cursor]");if(e
 /* profile (demo login) */
 function setProfile(){const L=S.logged;document.body.classList.toggle("in",L);const lb=(L?(T.name||"Aviv C."):"SIGN IN").toUpperCase();$("#profLbl").textContent=lb;const av=$("#profAv");av.classList.toggle("out",!L);av.textContent=L?(T.name||"Aviv C.").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase():"";
   const m=$("#pmenu");m.innerHTML=L?`<div class="ph"><span class="lbl xs">SIGNED IN</span><div class="big">${T.name||"Aviv C."}</div><span class="xs">${T.pass==="day"?"DAY "+T.day+" PASS":"3-DAY PASS"} / 14—16.05</span></div><button class="main" data-pm="plan">MY PLAN <span>→</span></button><button data-pm="done">MY TICKET <span>→</span></button><button data-pm="phone">GET THE APP <span>→</span></button><button data-pm="out">LOG OUT</button>`
-   :`<button class="main" data-pm="tickets">BUY A TICKET / ₪890 <span>→</span></button><button data-pm="in">LOG IN <span>→</span></button>`;}
+   :`<button class="main" data-pm="tickets">BUY A TICKET / €249 <span>→</span></button><button data-pm="in">LOG IN <span>→</span></button>`;}
 function login(){S.logged=true;try{localStorage.setItem("gh_logged","1")}catch(e){}setProfile();}
 function logout(){S.logged=false;try{localStorage.removeItem("gh_logged")}catch(e){}setProfile();}
 try{S.logged=localStorage.getItem("gh_logged")==="1"}catch(e){S.logged=false}
