@@ -1310,10 +1310,10 @@ tickets(){return `<div class="grid">
     <h1 class="big h1">${lines("choose your\nticket.")}</h1>
     <div class="passes">
       <div class="pass ${T.pass==="full"?"sel":""}" data-pass="full" data-cursor="pick"><div><span class="pn">3-day pass</span><span class="sm" style="margin-top:6px">all three days / sunrise to late night</span></div>
-        <div><span class="price">${ILS(890)}</span></div>
+        <div><span class="price">${ILS(249)}</span></div>
         <div><span class="xs">ONE TICKET / ONE PERSON</span></div></div>
       <div class="pass ${T.pass==="day"?"sel":""}" data-pass="day" data-cursor="pick"><div><span class="pn">day pass</span><span class="sm" style="margin-top:6px">pick one day</span></div>
-        <div><span class="price">${ILS(390)}</span><span class="xs">ONE DAY</span></div>
+        <div><span class="price">${ILS(109)}</span><span class="xs">ONE DAY</span></div>
         <div><div class="dchips">${[1,2,3].map(d=>`<button class="dchip ${T.day===d?"on":""}" data-d="${d}">DAY ${d}</button>`).join("")}</div></div></div>
     </div>
     <p class="k-lbl">ADD-ONS</p>
