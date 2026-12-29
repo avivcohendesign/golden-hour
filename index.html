@@ -366,16 +366,22 @@ button.m2-c:hover{padding-left:34px}
 
 
 /* step colour + progress (q / music) */
-.flowbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid rgba(255,248,170,.45);font-size:12px;font-weight:500;letter-spacing:.04em;position:relative;z-index:3}
+.flowbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid rgba(33,33,33,.18);font-size:12px;font-weight:500;letter-spacing:.04em}
 .fb-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.fb-seg i{height:4px;background:rgba(255,248,170,.3)}
-.fb-seg i.on{background:var(--yel)}
-#q .q-left{background:var(--pink);color:var(--yel)}
-#music .m-left{background:var(--green);color:var(--yel)}
-#q .q-left .sm,#music .m-left .sm{color:var(--yel)}
-#q .q-left .q-deco{color:rgba(255,248,170,.35)}
-#music .m-left .m-deco{color:rgba(255,248,170,.35)}
-#music .m-left .spotify{color:var(--yel);border-color:var(--yel)}
+.fb-seg i{height:4px;background:rgba(33,33,33,.15)}
+.fb-seg i.on{background:var(--ink)}
+#q .q-left,#music .m-left{position:relative;isolation:isolate;color:var(--ink);transition:background-color .6s}
+#q .q-left{background:color-mix(in srgb,var(--pink) 26%,#fff)}
+#music .m-left{background:color-mix(in srgb,var(--green) 26%,#fff)}
+#q .q-left .q-deco,#music .m-left .m-deco{color:rgba(255,255,255,.75)}
+#music .m-left .spotify{color:var(--ink);border-color:var(--ink)}
+/* energy that fills up while you tune */
+.efill{position:absolute;left:0;right:0;bottom:0;height:var(--e,0%);z-index:-1;background:var(--fc);transition:height 1s var(--out)}
+.efill::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);opacity:.35}
+.elbl{position:absolute;right:24px;top:10px;font-size:12px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+.efill.top .elbl{top:auto;bottom:calc(100% + 8px)}
+.elbl b{font-family:"Geist";font-weight:900;font-size:28px;letter-spacing:-.02em;margin-left:6px;vertical-align:-4px}
+.efill.full{height:100%!important}
 /* ---------- MUSIC ---------- */
 #music .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 60px}
 .genres{border-left:var(--line);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
@@ -516,6 +522,16 @@ button.m2-c:hover{padding-left:34px}
 .device{position:absolute;left:50%;top:50%;width:300px;height:620px;transform:translate(-50%,-50%) rotate(-4deg);background:var(--ink);border-radius:46px;padding:8px;box-shadow:24px 30px 0 rgba(0,0,0,.18);transition:transform .9s var(--out)}
 .dev-col:hover .device{transform:translate(-50%,-50%) rotate(0)}
 .scr{width:100%;height:100%;border-radius:38px;background:#fff;overflow:hidden;position:relative;font-size:10px}
+.chk{position:absolute;left:0;right:0;bottom:0;z-index:15;background:var(--ink);color:var(--yel);padding:18px 16px 22px;border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .6s var(--out)}
+.chk.open{transform:none}
+.chk .big{font-family:"Geist";font-weight:900;font-size:30px;line-height:.95;letter-spacing:-.02em;margin:8px 0 14px}
+.chk button{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:11px 12px;margin-top:6px;background:transparent;color:var(--yel);border:1px solid rgba(248,242,168,.35);font:inherit;text-align:left;cursor:pointer}
+.chk button b{font-weight:500;font-size:11px;letter-spacing:.04em}
+.chk button span{opacity:.6}
+.chk button:hover{background:var(--c);color:var(--ink);border-color:var(--c)}
+.chk button:hover span{opacity:.8}
+.feelbtn{margin-top:10px;width:100%;padding:8px 10px;background:var(--ink);color:var(--yel);border:0;font:inherit;font-weight:500;letter-spacing:.04em;text-align:left;cursor:pointer}
+.ab.added{outline:2px solid var(--pink);outline-offset:-2px;animation:rowIn .6s var(--out) both}
 .island{position:absolute;left:50%;top:10px;width:84px;height:24px;border-radius:12px;background:var(--ink);transform:translateX(-50%);z-index:20;transition:width .5s var(--out),height .5s var(--out)}
 .island.wide{width:240px;height:64px;border-radius:24px}
 .island .note{position:absolute;inset:0;padding:10px 14px;color:var(--yel);font-size:9.5px;line-height:1.35;opacity:0;transition:opacity .3s .2s;text-transform:uppercase}
@@ -1089,6 +1105,7 @@ intro(){return `
 q(){return `
 <div class="grid">
   <div class="cell q-left">
+    <div class="efill" id="efill" style="--fc:var(--pink)"><span class="elbl">YOUR ENERGY<b id="eval">0%</b></span></div>
     <div class="flowbar" style="--fc:var(--pink)"><span class="fb-n">STEP 1 / 3</span><span class="fb-seg"><i class="on"></i><i class=""></i><i class=""></i></span><span class="fb-t">ABOUT YOU</span></div>
     <div class="q-deco" id="qdeco"></div>
     <div class="qswap" id="qwrap"></div>
@@ -1100,6 +1117,7 @@ q(){return `
 music(){return `
 <div class="grid">
   <div class="cell m-left" style="display:flex;flex-direction:column;padding-bottom:24px">
+    <div class="efill" id="efill" style="--fc:var(--green)"><span class="elbl">YOUR ENERGY<b id="eval">0%</b></span></div>
     <div class="flowbar" style="--fc:var(--green)"><span class="fb-n">STEP 2 / 3</span><span class="fb-seg"><i class="on"></i><i class="on"></i><i class=""></i></span><span class="fb-t">YOUR MUSIC</span></div>
     <div class="m-deco" id="mdeco">${glyph("hands")}</div>
     <div style="height:28px"></div>
@@ -1148,7 +1166,7 @@ phone(){return `
   <div class="cell" style="grid-row:1">
     <p class="lbl q-kicker" data-r id="phkick">PLAN READY / 3 DAYS / 0 ♥ LOCKED</p>
     <h1 class="big h1">${lines("now it\nlives in\nyour pocket.")}</h1>
-    <p class="sm" style="padding:22px 24px;max-width:540px" data-r style="--d:4">at the festival the app keeps listening — your energy, the heat, your mornings — and quietly moves things around. tap a block in the phone →</p>
+    <p class="sm" style="padding:22px 24px;max-width:540px" data-r style="--d:4">at the festival the app checks in every few hours: are you still in your own rhythm? answer, and your day moves with you. try it in the phone →</p>
   </div>
   <div class="cell bt" style="grid-row:2;display:grid;grid-template-columns:1fr 1fr">
     <div class="qr"><div class="qr-box" id="qr"></div><div><span class="lbl sm">SCAN WITH YOUR PHONE</span><p class="sm" style="margin-top:10px">your plan opens straight in the app.</p></div></div>
@@ -1165,6 +1183,7 @@ phone(){return `
       <div class="island" id="island"><div class="note">shade at dome stage / moved your rest 15 min earlier</div></div>
       <div class="app" id="app"></div>
       <div class="act" id="act"></div>
+      <div class="chk" id="chk"></div>
     </div></div>
   </div>
   <div class="bar" style="grid-template-columns:1fr"><button class="back" data-go="plan"><span><span class="arr">←</span> KEEP EDITING</span></button></div>
@@ -1227,7 +1246,7 @@ q(sc){ qi=0; renderQ(sc,true);
   document.onkeydown=sc._key;
 },
 music(sc){
-  $("#mnext",sc).onclick=()=>{const b=$("#mnext",sc);if(b.classList.contains("loading"))return;b.classList.add("loading");$("#mlbl",sc).textContent="BUILDING YOUR 3 DAYS…";setTimeout(()=>go("plan"),1700);};
+  $("#mnext",sc).onclick=()=>{const b=$("#mnext",sc);if(b.classList.contains("loading"))return;b.classList.add("loading");$("#mlbl",sc).textContent="BUILDING YOUR 3 DAYS…";const f=$("#efill",sc);f.classList.add("full");$("#eval",sc).textContent="100%";f.querySelector(".elbl").firstChild.textContent="TUNED TO YOU";setTimeout(()=>go("plan"),1900);};
   document.onkeydown=null;
   $$(".genre",sc).forEach(b=>{const g=b.dataset.g;setG(b,S.genres[g]||0);
     b.addEventListener("click",e=>{const r=b.getBoundingClientRect();b.style.setProperty("--x",(e.clientX-r.left)+"px");b.style.setProperty("--y",(e.clientY-r.top)+"px");const v=((S.genres[g]||0)+1)%3;S.genres[g]=v;setG(b,v);updG(sc);
@@ -1269,7 +1288,7 @@ phone(sc){ document.onkeydown=null;
       $("#tel",sc).onkeydown=ev=>{if(ev.key==="Enter"){sms.dataset.state="sent";$("#smsLbl",sc).textContent="LINK SENT / CHECK YOUR PHONE";toast("demo — no message was really sent");}};}
     else if(sms.dataset.state==="ask"&&!e.target.matches("input")){sms.dataset.state="sent";$("#smsLbl",sc).textContent="LINK SENT / CHECK YOUR PHONE";toast("demo — no message was really sent");}};
   renderApp(sc);
-  setTimeout(()=>{const isl=$("#island",sc);if(!isl)return;isl.classList.add("wide");setTimeout(()=>isl.classList.remove("wide"),3800);},2200);
+  S.feel=null;renderApp(sc);setTimeout(()=>{if($("#chk",sc))openChk(sc);},1800);
 }
 };
 /* ================= TICKETS ================= */
@@ -1658,15 +1677,21 @@ function renderQ(sc,first){
     requestAnimationFrame(()=>wrap.querySelectorAll(".line-mask>span").forEach(s=>{s.style.transform="translateY(105%)";requestAnimationFrame(()=>s.style.transform="");}));
     const opts=$("#opts",sc);opts.style.gridTemplateRows=`repeat(${q.opts.length},1fr)`;
     opts.innerHTML=q.opts.map((o,i)=>`<button class="opt ${S.answers[q.k]===o[0]?"sel":""}" style="animation:rowIn .5s var(--out) both;animation-delay:${i*60}ms" data-cursor="pick"><span>${o[0]}</span><span class="sm">${o[1]}</span><span class="k">${i+1}</span><span class="box"></span></button>`).join("");
-    $$(".opt",opts).forEach((b,i)=>b.onclick=()=>{$$(".opt",opts).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");S.answers[q.k]=q.opts[i][0];$("#qnext",sc).disabled=false;$("#qhint",sc).textContent=qi<QUESTIONS.length-1?"ENTER ↵":"ON TO MUSIC";});
+    $$(".opt",opts).forEach((b,i)=>b.onclick=()=>{$$(".opt",opts).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");S.answers[q.k]=q.opts[i][0];paintE(sc,tuneE(false));$("#qnext",sc).disabled=false;$("#qhint",sc).textContent=qi<QUESTIONS.length-1?"ENTER ↵":"ON TO MUSIC";});
     $("#qnext",sc).disabled=!S.answers[q.k];$("#qhint",sc).textContent=S.answers[q.k]?"ENTER ↵":"PICK ONE / OR PRESS 1—"+q.opts.length;
     $("#qnext span",sc).textContent=qi<QUESTIONS.length-1?"NEXT QUESTION":"YOUR MUSIC";
+    paintE(sc,tuneE(false));
     bindCursor(sc);
   };
   if(first)paint();else{wrap.classList.add("out");setTimeout(paint,320);}
 }
+/* tuning energy: every choice adds weight, the colour fills up to 100% */
+const QW={rhythm:[22,20,18,20,24],heat:[16,20,22,24],crowd:[22,20,18,16]};
+function tuneE(withMusic){let e=0;QUESTIONS.forEach(q=>{const a=S.answers[q.k];if(a){const i=q.opts.findIndex(o=>o[0]===a);e+=(QW[q.k]||[])[i]||20;}});
+  if(withMusic){GENRES.forEach(([g])=>{const v=S.genres[g]||0;e+=v===2?10:v===1?6:0;});}return Math.min(100,e);}
+function paintE(sc,e){const f=$("#efill",sc);if(!f)return;f.style.setProperty("--e",e+"%");f.classList.toggle("top",e<12);const v=$("#eval",sc);if(v)v.textContent=e+"%";}
 function setG(b,v){b.classList.toggle("l1",v===1);b.classList.toggle("l2",v===2);b.querySelector(".tag").textContent=v===2?"LOVE IT":v===1?"LIKE IT":"";}
-function updG(sc){const on=GENRES.filter(([g])=>S.genres[g]>0);const a=on.reduce((s,[,n])=>s+n,0);$("#gcount",sc).textContent=`${on.length} GENRES / ${a} ARTISTS`;$("#mnext",sc).disabled=on.length===0;S.answers.taste=on.length+" GENRES";}
+function updG(sc){const on=GENRES.filter(([g])=>S.genres[g]>0);const a=on.reduce((s,[,n])=>s+n,0);$("#gcount",sc).textContent=`${on.length} GENRES / ${a} ARTISTS`;$("#mnext",sc).disabled=on.length===0;S.answers.taste=on.length+" GENRES";paintE(sc,tuneE(true));}
 
 function moveRow(d,a,b){const R=DAYS[d].rows;const times=R.map(r=>r[0]);
   const st=R.map((_,i)=>({lock:S.locks.has(d+"-"+i),swap:S.swaps[d+"-"+i]}));
@@ -1702,12 +1727,27 @@ function renderPlan(sc,flipKey){
 function renderApp(sc){
   const d=3;const app=$("#app",sc);
   const rows=DAYS[d].rows.map((_,i)=>rowData(d,i));
-  app.innerHTML=`<div class="app-h"><div class="row"><span>DAY 3 / SAT / 08:40</span><span>19°</span></div><div class="big">TODAY</div>
-    <div style="display:flex;align-items:center;gap:10px"><div class="ebars">${[1,1,1,1,1].map(()=>"<i></i>").join("")}</div><span style="font-weight:500">ENERGY 95%</span></div></div>
-    ${rows.map(({r,type},i)=>`${i===1?'<div class="now"><span>NOW / 95%</span></div>':""}<div class="ab ${type}" data-i="${i}">
+  const E={charged:92,ok:71,low:46}[S.feel]||88;const nb=Math.max(1,Math.round(E/20));
+  const added=S.feel==="low"?`<div class="ab body added"><div class="k">14:30</div><div class="k"><span style="font-weight:500">+ ADDED</span></div><div class="blk"><span class="n2">shade break</span><span style="margin-top:3px">SHADE DOME / BECAUSE YOU'RE LOW</span></div></div>`:"";
+  app.innerHTML=`<div class="app-h"><div class="row"><span>DAY 3 / SAT / 14:10</span><span>19°</span></div><div class="big">TODAY</div>
+    <div style="display:flex;align-items:center;gap:10px"><div class="ebars">${[1,2,3,4,5].map(k=>`<i style="${k>nb?"opacity:.2":""}"></i>`).join("")}</div><span style="font-weight:500">ENERGY ${E}%</span></div>
+    <button class="feelbtn" id="feelBtn">${S.feel?"YOU SAID: "+({charged:"CHARGED",ok:"I'M OK",low:"NEED A BREAK"})[S.feel]+" / CHANGE":"HOW DO YOU FEEL?"}</button></div>
+    ${rows.map(({r,type},i)=>`${i===1?'<div class="now"><span>NOW / '+E+'%</span></div>'+added:""}<div class="ab ${type}" data-i="${i}">
       <div class="k">${r[0]}</div><div class="k"><span class="eb" style="width:${r[5]*.36}px"></span><span style="margin-top:4px">${r[5]}%</span></div>
       <div class="blk"><span class="n2">${r[1]}</span><span style="margin-top:3px">${r[2]}</span></div></div>`).join("")}<div style="height:30px"></div>`;
-  $$(".ab",app).forEach(b=>b.onclick=()=>openAct(sc,rows[+b.dataset.i]));
+  $$(".ab[data-i]",app).forEach(b=>b.onclick=()=>openAct(sc,rows[+b.dataset.i]));
+  $("#feelBtn",sc).onclick=()=>openChk(sc);
+}
+/* check-in: still in your own rhythm? */
+function openChk(sc){const c=$("#chk",sc);
+  c.innerHTML=`<span class="xs">14:10 / CHECK-IN</span><div class="big">still in<br>your rhythm?</div>
+    <button data-f="charged" style="--c:var(--green)"><b>CHARGED</b><span>keep it coming</span></button>
+    <button data-f="ok" style="--c:var(--yel)"><b>I'M OK</b><span>steady</span></button>
+    <button data-f="low" style="--c:var(--pink)"><b>NEED A BREAK</b><span>slow me down</span></button>`;
+  c.classList.add("open");
+  $$("button",c).forEach(b=>b.onclick=()=>{S.feel=b.dataset.f;c.classList.remove("open");renderApp(sc);
+    const msg={charged:"nice. your plan stays as is / night bloom at 21:00",ok:"kept your plan / one water stop added at 16:00",low:"shade break added at 14:30 / your 17:30 set moved to 19:00"}[S.feel];
+    const isl=$("#island",sc);isl.querySelector(".note").textContent=msg;isl.classList.add("wide");clearTimeout(isl._t);isl._t=setTimeout(()=>isl.classList.remove("wide"),4200);});
 }
 function openAct(sc,{r,type}){
   const act=$("#act",sc);const [hh,mm]=r[0].split(":").map(Number);const lv=new Date(0,0,0,hh,mm-22);const leave=`${String(lv.getHours()).padStart(2,"0")}:${String(lv.getMinutes()).padStart(2,"0")}`;
