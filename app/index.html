@@ -147,7 +147,7 @@ body{display:flex;align-items:center;justify-content:center;gap:72px}
 .sr.body .pl{background:var(--pink);color:var(--yel)}
 .sr.lock .pl{background:var(--green);color:var(--yel)}
 .sr.new .pl{background:var(--yel);color:var(--ink)}
-.sr.past .pl,.sr.past .eg,.sr.past .h1{opacity:.4}
+.sr.past .pl,.sr.past .eg,.sr.past .h1{opacity:.62}
 .nl{position:absolute;left:0;right:0;height:2px;background:var(--blue);z-index:3;pointer-events:none}
 .nl span{position:absolute;right:10px;top:-13px;background:var(--blue);color:var(--yel);font-family:"Geist Mono";font-size:13px;padding:5px 10px;white-space:nowrap}
 .plan-ft{padding:16px 18px;font-size:13px;opacity:.7}
@@ -503,7 +503,7 @@ const stOf=e=>e<25?0:e<50?1:e<75?2:3;
 const COLS=["var(--org)","var(--pink)","var(--green)","var(--yel)"];
 /* plan state */
 const S={log:[],ask:3,sleep:7,day:1,now:16+20/60,e:70,pday:1,lu:1,fav:new Set(),prev:null,plan:{}};
-for(const d of [1,2,3])S.plan[d]=DAYS[d].rows.map(([t,n,p,k,why,e])=>({t,n,p,k,why,e,lock:["Four Elements","Night Bloom"].includes(n)}));
+for(const d of [1,2,3])S.plan[d]=DAYS[d].rows.map(([t,n,p,k,why,e])=>({t,n,p,k,why,e,lock:["Four Elements","Night Bloom"].includes(n)||(d===1&&n==="Moon Choir")||(d===2&&n==="Moon Choir")}));
 const sortDay=d=>S.plan[d].sort((a,b)=>toH(a.t)-toH(b.t));
 const todayRows=()=>sortDay(S.day);
 const isPast=r=>toH(r.t)+.75<=S.now;
