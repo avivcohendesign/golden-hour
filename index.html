@@ -594,7 +594,7 @@ button.m2-c:hover{padding-left:34px}
 .cur.big{width:74px;height:74px;background:#fff}
 .cur.big span{opacity:1}
 @media (hover:none){.cur{display:none}}
-@media (hover:hover){body,button,a{cursor:none}}
+.cur{display:none!important}
 
 .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,30px);background:var(--ink);color:var(--yel);padding:12px 18px;font-weight:500;text-transform:uppercase;font-size:13px;opacity:0;transition:.5s var(--out);z-index:150;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -842,6 +842,7 @@ button.m2-c:hover{padding-left:34px}
 .nh-hero{position:relative;height:calc(100vh - var(--hd) - 60px);min-height:620px;overflow:hidden;background:var(--nhbg)}
 .nh-h{position:absolute;left:1.4vw;top:5%;font-family:"Geist";font-weight:900;font-size:11.1vw;line-height:.93;letter-spacing:-.04em;color:var(--ink);margin:0}
 .nh-ay{color:var(--yel)}
+.nh-gh{font-size:13.2vw!important;line-height:.86!important;letter-spacing:-.05em!important}
 .nh-intro{position:absolute;left:24px;bottom:22px;width:min(473px,34vw);font-family:"Geist";font-size:15px;line-height:22px;color:var(--ink);margin:0}
 .nh-g{position:absolute}.nh-g svg{width:100%;height:auto;display:block}
 .nh-g.g1{left:62.8vw;top:5%;width:19.2vw}
@@ -902,7 +903,7 @@ button.m2-c:hover{padding-left:34px}
 @keyframes nhSpin{to{transform:rotate(360deg)}}
 .nh-intro{opacity:0;animation:nhFade .9s var(--out) .6s forwards}
 @keyframes nhFade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.nh-g{transform:translate(calc(var(--mx,0)*var(--k,20px)),calc(var(--my,0)*var(--k,20px)));transition:transform .9s var(--out);cursor:pointer}
+.nh-g{transform:translate(calc(var(--mx,0)*var(--k,20px)),calc(var(--my,0)*var(--k,20px)));transition:transform .28s ease-out;cursor:pointer}
 .nh-g.g1{--k:-26px}.nh-g.g2{--k:34px}.nh-g.g3{--k:-18px}
 .nh-g svg{opacity:0;animation:nhPop .9s cubic-bezier(.34,1.56,.64,1) forwards,nhFloat 6s ease-in-out infinite;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .nh-g.g1 svg{animation-delay:.35s,1.3s}.nh-g.g2 svg{animation-delay:.5s,2.1s;animation-duration:.9s,7s}.nh-g.g3 svg{animation-delay:.65s,1.7s;animation-duration:.9s,5.5s}
@@ -925,7 +926,7 @@ button.m2-c:hover{padding-left:34px}
 .nh-pills button:hover{transform:translateY(-2px)}.nh-pills button:not(.on):hover{background:var(--yel)}
 .nh-row{opacity:0}.nh-poster.in .nh-row{animation:nhFade .7s var(--out) forwards;animation-delay:calc(var(--i,0)*80ms)}
 .nh-b,.nh-a{display:inline-block;transition:color .2s,transform .35s var(--out);cursor:default}
-.nh-b:hover,.nh-a:hover{color:var(--org);transform:skewX(-8deg) translateY(-3px)}
+
 .nh-more{transition:letter-spacing .4s var(--out)}.nh-more:hover{letter-spacing:.12em}
 .nh-sun svg{animation:nhSpin 40s linear infinite}
 .nh-st{cursor:pointer;transition:padding .35s var(--out),background .3s}
@@ -1040,7 +1041,7 @@ button.m2-c:hover{padding-left:34px}
 .pname.match{color:var(--green)}
 .pname.fav{color:var(--pink)}
 .pname.dim{opacity:.12;pointer-events:none}
-.pname:hover{color:var(--blue)}
+
 .psep{display:inline-block;color:var(--pink);font-family:"Geist";font-weight:900;font-size:.6em;margin:0 .25em;vertical-align:middle;transform:translateY(-.1em)}
 .poster .row{margin-bottom:.15em}
 .lucard{position:fixed;width:280px;background:var(--ink);color:var(--yel);z-index:60;pointer-events:none;opacity:0;transform:scale(.92) rotate(-3deg);transform-origin:top left;transition:opacity .2s,transform .35s var(--out)}
@@ -1163,7 +1164,7 @@ const SCREENS = {
 home(){if(S.logged)return homeMe();
   return `
 <section class="nh-hero">
-  <h1 class="nh-h"><span class="ln"><span style="--i:0">A festival</span></span><span class="ln"><span style="--i:1">built around</span></span><span class="ln"><span style="--i:2">your body<span class="nh-ay">*</span></span></span></h1>
+  <h1 class="nh-h nh-gh"><span class="ln"><span style="--i:0">GOLDEN</span></span><span class="ln"><span style="--i:1">HOUR<span class="nh-ay">*</span></span></span></h1>
   <p class="nh-intro">golden hour is the hour before sunset — when the heat drops and the energy comes back. that's the festival we built: three days, five stages, sixty artists, and a plan that follows your body, not the clock. you pick the sets you can't miss. we fill the rest with music, shade, water and rest — and move things around when the day changes.</p>
   <div class="nh-g g1" style="color:var(--green)">${glyph("sun")}</div><p class="nh-lbl l1">01<br><br>BUY A<br>TICKET</p>
   <div class="nh-g g2" style="color:var(--blue)">${glyph("hands")}</div><p class="nh-lbl l2">02<br><br>TELL US WHAT<br>YOU LIKE</p>
@@ -1716,7 +1717,7 @@ function luRender(sc){
       card.style.setProperty("--c",LU.fav.has(name)?"var(--pink)":mt>=80?"var(--green)":"var(--blue)");
       card.innerHTML=`<div class="top"><span class="big">${name}</span>${glyph(gl)}</div><div class="rows">${all.map(x=>`<div><span>DAY ${x[0]} / ${x[2]}</span><span>${x[1]}</span></div>`).join("")}<div><span>${s[5]}</span><span>${mt}% MATCH</span></div><div class="mbar"><i style="width:${mt}%"></i></div><div style="border:0;padding-top:10px"><span>${LU.fav.has(name)?"♥ IN YOUR PLAN":"CLICK TO ♥ ADD"}</span><span></span></div></div>`;card.classList.add("show");};
     el.onmousemove=e=>{let x=e.clientX+20,y=e.clientY+20;if(x>innerWidth-300)x=e.clientX-300;if(y>innerHeight-260)y=e.clientY-260;card.style.left=x+"px";card.style.top=y+"px";};
-    el.onmouseleave=()=>card.classList.remove("show");
+    el.onmouseenter=null;el.onmousemove=null;el.onmouseleave=null;
     el.onclick=()=>{LU.fav.has(name)?LU.fav.delete(name):LU.fav.add(name);toast(LU.fav.has(name)?`♥ ${name} — we'll fit it into your plan`:`removed ${name}`);card.classList.remove("show");luRender(sc);};
   });
 }
@@ -1921,7 +1922,7 @@ function openAct(sc,{r,type}){
 /* ================= cursor ================= */
 const cur=$("#cur");let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
 addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY;});
-(function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();
+/* custom cursor removed — native cursor */
 function bindCursor(){}
 addEventListener("mouseover",e=>{const el=e.target.closest("[data-cursor]");if(el){cur.classList.add("big");cur.querySelector("span").textContent=el.dataset.cursor;}else cur.classList.remove("big");});
 
