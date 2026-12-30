@@ -330,7 +330,7 @@ button.m2-c:hover{padding-left:34px}
 .tile{cursor:pointer}
 .tile .t-st{display:block;margin-top:14px;font-size:11px;font-weight:500;letter-spacing:.04em}
 .tile.lock{background:var(--paper);color:rgba(33,33,33,.22)}
-.tile.lock .d{border-left-color:rgba(33,33,33,.12)}
+.tile.lock .d{border-left-color:var(--ink)}
 .tile.lock .d b{color:rgba(33,33,33,.32)}
 .tile .n{font-family:"TheBasics","The Basics","Geist Mono";font-weight:400;font-size:clamp(80px,8vw,124px);line-height:1;padding:16px 20px;transition:transform .6s var(--out)}
 .tile .gl{position:absolute;left:24px;bottom:16px;width:54px;transition:transform .8s var(--out)}
@@ -1225,9 +1225,8 @@ intro(){return `
     <h1 class="big h1">${lines("let's tune\nthe festival\nto you.")}</h1>
     <p class="sm" style="padding:22px 24px;max-width:470px" data-r style="--d:4">three minutes. you tell us how your body works and what you want to hear — we do the rest. you can change everything later.</p>
   </div>
-  <div class="cell bt" style="grid-row:2;display:grid;grid-template-columns:1fr">
-    <button class="start" data-go="q" data-cursor="go"><span class="lbl" style="display:flex;justify-content:space-between">START <span>3 MINUTES</span></span>
-      <svg class="big-arr" viewBox="0 0 90 60" fill="currentColor"><path d="M0 22h52V0l38 30-38 30V38H0z"/></svg></button>
+  <div class="cell" style="grid-row:2;display:flex;flex-direction:column;justify-content:flex-end;border-top:0">
+    <div class="bar" style="grid-template-columns:1fr"><button class="cta" data-go="q"><span>START / 3 MINUTES</span><span class="arr">→</span></button></div>
   </div>
   <div class="tiles">
     <div class="tile t-on" style="--c:var(--pink)" data-go="q" data-cursor="go"><div class="n">01</div><div class="gl">${glyph("palm")}</div><div class="d"><b>ABOUT YOU</b>3 questions about sleep, heat, people and what recharges you.<span class="t-st">START HERE →</span></div></div>
