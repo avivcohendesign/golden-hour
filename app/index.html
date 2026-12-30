@@ -31,7 +31,8 @@ body{display:flex;align-items:center;justify-content:center;gap:72px}
 .desk .qr svg{display:block;width:100%;height:auto}
 .desk .mono{display:block;margin-top:10px}
 .phone{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 10px var(--ink),0 30px 80px rgba(0,0,0,.25)}
-@media (max-width:600px),(display-mode:standalone){html,body{height:100%;overflow:hidden}body{display:block}.desk{display:none}.phone{position:fixed;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none}}
+@media (max-width:600px),(display-mode:standalone){html,body{height:100%;overflow:hidden}body{display:block}.desk{display:none}.phone{position:fixed;top:0;left:0;right:0;bottom:auto;width:auto;height:var(--appH,100%);border-radius:0;box-shadow:none}}
+@media (display-mode:standalone){.phone{height:var(--appH,calc(100vh + env(safe-area-inset-top)))}}
 .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom));display:none}
 .view.on{display:block;animation:vin .35s var(--out)}
 @keyframes vin{from{opacity:0;transform:translateY(10px)}}
@@ -42,7 +43,7 @@ body{display:flex;align-items:center;justify-content:center;gap:72px}
 .h .ast{color:var(--org)}
 
 /* tabs */
-.tabs{position:absolute;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom)*.75);padding-bottom:calc(env(safe-area-inset-bottom)*.75);display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);z-index:30}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);z-index:30}
 .tabs button{color:var(--yel);opacity:.45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:opacity .2s}
 .tabs button.on{opacity:1}
 .tabs i{display:block;width:22px;height:22px}
@@ -273,6 +274,10 @@ body{display:flex;align-items:center;justify-content:center;gap:72px}
 </div>
 
 <script>
+/* iPhone home-screen app: the viewport comes up short by the status bar — size to the real screen */
+(function(){const st=navigator.standalone||matchMedia("(display-mode:standalone)").matches;if(!st)return;
+  const fit=()=>{const h=Math.max(innerHeight,(screen.orientation&&screen.orientation.type.startsWith("landscape"))?screen.width:screen.height);document.documentElement.style.setProperty("--appH",h+"px");};
+  fit();addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,300));})();
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* ---------- data (same festival as the site) ---------- */
 const DAYS={
