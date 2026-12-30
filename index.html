@@ -1064,6 +1064,35 @@ button.m2-c:hover{padding-left:34px}
 .tt .slot.fav{background:var(--pink);color:var(--yel)}
 .tt .slot.dim{opacity:.15}
 .tt .slot .fh{position:absolute;right:8px;top:6px;font-family:Inter,system-ui}
+
+/* lineup — full, all days */
+.lx-head{padding:28px 24px 26px;border-bottom:var(--line)}
+.lx-head .h1{font-size:clamp(64px,8.4vw,136px);padding:0}
+.lx-sub{font-family:"Geist";font-size:16px;line-height:24px;max-width:520px;margin:14px 0 0}
+.lx{display:grid;grid-template-columns:repeat(3,1fr)}
+.lx-day{border-right:var(--line);padding-bottom:30px}.lx-day:last-child{border-right:0}
+.lx-day header{display:flex;align-items:baseline;gap:14px;padding:18px 24px;border-bottom:var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+.lx-day header b{font-family:"Geist";font-weight:900;font-size:34px;letter-spacing:-.04em}
+.lx-day header span{font-size:12px;text-transform:uppercase}.lx-day header span:last-child{margin-left:auto;opacity:.6}
+.lx-a{display:block;width:100%;text-align:left;padding:14px 24px;border-bottom:1px solid rgba(33,33,33,.15);background:none;cursor:pointer}
+.lx-a b{display:block;font-family:"Geist";font-weight:900;letter-spacing:-.045em;line-height:.92;text-transform:uppercase}
+.lx-a.t1 b{font-size:clamp(38px,4.2vw,66px)}.lx-a.t2 b{font-size:clamp(26px,2.6vw,40px)}.lx-a.t3 b{font-size:clamp(19px,1.7vw,26px)}
+.lx-a span{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-top:8px;opacity:.7}
+.lx-a.fav b{color:var(--pink)}.lx-h{font-family:Inter,system-ui;font-size:.5em;vertical-align:.5em;margin-left:.2em}
+.lxcard{position:fixed;left:0;top:0;width:270px;z-index:70;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform}
+.lxcard.show{opacity:1}
+.lxcard .lx-art{animation:lxIn .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lxIn{from{transform:scale(.85) rotate(-4deg)}}
+.lx-art{position:relative;height:300px;background:var(--bg);color:var(--fg);border:var(--line);overflow:hidden}
+.lx-gl{position:absolute;left:50%;top:50%;width:150%;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}
+.lx-gl svg{width:100%;height:auto;display:block}
+.lx-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(33,33,33,.28) 1.2px,transparent 1.4px);background-size:7px 7px;mix-blend-mode:multiply}
+.lx-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lx-cap{background:var(--ink);color:var(--yel);padding:12px 14px;border:var(--line);border-top:0}
+.lx-cap b{display:block;font-family:"Geist";font-weight:900;font-size:24px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.lx-cap span{display:block;font-size:11px;margin-top:6px;text-transform:uppercase}
+@media (max-width:900px){.lx{grid-template-columns:1fr}.lx-day{border-right:0}}
+
 .lu-foot{position:sticky;bottom:0;height:60px;display:grid;grid-template-columns:1fr 3fr;border-top:var(--line);background:var(--paper);z-index:5}
 .lu-foot>*{display:flex;align-items:center;padding:0 24px;text-transform:uppercase}
 .lu-foot>*+*{border-left:var(--line)}
@@ -1685,48 +1714,33 @@ const LU={day:0,view:"poster",genre:null,fav:new Set()};
 const STAGE_COLS=["MAIN STAGE","DOME STAGE","CANAL CIRCLE","HARBOUR STAGE","DOCK STAGE"];
 function matchOf(g){const v=S.genres[g];const any=Object.values(S.genres).some(x=>x>0);if(!any)return {TECHNO:96,AMBIENT:84,HOUSE:78}[g]||(38+g.length*3);return v===2?96:v===1?82:(36+g.length*3);}
 const toH=t=>{let [h,m]=t.split(":").map(Number);if(h<10)h+=24;return h+m/60;};
-SCREENS.lineup=function(){const gs=[...new Set(SETS.map(s=>s[5]))];return `
-<div class="lu-head">
-  <div><p class="lbl q-kicker" data-r>LINEUP / 3 DAYS / 5 STAGES / 24 SETS</p><h1 class="big h1">${lines("who's\nplaying.")}</h1></div>
-  <div class="lu-ctrl">
-    <div class="lu-tabs">${["ALL","DAY 1","DAY 2","DAY 3"].map((t,i)=>`<button class="day ${LU.day===i?"on":""}" data-lud="${i}"><span>${t}</span></button>`).join("")}</div>
-    <div class="lu-view"><button data-v="poster" class="${LU.view==="poster"?"on":""}"><span>POSTER</span></button><button data-v="tt" class="${LU.view==="tt"?"on":""}"><span>TIMETABLE</span></button></div>
-    <div><p class="lbl xs" style="padding:18px 24px 0">FILTER BY GENRE / <span style="color:var(--green)">GREEN = MATCHES YOUR TASTE</span></p><div class="gchips">${gs.map(g=>`<button class="gchip" data-g="${g}">${g}</button>`).join("")}</div></div>
-  </div>
+SCREENS.lineup=function(){const n=new Set(SETS.map(s=>s[4])).size;return `
+<div class="lx-head">
+  <p class="lbl q-kicker" data-r>LINEUP / 14—16.05 / AMSTERDAM</p>
+  <h1 class="big h1">${lines("who's playing.")}</h1>
+  <p class="lx-sub">${n} artists, three days, five stages. hover a name to see who it is — click to ♥ it into your plan.</p>
 </div>
-<div id="lubody"></div>
+<div class="lx" id="lubody"></div>
 <div class="lu-foot"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="cta" data-go="${S.logged?"intro":"tickets"}"><span>${S.logged?"PLAN AROUND THESE":"BUY A TICKET / €249"}</span><span class="arr">→</span></button></div>
-<div class="lucard" id="lucard"></div>`;};
-function luRender(sc){
-  const body=$("#lubody",sc);const sets=SETS.filter(s=>!LU.day||s[0]===LU.day);
-  const cls=s=>`${LU.fav.has(s[4])?"fav":matchOf(s[5])>=80?"match":""} ${LU.genre&&s[5]!==LU.genre?"dim":""}`;
-  if(LU.view==="poster"){
-    const seen=new Map();sets.forEach(s=>{if(!seen.has(s[4]))seen.set(s[4],s);});const arr=[...seen.values()].sort((a,b)=>a[6]-b[6]);
-    const tiers=[1,2,3].map(t=>arr.filter(s=>s[6]===t));
-    body.innerHTML=`<div class="poster">${tiers.map(row=>`<div class="row">${row.map((s,i)=>`<span class="pname t${s[6]} ${cls(s)}" data-n="${s[4]}">${s[4]}</span>${i<row.length-1?'<span class="psep">*</span>':""}`).join(" ")}</div>`).join("")}</div>`;
-  }else{
-    const H0=11,H1=28;const hrs=[];for(let h=H0;h<H1;h++)hrs.push(h);
-    body.innerHTML=`<div class="tt"><div class="hrs"><div class="colh">TIME</div>${hrs.map(h=>`<div class="h">${String(h%24).padStart(2,"0")}:00</div>`).join("")}</div>
-      ${STAGE_COLS.map(st=>`<div class="col"><div class="colh">${st}</div><div style="position:relative;height:${hrs.length*64}px">${sets.filter(s=>s[1]===st).map((s,i)=>`<div class="slot ${cls(s)}" data-n="${s[4]}" style="top:${(toH(s[2])-H0)*64+2}px;height:${s[3]*64-4}px;animation-delay:${i*40}ms"><span>${s[2]}${LU.day?"":" / D"+s[0]}</span><b>${s[4]}</b><span>${s[5]}</span>${LU.fav.has(s[4])?'<span class="fh">♥</span>':""}</div>`).join("")}</div></div>`).join("")}</div>`;
-  }
-  const m=sets.filter(s=>matchOf(s[5])>=80).length;const lc=$("#lucount",sc);if(lc)lc.innerHTML=`${sets.length} SETS / ${m} MATCH YOU / ${LU.fav.size} <span class="heart">♥</span>`;
-  // card
+<div class="lxcard" id="lucard"></div>`;};
+const LX_DAYS=[["THU","14.05"],["FRI","15.05"],["SAT","16.05"]];
+const GCOL={TECHNO:"var(--ink)",PSYTRANCE:"var(--org)",HOUSE:"var(--pink)","HIP HOP":"var(--org)",INDIE:"var(--green)",JAZZ:"var(--blue)",AMBIENT:"var(--yel)",WORLD:"var(--green)"};
+const slug=n=>n.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+function artArt(s){const g=s[5],h=[...s[4]].reduce((a,c)=>a+c.charCodeAt(0),0),bg=GCOL[g]||"var(--blue)",fg=["TECHNO","JAZZ","PSYTRANCE","HIP HOP"].includes(g)?"var(--yel)":"var(--ink)";
+  const gl=["AMBIENT","JAZZ","WORLD"].includes(g)?"palm":["TECHNO","PSYTRANCE"].includes(g)?"sun":"hands";
+  return `<div class="lx-art" style="--bg:${bg};--fg:${fg};--r:${(h%60)-30}deg;--x:${h%40-20}%;--y:${(h>>2)%30-15}%"><div class="lx-gl">${glyph(gl)}</div><i class="lx-dots"></i><img alt="" src="artists/${slug(s[4])}.jpg" onerror="this.remove()"></div>`;}
+function luRender(sc){const body=$("#lubody",sc);
+  body.innerHTML=[1,2,3].map(d=>{const L=SETS.filter(s=>s[0]===d).sort((a,b)=>a[6]-b[6]||toH(a[2])-toH(b[2]));
+    return `<section class="lx-day"><header><b>DAY ${d}</b><span>${LX_DAYS[d-1][0]} ${LX_DAYS[d-1][1]}</span><span>${L.length} SETS</span></header>
+      ${L.map(s=>`<button class="lx-a t${s[6]} ${LU.fav.has(s[4])?"fav":""}" data-d="${d}" data-n="${s[4]}"><b>${s[4]}${LU.fav.has(s[4])?'<span class="lx-h">♥</span>':""}</b><span>${s[2]} · ${s[1]} · ${s[5]}</span></button>`).join("")}</section>`}).join("");
   const card=$("#lucard",sc);
-  $$("[data-n]",body).forEach(el=>{const name=el.dataset.n;const all=SETS.filter(s=>s[4]===name);const s=all.find(x=>!LU.day||x[0]===LU.day)||all[0];
-    el.onmouseenter=()=>{const mt=matchOf(s[5]);const gl=["AMBIENT","JAZZ","WORLD"].includes(s[5])?"palm":["TECHNO","PSYTRANCE"].includes(s[5])?"sun":"hands";
-      card.style.setProperty("--c",LU.fav.has(name)?"var(--pink)":mt>=80?"var(--green)":"var(--blue)");
-      card.innerHTML=`<div class="top"><span class="big">${name}</span>${glyph(gl)}</div><div class="rows">${all.map(x=>`<div><span>DAY ${x[0]} / ${x[2]}</span><span>${x[1]}</span></div>`).join("")}<div><span>${s[5]}</span><span>${mt}% MATCH</span></div><div class="mbar"><i style="width:${mt}%"></i></div><div style="border:0;padding-top:10px"><span>${LU.fav.has(name)?"♥ IN YOUR PLAN":"CLICK TO ♥ ADD"}</span><span></span></div></div>`;card.classList.add("show");};
-    el.onmousemove=e=>{let x=e.clientX+20,y=e.clientY+20;if(x>innerWidth-300)x=e.clientX-300;if(y>innerHeight-260)y=e.clientY-260;card.style.left=x+"px";card.style.top=y+"px";};
-    el.onmouseenter=null;el.onmousemove=null;el.onmouseleave=null;
-    el.onclick=()=>{LU.fav.has(name)?LU.fav.delete(name):LU.fav.add(name);toast(LU.fav.has(name)?`♥ ${name} — we'll fit it into your plan`:`removed ${name}`);card.classList.remove("show");luRender(sc);};
-  });
+  $$(".lx-a",body).forEach(el=>{const s=SETS.find(x=>x[0]===+el.dataset.d&&x[4]===el.dataset.n);
+    el.onmouseenter=()=>{card.innerHTML=`${artArt(s)}<div class="lx-cap"><b>${s[4]}</b><span>DAY ${s[0]} · ${s[2]} · ${s[1]}</span><span>${s[5]} · ${s[3]}H</span></div>`;card.classList.add("show");};
+    el.onmousemove=e=>{let x=e.clientX+24,y=e.clientY-150;if(x>innerWidth-300)x=e.clientX-304;y=Math.max(70,Math.min(innerHeight-400,y));card.style.transform=`translate(${x}px,${y}px)`;};
+    el.onmouseleave=()=>card.classList.remove("show");
+    el.onclick=()=>{const nm=s[4];LU.fav.has(nm)?LU.fav.delete(nm):LU.fav.add(nm);toast(LU.fav.has(nm)?`♥ ${nm} — we'll fit it into your plan`:`removed ${nm}`);luRender(sc);};});
 }
-INIT.lineup=function(sc){document.onkeydown=null;
-  $$("[data-lud]",sc).forEach(b=>b.onclick=()=>{LU.day=+b.dataset.lud;$$("[data-lud]",sc).forEach(x=>x.classList.toggle("on",x===b));luRender(sc);});
-  $$("[data-v]",sc).forEach(b=>b.onclick=()=>{LU.view=b.dataset.v;$$("[data-v]",sc).forEach(x=>x.classList.toggle("on",x===b));luRender(sc);});
-  $$(".gchip",sc).forEach(b=>b.onclick=()=>{LU.genre=LU.genre===b.dataset.g?null:b.dataset.g;$$(".gchip",sc).forEach(x=>x.classList.toggle("on",x.dataset.g===LU.genre));luRender(sc);});
-  luRender(sc);
-};
+INIT.lineup=function(sc){document.onkeydown=null;luRender(sc);};
 
 
 function daysToGo(){const now=new Date();let f=new Date(now.getFullYear(),4,14);if(f<now)f=new Date(now.getFullYear()+1,4,14);return Math.ceil((f-now)/864e5);}
