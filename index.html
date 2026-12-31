@@ -892,6 +892,13 @@ button.m2-c:hover{padding-left:34px}
 .nh-lbl{position:absolute;font-family:"Geist";font-weight:500;font-size:15px;line-height:1.3;letter-spacing:.02em;color:var(--org);margin:0}
 .nh-lbl.l1{left:83.5vw;top:26%}.nh-lbl.l2{left:90.2vw;top:52%}.nh-lbl.l3{left:69.7vw;top:72%}
 .nh-bar{position:sticky;bottom:0;z-index:20}
+.nh-scroll{position:absolute;right:24px;bottom:22px;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 14px;background:transparent;border:1px solid var(--ink);color:var(--ink);font:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;cursor:pointer;transition:background .25s;opacity:0;animation:nhFade .9s var(--out) 1.4s forwards}
+.nh-scroll:hover{background:var(--yel)}
+.nh-scroll i{position:relative;width:1px;height:26px;background:rgba(33,33,33,.2);overflow:hidden}
+.nh-scroll i b{position:absolute;left:0;top:0;width:1px;height:10px;background:var(--ink);animation:nhDrop 1.6s ease-in-out infinite}
+.nh-scroll .nh-sa{font-size:15px;animation:nhBob 1.6s ease-in-out infinite}
+@keyframes nhDrop{0%{transform:translateY(-12px)}100%{transform:translateY(28px)}}
+@keyframes nhBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .nh-bar button{display:flex;align-items:center;gap:24px;width:100%;height:60px;padding:0 24px;background:var(--ink);color:var(--yel);border:0;font-family:"Geist";font-weight:500;font-size:15px;letter-spacing:.04em;cursor:pointer}
 .nh-bar button i{flex:1;height:1px;background:var(--yel);opacity:.8}
 .nh-bar button:hover{background:var(--pink);color:var(--ink)}.nh-bar button:hover i{background:var(--ink)}
@@ -1313,6 +1320,7 @@ home(){if(S.logged)return homeMe();
   <div class="nh-g g1" style="color:var(--green)">${glyph("sun")}</div><p class="nh-lbl l1">01<br><br>BUY A<br>TICKET</p>
   <div class="nh-g g2" style="color:var(--blue)">${glyph("hands")}</div><p class="nh-lbl l2">02<br><br>TELL US WHAT<br>YOU LIKE</p>
   <div class="nh-g g3" style="color:var(--pink)">${glyph("palm")}</div><p class="nh-lbl l3">03<br><br>WE BUILD 3 DAYS<br>AROUND YOU</p>
+  <button class="nh-scroll" onclick="this.closest('.screen,#home').scrollBy({top:this.closest('.nh-hero').offsetHeight,behavior:'smooth'})" aria-label="scroll down"><span>SCROLL DOWN</span><i><b></b></i><span class="nh-sa">↓</span></button>
 </section>
 ${landRest()}
 <div class="nh-bar"><button data-go="tickets"><span>BUY A TICKET</span><i></i><span class="arr">→</span></button></div>
