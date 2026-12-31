@@ -1188,7 +1188,8 @@ button.m2-c:hover{padding-left:34px}
 /* not buttons: no hover, no movement */
 .nh-g{cursor:default}
 .nh-g:hover svg{transform:none}
-.nh-g:hover+.nh-lbl{transform:none;color:inherit}
+.nh-g:hover+.nh-lbl{transform:none;color:var(--org)}
+.nh-g,.nh-g *{pointer-events:none}
 .nh-fgrid>div:hover{background:transparent;color:inherit}
 .nh-fgrid>div:hover b{transform:none}
 .nh-cols>div:hover{flex:1}
