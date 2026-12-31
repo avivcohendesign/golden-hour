@@ -880,7 +880,7 @@ button.m2-c:hover{padding-left:34px}
 /* ---------- NEW HOME (dec 30 design) ---------- */
 :root{--org:#e74d27;--nhbg:#ffffff}
 #home{background:var(--nhbg)}
-.nh-hero{position:relative;height:calc(100vh - var(--hd) - 60px);min-height:620px;overflow:hidden;background:var(--nhbg)}
+.nh-hero{position:relative;height:calc(100vh - var(--hd) - 60px - 96px);min-height:560px;overflow:hidden;background:var(--nhbg)}
 .nh-h{position:absolute;left:1.4vw;top:5%;font-family:"Geist";font-weight:900;font-size:11.1vw;line-height:.93;letter-spacing:-.04em;color:var(--ink);margin:0}
 .nh-ay{color:var(--yel)}
 .nh-gh{font-size:13.2vw!important;line-height:.86!important;letter-spacing:-.05em!important}
@@ -1320,7 +1320,6 @@ home(){if(S.logged)return homeMe();
   <div class="nh-g g1" style="color:var(--green)">${glyph("sun")}</div><p class="nh-lbl l1">01<br><br>BUY A<br>TICKET</p>
   <div class="nh-g g2" style="color:var(--blue)">${glyph("hands")}</div><p class="nh-lbl l2">02<br><br>TELL US WHAT<br>YOU LIKE</p>
   <div class="nh-g g3" style="color:var(--pink)">${glyph("palm")}</div><p class="nh-lbl l3">03<br><br>WE BUILD 3 DAYS<br>AROUND YOU</p>
-  <button class="nh-scroll" onclick="this.closest('.screen,#home').scrollBy({top:this.closest('.nh-hero').offsetHeight,behavior:'smooth'})" aria-label="scroll down"><span>SCROLL DOWN</span><i><b></b></i><span class="nh-sa">↓</span></button>
 </section>
 ${landRest()}
 <div class="nh-bar"><button data-go="tickets"><span>BUY A TICKET</span><i></i><span class="arr">→</span></button></div>
