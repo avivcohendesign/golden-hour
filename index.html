@@ -494,6 +494,8 @@ button.m2-c:hover{padding-left:34px}
 .legend .xs{margin-top:4px;opacity:.75}
 .lgs{display:none;align-items:center;gap:28px;height:44px;padding:0 24px;border-bottom:var(--line);font-size:11px;font-weight:500;text-transform:uppercase}
 .full .lgs,.editing .lgs{display:flex}
+.full .board,.editing .board{grid-template-rows:44px 60px 1fr}
+.board .dnav{min-height:60px}
 .lgs span{display:flex;align-items:center;gap:8px}
 .lgs i{width:14px;height:14px;display:block}
 .lgs .lgs-b{margin-right:auto}
@@ -1144,7 +1146,7 @@ button.m2-c:hover{padding-left:34px}
 .lxp-dh b{font-family:"Geist";font-weight:900;font-size:44px;letter-spacing:-.04em;line-height:1}
 .lxp-dh span{font-family:"Geist";font-weight:500;font-size:15px;letter-spacing:.02em}
 .lxp-poster{margin-top:30px}
-.lxp-n{cursor:pointer}
+
 .nh-b.fav,.nh-s.fav{color:var(--pink)!important}
 
 .lu-foot{position:sticky;bottom:0;height:60px;display:grid;grid-template-columns:1fr 3fr;border-top:var(--line);background:var(--paper);z-index:5}
@@ -1861,7 +1863,7 @@ SCREENS.lineup=function(){const lr=landRest();const a=lr.indexOf('<svg class="nh
 <section class="nh-lu lxp">
   ${run}
   <div class="nh-luhead"><h2 class="nh-h2">who's<br>playing</h2></div>
-  <p class="lxp-sub">${n} artists · 3 days · 5 stages · amsterdam 14—16.05<br><span>click a name to ♥ it into your plan.</span></p>
+  <p class="lxp-sub">${n} artists · 3 days · 5 stages · amsterdam 14—16.05</p>
   ${[1,2,3].map(d=>`<div class="lxp-day"><div class="lxp-dh"><span>DAY ${d}</span><b>${LX_DAYS[d-1][0]} ${LX_DAYS[d-1][1].slice(0,2)}</b><span>${SETS.filter(s=>s[0]===d).length} SETS</span></div><div class="nh-poster lxp-poster" data-day="${d}"></div></div>`).join("")}
 </section>
 <div class="lu-foot"><button class="back" data-go="home"><span><span class="arr">←</span> HOME</span></button><button class="cta" data-go="${S.planned?"myplan":S.logged?"q":"tickets"}"><span>${S.planned?"SEE MY PLAN":S.logged?"PLAN AROUND THESE":"BUY A TICKET / €249"}</span><span class="arr">→</span></button></div>
@@ -1877,10 +1879,7 @@ function artArt(s){const h=[...s[4]].reduce((a,c)=>a+c.charCodeAt(0),0);const sr
 function luRender(sc){const card=$("#lucard",sc);
   $$(".lxp-poster",sc).forEach(p=>{const d=+p.dataset.day;p.innerHTML=nhPoster(d);
     $$(".nh-row",p).forEach((r,i)=>r.style.setProperty("--i",i));
-    $$(".nh-b,.nh-s",p).forEach(el=>{const nm=el.textContent.replace("*","").trim();const s=SETS.find(x=>x[0]===d&&x[4].toUpperCase()===nm);if(!s)return;
-      el.classList.add("lxp-n");if(LU.fav.has(s[4]))el.classList.add("fav");
-      /* image hover off for now */
-      el.onclick=()=>{LU.fav.has(s[4])?LU.fav.delete(s[4]):LU.fav.add(s[4]);toast(LU.fav.has(s[4])?`♥ ${s[4]} — we'll fit it into your plan`:`removed ${s[4]}`);card.classList.remove("show");luRender(sc);};});});
+  });
 }
 INIT.lineup=function(sc){document.onkeydown=null;luRender(sc);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});$$(".lxp-poster",sc).forEach(p=>io.observe(p));};
