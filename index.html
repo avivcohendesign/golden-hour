@@ -367,7 +367,7 @@ button.m2-c:hover{padding-left:34px}
 
 /* step colour + progress (q / music) */
 .flowbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid rgba(33,33,33,.18);font-size:12px;font-weight:500;letter-spacing:.04em}
-.fb-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fb-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .fb-seg i{height:4px;background:rgba(33,33,33,.15)}
 .fb-seg i.on{background:var(--ink)}
 #q .q-left,#music .m-left{position:relative;isolation:isolate;color:var(--ink);transition:background-color .6s}
@@ -1568,7 +1568,7 @@ tickets(){return `<div class="grid">
         <div><span class="price">${ILS(109)}</span><span class="xs">PER DAY</span></div>
         <div><div class="dchips">${[1,2,3].map(d=>`<button class="dchip ${T.days.has(d)?"on":""}" data-d="${d}">DAY ${d}</button>`).join("")}</div></div></div>
     </div>
-    <div class="addons" style="margin-top:22px;border-top:var(--line)">${ADDONS.map(a=>`<button class="addon ${T.add.has(a[0])?"on":""}" data-a="${a[0]}" data-cursor="add"><span class="row"><span>${a[1]}</span><span class="bx">${T.add.has(a[0])?"✓":""}</span></span><span class="sm">+ ${ILS(a[2])} / <span style="text-transform:none">${a[4]}</span></span><span class="gl">${glyph(a[3])}</span></button>`).join("")}</div>
+    <div class="addons">${ADDONS.map(a=>`<button class="addon ${T.add.has(a[0])?"on":""}" data-a="${a[0]}" data-cursor="add"><span class="row"><span>${a[1]}</span><span class="bx">${T.add.has(a[0])?"✓":""}</span></span><span class="sm">+ ${ILS(a[2])} / <span style="text-transform:none">${a[4]}</span></span><span class="gl">${glyph(a[3])}</span></button>`).join("")}</div>
     <p class="tx-note" data-r style="--d:6">your camping spot helps us plan your mornings — we know where you wake up.</p>
   </div>
   <div class="order">${orderHTML()}</div>
